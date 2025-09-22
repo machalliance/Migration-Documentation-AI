@@ -2,7 +2,6 @@
    "id": 1520,
    "filename": "https://s3.amazonaws.com/a.storyblok.com/f/616/SIZE/UNIQUEIDENTIFIER/your_filename.jpg",
    "file": "PATHTOFILE",
-   "asset_folder_id": null,
    "short_filename": "Lego.jpeg",
    "content_type": "image/jpeg",
    "alt": "Alt text",
@@ -12,12 +11,6 @@
    "ext_id": null,
    "expire_at": "2024-05-15T11:08:00.000Z",
    "source": "",
-   "internal_tag_ids": [
-       "33772"
-   ],
-   "locked": false,
-   "is_private": true,
-   "publish_at": null,
    "meta_data": {
        "alt": "ALTTTT",
        "title": "TITLEEE",
