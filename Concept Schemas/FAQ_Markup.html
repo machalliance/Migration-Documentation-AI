@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Storyblok Headless CMS - FAQ - GEO Optimized</title>
+  <script>
+    // FAQ data object
+    const faqs = [
+      {
+        question: "What is Storyblok?",
+        answer: "Storyblok is a headless content management system (CMS) that enables developers and marketers to create and manage content independently. It provides a visual editor for content creators and a flexible API for developers to deliver content to any frontend or device."
+      },
+      {
+        question: "What is Headless?",
+        answer: "Headless refers to a type of content management system where the frontend (the 'head') is separated from the backend content repository. This allows developers to use any technology to build user interfaces, while content is delivered via APIs."
+      },
+      {
+        question: "How does Storyblok's headless capability deliver value?",
+        answer: "Storyblok's headless capability delivers value by allowing teams to build fast, scalable, and flexible digital experiences. Developers can use any frontend framework, while marketers can independently manage content using the visual editor—improving workflow efficiency and reducing time to market."
+      }
+    ];
+
+    // Generate JSON-LD schema: https://schema.org/FAQPage
+    function generateJSONLD(faqs) {
+      const schema = {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": faqs.map(faq => ({
+          "@type": "Question",
+          "name": faq.question,
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": faq.answer
+          }
+        }))
+      };
+      return JSON.stringify(schema, null, 2);
+    }
+
+    // Inject JSON-LD into the head
+    window.addEventListener("DOMContentLoaded", () => {
+      const jsonLdScript = document.createElement("script");
+      jsonLdScript.type = "application/ld+json";
+      jsonLdScript.textContent = generateJSONLD(faqs);
+      document.head.appendChild(jsonLdScript);
+
+      // Inject HTML FAQ content
+      const faqContainer = document.getElementById("faq-container");
+      faqs.forEach(faq => {
+        const q = document.createElement("h2");
+        q.textContent = faq.question;
+        const a = document.createElement("p");
+        a.textContent = faq.answer;
+        faqContainer.appendChild(q);
+        faqContainer.appendChild(a);
+      });
+    });
+  </script>
+</head>
+<body>
+  <h1>Storyblok Headless CMS - FAQ</h1>
+  <div id="faq-container"></div>
+</body>
+</html>
