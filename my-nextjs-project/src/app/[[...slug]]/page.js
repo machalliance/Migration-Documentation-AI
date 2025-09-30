@@ -6,12 +6,25 @@ export default async function Page({ params }) {
 
 	let fullSlug = slug ? slug.join('/') : 'home';
 
+	// Dynamic Product Slug
+	let storySlug = fullSlug;
+	let productId = null;
+
+	if(fullSlug.startsWith('product/')) {
+		console.log("It's a product detail page");
+		storySlug = 'product'
+		productId = fullSlug.split('/')[1];
+	}
+
 	let sbParams = {
 		version: 'draft',
 	};
 
 	const storyblokApi = getStoryblokApi();
-	let { data } = await storyblokApi.get(`cdn/stories/${fullSlug}`, sbParams);
+	let { data } = await storyblokApi.get(`cdn/stories/${storySlug}`, sbParams);
 
-	return <StoryblokStory story={data.story} />;
+	console.log("Product ID:", productId);
+	console.log("Fetched Story:", data);
+
+	return <StoryblokStory story={data.story} customProps={{ productId }} />;
 }

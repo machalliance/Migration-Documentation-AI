@@ -1,0 +1,12 @@
+### get book product by productTypeId
+curl --location 'https://query-staging.conscia.io/api/experience/components/_query' \
+--header 'x-customer-code: mach-ai-pocs' \
+--header 'x-environment-code: sample-stitch-data-datatransformation' \
+--header 'Content-Type: application/json' \
+--header 'Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJpYXQiOjE3NTkxNjQ2MzQsImh0dHBzOi8vY29uc2NpYS5pby9keGVuZ2luZV9hY2wiOnsibWFjaC1haS1wb2NzIjp7IkBRVUVSWSI6dHJ1ZX19LCJlbWFpbCI6Im1hY2hAY29uc2NpYS5haSJ9.82bcOUs0gcWAmSgeHmarZk6Vr2vqidGQ-YPxzQhrbVI' \
+--data '{
+    "componentCodes": ["merge-book-product-data"],
+    "context": {
+        "productTypeId": "6eb9f35c-d8ed-4120-8c10-49de4900a056"
+    }
+}'
