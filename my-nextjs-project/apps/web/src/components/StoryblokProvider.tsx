@@ -1,8 +1,8 @@
 'use client';
 
-import { getStoryblokApi } from '#lib/storyblok';
+import { getStoryblokApi } from '#lib';
 
-export default function StoryblokProvider({ children }) {
-	getStoryblokApi();
-	return children;
+export function StoryblokProvider({ children }) {
+  getStoryblokApi();
+  return children;
 }

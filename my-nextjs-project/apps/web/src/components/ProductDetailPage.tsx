@@ -1,9 +1,8 @@
-
 'use client';
-import React, { useEffect, useState } from 'react';
 import { storyblokEditable } from '@storyblok/react/rsc';
+import React, { useEffect, useState } from 'react';
 
-const ProductDetailPage = ({ blok, customProps }) => {
+export const ProductDetailPage = ({ blok, customProps }) => {
   const { productId } = customProps || {};
 
   const [product, setProduct] = useState(null);
@@ -12,28 +11,34 @@ const ProductDetailPage = ({ blok, customProps }) => {
 
   useEffect(() => {
     if (!productId) {
-      setError('No productId provided. Try /product/showman or hobbit-123 or mealprep');
+      setError(
+        'No productId provided. Try /product/showman or hobbit-123 or mealprep',
+      );
       setLoading(false);
       return;
     }
 
     const fetchProducts = async () => {
       try {
-        const res = await fetch('https://query-staging.conscia.io/api/experience/components/_query', {
-          method: 'POST',
-          headers: {
-            'x-customer-code': 'mach-ai-pocs',
-            'x-environment-code': 'sample-stitch-data-datatransformation',
-            'Authorization': 'Bearer eyJhbGciOiJIUzI1NiJ9.eyJpYXQiOjE3NTkxNjQ2MzQsImh0dHBzOi8vY29uc2NpYS5pby9keGVuZ2luZV9hY2wiOnsibWFjaC1haS1wb2NzIjp7IkBRVUVSWSI6dHJ1ZX19LCJlbWFpbCI6Im1hY2hAY29uc2NpYS5haSJ9.82bcOUs0gcWAmSgeHmarZk6Vr2vqidGQ-YPxzQhrbVI',
-            'Content-Type': 'application/json',
+        const res = await fetch(
+          'https://query-staging.conscia.io/api/experience/components/_query',
+          {
+            body: JSON.stringify({
+              componentCodes: ['merge-book-product-data'],
+              context: {
+                productTypeId: '6eb9f35c-d8ed-4120-8c10-49de4900a056',
+              },
+            }),
+            headers: {
+              Authorization:
+                'Bearer eyJhbGciOiJIUzI1NiJ9.eyJpYXQiOjE3NTkxNjQ2MzQsImh0dHBzOi8vY29uc2NpYS5pby9keGVuZ2luZV9hY2wiOnsibWFjaC1haS1wb2NzIjp7IkBRVUVSWSI6dHJ1ZX19LCJlbWFpbCI6Im1hY2hAY29uc2NpYS5haSJ9.82bcOUs0gcWAmSgeHmarZk6Vr2vqidGQ-YPxzQhrbVI',
+              'Content-Type': 'application/json',
+              'x-customer-code': 'mach-ai-pocs',
+              'x-environment-code': 'sample-stitch-data-datatransformation',
+            },
+            method: 'POST',
           },
-          body: JSON.stringify({
-            componentCodes: ['merge-book-product-data'],
-            context: {
-              productTypeId: "6eb9f35c-d8ed-4120-8c10-49de4900a056"
-            }
-          }),
-        });
+        );
 
         if (!res.ok) {
           throw new Error('Failed to fetch products');
@@ -44,11 +49,12 @@ const ProductDetailPage = ({ blok, customProps }) => {
         console.log('Fetched product data:', data);
 
         // Find matching product by productSku or productId
-        const products = data.components?.['merge-book-product-data']?.response || [];
+        const products =
+          data.components?.['merge-book-product-data']?.response || [];
 
         // Try to find by SKU or by productId
         const matchedProduct = products.find(
-          (p) => p.productSku === productId || p.productId === productId
+          (p) => p.productSku === productId || p.productId === productId,
         );
 
         if (matchedProduct) {
@@ -64,7 +70,6 @@ const ProductDetailPage = ({ blok, customProps }) => {
     };
 
     fetchProducts();
-
   }, [productId]);
 
   if (loading) return <p>Loading product details...</p>;
@@ -73,11 +78,11 @@ const ProductDetailPage = ({ blok, customProps }) => {
   return (
     <div {...storyblokEditable(blok)}>
       <h1>{product.productName?.['en-US'] || 'No product name'}</h1>
-      <p>{product.productDescription?.['en-US'] || 'No description available'}</p>
+      <p>
+        {product.productDescription?.['en-US'] || 'No description available'}
+      </p>
       <p>SKU: {product.productSku}</p>
       {/* Add more product fields as needed */}
     </div>
   );
 };
-
-export default ProductDetailPage;
