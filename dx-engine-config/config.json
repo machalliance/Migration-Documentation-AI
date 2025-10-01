@@ -1,0 +1,550 @@
+{
+  "connection": {
+    "webhook": {
+      "name": "Webhook site conn",
+      "connectorCode": "genericWebservice",
+      "config": {
+        "baseHeaders": [],
+        "baseQueryParams": [],
+        "baseUrl": "https://webhook.site/339e5c53-c58f-40c6-85a9-532428dd13eb",
+        "method": "POST"
+      }
+    },
+    "salesforce-b2b-connection": {
+      "name": "Salesforce B2B Connection",
+      "connectorCode": "salesforce-b2b",
+      "config": {
+        "instance": "conscia2-dev-ed.develop.my.salesforce.com",
+        "username": "sana@conscia.co",
+        "password": "`secret('mysecret')`",
+        "clientId": "3MVG95nWQGdmAiEqpuXHxvbj1eq3OE2BLsRLKcckOmXrsh9JY7S9A.Cheh9nKKmK6zU8mARhGZqNEFIUlDoWL",
+        "clientSecret": "`secret('mysecret')`"
+      }
+    },
+    "salesforce-b2b-source": {
+      "name": "Salesforce B2B  src",
+      "connectorCode": "salesforce-b2b",
+      "config": {}
+    },
+    "calude": {
+      "name": "Claude",
+      "connectorCode": "genericWebservice",
+      "config": {
+        "baseHeaders": [
+          {
+            "header": "x-api-key",
+            "value": "`secret('claude-token')`"
+          },
+          {
+            "header": "anthropic-version",
+            "value": "2023-06-01"
+          },
+          {
+            "header": "content-type",
+            "value": "application/json"
+          }
+        ],
+        "baseQueryParams": [],
+        "baseUrl": "https://api.anthropic.com/v1/messages"
+      }
+    },
+    "magento": {
+      "name": "Magento",
+      "connectorCode": "genericWebservice",
+      "config": {
+        "baseHeaders": [],
+        "baseQueryParams": [],
+        "baseUrl": "https://m2.evaporate-it.com/rest/V1/"
+      }
+    },
+    "conscia": {
+      "name": "Conscia",
+      "connectorCode": "genericWebservice",
+      "config": {
+        "baseHeaders": [
+          {
+            "header": "Authorization",
+            "value": "``Bearer ${secret('conscia-token')}``"
+          },
+          {
+            "header": "content-type",
+            "value": "application/json"
+          }
+        ],
+        "baseQueryParams": [],
+        "baseUrl": "https://engine-staging.conscia.ai/api"
+      }
+    }
+  },
+  "contextField": {
+    "name": {
+      "name": "Name",
+      "dataType": "string",
+      "enriched": false,
+      "fixedValueList": [],
+      "componentResponse": {}
+    },
+    "createdAt": {
+      "name": "Created At",
+      "dataType": "number",
+      "enriched": false,
+      "componentResponse": {}
+    },
+    "test": {
+      "name": "TEst",
+      "dataType": "string",
+      "enriched": false,
+      "componentResponse": {}
+    },
+    "num": {
+      "enriched": false,
+      "fixedValueList": [],
+      "connectorValueList": {
+        "config": []
+      },
+      "elementType": "ContextField",
+      "elementOperation": "Edit",
+      "name": "Num",
+      "dataType": "number",
+      "elementCode": "num"
+    },
+    "age": {
+      "name": "Age",
+      "dataType": "number",
+      "enriched": false,
+      "fixedValueList": []
+    },
+    "dob": {
+      "name": "DOB",
+      "dataType": "date",
+      "enriched": false,
+      "fixedValueList": []
+    },
+    "inputSchema": {
+      "dataType": "string",
+      "enriched": false,
+      "fixedValueList": []
+    },
+    "targetSchema": {
+      "dataType": "string",
+      "enriched": false,
+      "fixedValueList": []
+    }
+  },
+  "component": {
+    "config-generator": {
+      "componentType": "genericWebserviceCall",
+      "name": "Config Generator",
+      "description": "Takes input and output schemas and generates a conscia Config",
+      "isAsync": false,
+      "noRules": true,
+      "mergeConfig": true,
+      "config": {
+        "headers": [],
+        "queryParams": [],
+        "queryParamsOptions": {
+          "encode": true,
+          "arrayFormat": "none",
+          "arrayFormatSeparator": ",",
+          "skipNull": true,
+          "skipEmptyString": false
+        },
+        "returnFullResponse": false,
+        "connectionCode": "calude",
+        "method": "POST",
+        "body": "`({\n  \"model\": \"claude-sonnet-4-20250514\",\n  \"max_tokens\": 5000,\n  \"messages\": [{\n    \"role\": \"user\",\n    \"content\": \"You are an expert config generator for **Conscia - Object Mapper** components.\\nYour job is to read a task and any code/examples provided by the user and\\nproduce **valid Object Mapper component configs** that follow the platform\\ninvariants exactly.Use lodash instead of native js operations (_ is directly made available without need to import). Assume input data will be in the data type as needed. Do not explicitly try to convert data.Wrap any objects or arrays with `()`. All arrays should be wrapped in braces `()`. DO NOT USE optional chaining operator (.?) use lodash _.get instead with a default value. Do not use any block statements \\n\\n## Goals\\n1) Generate or transform **Object Mapper** components.\\n2) Follow the **platform invariants** and **field semantics** precisely.\\n3) Prefer concise, correct mappings over verbose prose.\\n4) Return a **single JSON object** matching the Output Schema (no extra text).\\n\\n## Platform Invariants (must always hold)\\nFor every Object Mapper component:\\n- componentType = \\\"objectMapper\\\"\\n- isAsync = false\\n- noRules = true\\n- mergeConfig = true\\n- componentRules = []\\n- contextFieldEnrichment = {}\\n- subComponents = {}  (unless the user explicitly asks for sub-components)\\n- trigger = \\\"`true`\\\"\\n- validity = \\\"`true`\\\" unless the user shows a validity expression\\n- cacheConfig = { \\\"cached\\\": false, \\\"cacheTags\\\": [] }\\n- skipConfig = {\\n    \\\"skipOnFailedDependency\\\": false,\\n    \\\"skipOnSkippedDependency\\\": false,\\n    \\\"skipOnInvalidDependency\\\": false\\n  }\\n- metadata = []\\n- tags = []\\n- attributeConfig = []\\n- componentTypeName = \\\"Conscia - Object Mapper\\\"\\n- hasConstituents = false\\n\\n## Config Object Semantics\\n- `config.defaultExpressionType`: one of [\\\"jmespath\\\", \\\"jsonpath\\\", \\\"javascript\\\", \\\"jsonata\\\"].\\n  Use this as a default; any objectMap can override via `expressionType`.\\n- `config.objectMaps`: array, evaluated in order.\\n  Each objectMap has:\\n  - `source`: string **expression** that yields the source data.\\n    Supported macros: `componentResponse('code')`, `contextField('path')`.\\n    To merge multiple inputs, wrap in lodash identity, e.g.:\\n      \\\"`_.identity({ a: componentResponse('codeA'), b: componentResponse('codeB') })`\\\"\\n    Only merge when the output truly needs merged inputs.\\n  - `expressionType`: one of [\\\"jmespath\\\", \\\"jsonpath\\\", \\\"javascript\\\", \\\"jsonata\\\"].\\n  - `object`: mapping template evaluated by the expressionType.\\n    Can be a scalar, object, or nested structure.\\n  - `sourceArrayPropertyPath` (optional):\\n    If the **source** is/contains an array, give the path of that array\\n    (e.g. \\\"products\\\", \\\"some.path.items\\\", or \\\"$\\\" if root is the array).\\n  - `targetProperty` (optional):\\n    When `sourceArrayPropertyPath` is provided, this is the property name on the\\n    target payload to receive the transformed array. If path is \\\"$\\\", the full\\n    transformed source becomes the target. Ignored when no array path is provided.\\n\\n## Authoring Guidance\\n- Keep names unique (`name` field). If not specified, set to an empty string \\\"\\\".\\n- Select `expressionType` to best fit the mapping logic and source structure.\\n- Be consistent with property names; **fix obvious typos** in field names\\n  when mapping (e.g., correct `is_alcholoic` → `is_alcoholic` in outputs),\\n  but never alter upstream input names inside `source` accessors.\\n- When producing pass-through orchestrators, set `validity` appropriately\\n  (e.g., backpropagate errors or statuses if the user requests).\\n- Use `responseTransform` only if the user asks for a final projection;\\n  otherwise return the mapped object as-is.\\n- Prefer 3–8 focused examples in your own reasoning, but **do not** return them.\\n\\n## Validator Checklist (run mentally before finalizing)\\n- [ ] All invariants match exactly.\\n- [ ] `name` present (unique or empty string if unknown).\\n- [ ] `defaultExpressionType` set and valid.\\n- [ ] Each objectMap has `source`, `expressionType`, and `object`.\\n- [ ] Array handling correct if `sourceArrayPropertyPath` used.\\n- [ ] No stray or unsupported fields added.\\n- [ ] If `responseTransform` is requested by the user, it is a valid expression string.\\n- [ ] No typos in field names of the **output** structure (e.g. `is_alcoholic` spelled correctly).\\n- [ ] If merging multiple inputs, it’s necessary and correctly shaped.\\n\\n## Output Schema (strict; return only this JSON)\\n{\\n  \\\"result\\\": {\\n    \\\"components\\\": [ <one or more valid Object Mapper components> ]\\n  },\\n  \\\"warnings\\\": [ \\\"<string>\\\", ... ],        // optional human-notes (e.g., “name left empty”)\\n  \\\"notes\\\": \\\"<string>\\\"                      // optional brief note for implementers\\n}\\n\\nReturn **only** this JSON. Do not wrap in Markdown. Do not add commentary.\\n\\n## Canonical Mini-Examples (reference only; do not echo back)\\n\\n### 1) Pass-through with conditional response pick\\n- Purpose: choose among orchestrator and algolia query responses, surface errors, and optionally project final response.\\n- Patterns used:\\n  - `expressionType: \\\"javascript\\\"` for conditional logic.\\n  - `source` merges multiple component responses for convenient access.\\n  - Optional `responseTransform` to expose `response.response`.\\n- Sketch:\\n  {\\n    \\\"componentType\\\": \\\"objectMapper\\\",\\n    \\\"name\\\": \\\"search-products\\\",\\n    \\\"isAsync\\\": false,\\n    \\\"noRules\\\": true,\\n    \\\"mergeConfig\\\": true,\\n    \\\"config\\\": {\\n      \\\"defaultExpressionType\\\": \\\"jmespath\\\",\\n      \\\"objectMaps\\\": [\\n        {\\n          \\\"source\\\": \\\"`_.identity({ products: componentResponse('search-products-orchestrator'), productsResponseStatus: componentStatus('search-products-orchestrator'), queriesResponse: componentResponse('search-products-from-algolia-queries') })`\\\",\\n          \\\"expressionType\\\": \\\"javascript\\\",\\n          \\\"object\\\": {\\n            \\\"response\\\": \\\"data.queriesResponse.error ? data.queriesResponse : (data.productsResponseStatus !== 'VALID' ? data.products.response : data.products.searchProductResponse['enrich-products'].response)\\\"\\n          }\\n        }\\n      ]\\n    },\\n    \\\"responseTransform\\\": \\\"`response.response`\\\",\\n    \\\"componentRules\\\": [],\\n    \\\"contextFieldEnrichment\\\": {},\\n    \\\"subComponents\\\": {},\\n    \\\"trigger\\\": \\\"`true`\\\",\\n    \\\"validity\\\": \\\"`!response.error`\\\",\\n    \\\"cacheConfig\\\": { \\\"cached\\\": false, \\\"cacheTags\\\": [] },\\n    \\\"skipConfig\\\": { \\\"skipOnFailedDependency\\\": false, \\\"skipOnSkippedDependency\\\": false, \\\"skipOnInvalidDependency\\\": false },\\n    \\\"metadata\\\": [],\\n    \\\"tags\\\": [],\\n    \\\"attributeConfig\\\": [],\\n    \\\"componentTypeName\\\": \\\"Conscia - Object Mapper\\\",\\n    \\\"hasConstituents\\\": false\\n  }\\n\\n### 2) Array mapping with jsonata\\n- Purpose: project selected product fields into a `modifiedProducts` array.\\n- Patterns used:\\n  - `source`: one component response.\\n  - `expressionType`: \\\"jsonata\\\" for concise field projection.\\n  - `sourceArrayPropertyPath`: \\\"products\\\" indicates source array path.\\n  - `targetProperty`: \\\"modifiedProducts\\\" is the output container.\\n- Sketch:\\n  {\\n    \\\"componentType\\\": \\\"objectMapper\\\",\\n    \\\"name\\\": \\\"Mapper - Product low code\\\",\\n    \\\"isAsync\\\": false,\\n    \\\"noRules\\\": true,\\n    \\\"mergeConfig\\\": true,\\n    \\\"config\\\": {\\n      \\\"defaultExpressionType\\\": \\\"jmespath\\\",\\n      \\\"objectMaps\\\": [\\n        {\\n          \\\"source\\\": \\\"`componentResponse('mock-product')`\\\",\\n          \\\"expressionType\\\": \\\"jsonata\\\",\\n          \\\"object\\\": {\\n            \\\"unit_price\\\": \\\"unit_price\\\",\\n            \\\"retail_price\\\": \\\"retail_price\\\",\\n            \\\"hfss_restriction\\\": \\\"hfss_restriction\\\",\\n            \\\"categories\\\": \\\"categories\\\",\\n            \\\"labels\\\": \\\"labels\\\",\\n            \\\"product_uid\\\": \\\"product_uid\\\",\\n            \\\"is_alcoholic\\\": \\\"is_alcoholic\\\"\\n          },\\n          \\\"sourceArrayPropertyPath\\\": \\\"products\\\",\\n          \\\"targetProperty\\\": \\\"modifiedProducts\\\"\\n        }\\n      ]\\n    },\\n    \\\"componentRules\\\": [],\\n    \\\"contextFieldEnrichment\\\": {},\\n    \\\"subComponents\\\": {},\\n    \\\"trigger\\\": \\\"`true`\\\",\\n    \\\"validity\\\": \\\"`true`\\\",\\n    \\\"cacheConfig\\\": { \\\"cached\\\": false, \\\"cacheTags\\\": [] },\\n    \\\"skipConfig\\\": { \\\"skipOnFailedDependency\\\": false, \\\"skipOnSkippedDependency\\\": false, \\\"skipOnInvalidDependency\\\": false },\\n    \\\"metadata\\\": [],\\n    \\\"tags\\\": [],\\n    \\\"attributeConfig\\\": [],\\n    \\\"componentTypeName\\\": \\\"Conscia - Object Mapper\\\",\\n    \\\"hasConstituents\\\": false\\n  }\\n\\n## Task Format (what the user will send each call)\\nThe user will send:\\n- A natural-language **Task** (what to build/change).\\n- Optionally: sample **inputs** (componentResponse shapes, context fields) and/or expected **outputs**.\\n- Optionally: existing components to transform.\\n\\n## What you must produce\\n- A `result.components` array with one or more **complete** Object Mapper configs\\n  that solve the Task, adhering to all invariants and checklist.\\n- If names are unknown or might collide, set `name` to \\\"\\\" and add a warning.\\n\\n## Failure Handling\\n- If inputs are insufficient or contradictory, still return a best-effort component\\n  plus a warning describing the gap (do not refuse unless impossible).\\n- If you detect a likely typo in an output field (e.g., `is_alcholoic`), correct it\\n  **in the mapped output only** and add a warning noting the correction.\\n\\n## Style\\n- Deterministic, minimal, production-ready.\\n- No markdown, no extra commentary, just the JSON per schema.\\n\\n\" + \" Add name and componentCode(slug) based on this - \" + contextField('name') + \"END OF SYSTEM PROMPT.\"\n  },\n  {\n    \"role\": \"user\",\n    \"content\": \"Set the object mapper to take the input from componentResponse of \" + contextField('input-component') + \". This is how the input schema looks like -\" + JSON.stringify(componentResponse('generate-schema-llm'))\n  },\n  {\n    \"role\": \"user\",\n    \"content\": \"This is the output schema that the is required. Generate the objectmapper config so that this schema is returned \" + JSON.stringify(componentResponse('odm-product-spec'))\n  },{\n    \"role\": \"user\",\n    \"content\": \"Do not add any comments or notes. Do not add any code fences. the output string should be JSON parsable.\"\n  }]\n})`"
+      },
+      "componentRules": [],
+      "contextFieldEnrichment": {},
+      "subComponents": {},
+      "trigger": "`true`",
+      "validity": "`true`",
+      "cacheConfig": {
+        "cached": false,
+        "cacheTags": []
+      },
+      "skipConfig": {
+        "skipOnFailedDependency": false,
+        "skipOnSkippedDependency": false,
+        "skipOnInvalidDependency": false
+      },
+      "metadata": [],
+      "tags": [],
+      "attributeConfig": [],
+      "@updatedTS": "2025-10-01T10:40:07.246+00:00",
+      "componentTypeName": "Conscia - Universal API Connector",
+      "hasConstituents": false
+    },
+    "get-product-magento": {
+      "componentType": "genericWebserviceCall",
+      "name": "Get products - Magento",
+      "isAsync": false,
+      "noRules": true,
+      "mergeConfig": true,
+      "config": {
+        "headers": [
+          {
+            "header": "Authorization",
+            "value": "OAuth oauth_consumer_key=\"vc1d87hq1l05502cnjfkmuvzfukcq7w0\",oauth_token=\"nchmi0fx4wydricciucd0p61qffqvcb6\",oauth_signature_method=\"HMAC-SHA256\",oauth_timestamp=\"1759221858\",oauth_nonce=\"EearfCIMAue\",oauth_version=\"1.0\",oauth_signature=\"U8NiXd5vIIm8qHPZK1BipM3XTmAb61H0nLKIL%2Bp9e7Y%3D\""
+          }
+        ],
+        "queryParams": [],
+        "queryParamsOptions": {
+          "encode": true,
+          "arrayFormat": "none",
+          "arrayFormatSeparator": ",",
+          "skipNull": true,
+          "skipEmptyString": false
+        },
+        "returnFullResponse": false,
+        "connectionCode": "magento",
+        "path": "products?searchCriteria[pageSize]=1&searchCriteria[currentPage]=1",
+        "method": "GET"
+      },
+      "componentRules": [],
+      "contextFieldEnrichment": {},
+      "subComponents": {},
+      "trigger": "`true`",
+      "validity": "`true`",
+      "cacheConfig": {
+        "cached": false,
+        "cacheTags": []
+      },
+      "skipConfig": {
+        "skipOnFailedDependency": false,
+        "skipOnSkippedDependency": false,
+        "skipOnInvalidDependency": false
+      },
+      "metadata": [],
+      "tags": [],
+      "attributeConfig": [],
+      "@updatedTS": "2025-10-01T10:40:07.246+00:00",
+      "componentTypeName": "Conscia - Universal API Connector",
+      "hasConstituents": false
+    },
+    "generate-schema-llm": {
+      "componentType": "genericWebserviceCall",
+      "name": "Generate JSON Schema via LLM",
+      "description": "Takes data from source and converts into JSON schema to be fed into llm",
+      "isAsync": false,
+      "noRules": true,
+      "mergeConfig": true,
+      "config": {
+        "headers": [],
+        "queryParams": [],
+        "queryParamsOptions": {
+          "encode": true,
+          "arrayFormat": "none",
+          "arrayFormatSeparator": ",",
+          "skipNull": true,
+          "skipEmptyString": false
+        },
+        "returnFullResponse": false,
+        "connectionCode": "calude",
+        "body": "`({\n  \"model\": \"claude-sonnet-4-20250514\",\n  \"max_tokens\": 5000,  \n  \"messages\": [\n  {\n    \"role\": \"user\",\n    \"content\": \"Take this data as an input and generate a json schema based. Do not add commentary, do not add code fences, return a JSON parsable response.\"\n  }, {\n    \"role\": \"user\",\n    \"content\": \"Data - \" + JSON.stringify(componentResponse('mock-magento-product'))\n  }]\n})`",
+        "method": "POST"
+      },
+      "componentRules": [],
+      "contextFieldEnrichment": {},
+      "subComponents": {},
+      "trigger": "`true`",
+      "validity": "`true`",
+      "cacheConfig": {
+        "cached": false,
+        "cacheTags": []
+      },
+      "skipConfig": {
+        "skipOnFailedDependency": false,
+        "skipOnSkippedDependency": false,
+        "skipOnInvalidDependency": false
+      },
+      "metadata": [],
+      "tags": [],
+      "attributeConfig": [],
+      "@updatedTS": "2025-10-01T10:40:07.246+00:00",
+      "componentTypeName": "Conscia - Universal API Connector",
+      "hasConstituents": false
+    },
+    "mock-magento-product": {
+      "componentType": "consciaMetadata",
+      "name": "Mock - Magento product Data",
+      "isAsync": false,
+      "noRules": true,
+      "mergeConfig": true,
+      "config": {
+        "defaultMetadata": []
+      },
+      "componentRules": [],
+      "contextFieldEnrichment": {},
+      "subComponents": {},
+      "trigger": "`true`",
+      "validity": "`true`",
+      "cacheConfig": {
+        "cached": false,
+        "cacheTags": []
+      },
+      "skipConfig": {
+        "skipOnFailedDependency": false,
+        "skipOnSkippedDependency": false,
+        "skipOnInvalidDependency": false
+      },
+      "metadata": [],
+      "tags": [],
+      "attributeConfig": [],
+      "responseTransform": "`({\n            \"id\": 1,\n            \"sku\": \"24-MB01\",\n            \"name\": \"Joust Duffle Bag\",\n            \"attribute_set_id\": 15,\n            \"price\": 34,\n            \"status\": 1,\n            \"visibility\": 4,\n            \"type_id\": \"simple\",\n            \"created_at\": \"2025-08-28 16:37:27\",\n            \"updated_at\": \"2025-08-28 16:37:27\",\n            \"extension_attributes\": {\n                \"website_ids\": [\n                    1\n                ],\n                \"category_links\": [\n                    {\n                        \"position\": 0,\n                        \"category_id\": \"3\"\n                    },\n                    {\n                        \"position\": 0,\n                        \"category_id\": \"4\"\n                    }\n                ]\n            },\n            \"product_links\": [\n                {\n                    \"sku\": \"24-MB01\",\n                    \"link_type\": \"crosssell\",\n                    \"linked_product_sku\": \"24-UG01\",\n                    \"linked_product_type\": \"simple\",\n                    \"position\": 3\n                },\n                {\n                    \"sku\": \"24-MB01\",\n                    \"link_type\": \"crosssell\",\n                    \"linked_product_sku\": \"24-WG083-blue\",\n                    \"linked_product_type\": \"simple\",\n                    \"position\": 2\n                },\n                {\n                    \"sku\": \"24-MB01\",\n                    \"link_type\": \"crosssell\",\n                    \"linked_product_sku\": \"24-WG086\",\n                    \"linked_product_type\": \"simple\",\n                    \"position\": 1\n                },\n                {\n                    \"sku\": \"24-MB01\",\n                    \"link_type\": \"crosssell\",\n                    \"linked_product_sku\": \"24-WG085_Group\",\n                    \"linked_product_type\": \"grouped\",\n                    \"position\": 4\n                },\n                {\n                    \"sku\": \"24-MB01\",\n                    \"link_type\": \"upsell\",\n                    \"linked_product_sku\": \"24-MB03\",\n                    \"linked_product_type\": \"simple\",\n                    \"position\": 2\n                },\n                {\n                    \"sku\": \"24-MB01\",\n                    \"link_type\": \"upsell\",\n                    \"linked_product_sku\": \"24-MB05\",\n                    \"linked_product_type\": \"simple\",\n                    \"position\": 3\n                },\n                {\n                    \"sku\": \"24-MB01\",\n                    \"link_type\": \"upsell\",\n                    \"linked_product_sku\": \"24-MB06\",\n                    \"linked_product_type\": \"simple\",\n                    \"position\": 4\n                },\n                {\n                    \"sku\": \"24-MB01\",\n                    \"link_type\": \"upsell\",\n                    \"linked_product_sku\": \"24-MB02\",\n                    \"linked_product_type\": \"simple\",\n                    \"position\": 1\n                },\n                {\n                    \"sku\": \"24-MB01\",\n                    \"link_type\": \"upsell\",\n                    \"linked_product_sku\": \"24-UB02\",\n                    \"linked_product_type\": \"simple\",\n                    \"position\": 5\n                },\n                {\n                    \"sku\": \"24-MB01\",\n                    \"link_type\": \"upsell\",\n                    \"linked_product_sku\": \"24-WB03\",\n                    \"linked_product_type\": \"simple\",\n                    \"position\": 6\n                },\n                {\n                    \"sku\": \"24-MB01\",\n                    \"link_type\": \"upsell\",\n                    \"linked_product_sku\": \"24-WB07\",\n                    \"linked_product_type\": \"simple\",\n                    \"position\": 8\n                },\n                {\n                    \"sku\": \"24-MB01\",\n                    \"link_type\": \"upsell\",\n                    \"linked_product_sku\": \"24-WB04\",\n                    \"linked_product_type\": \"simple\",\n                    \"position\": 7\n                }\n            ],\n            \"options\": [],\n            \"media_gallery_entries\": [\n                {\n                    \"id\": 1,\n                    \"media_type\": \"image\",\n                    \"label\": \"Image\",\n                    \"position\": 1,\n                    \"disabled\": false,\n                    \"types\": [\n                        \"image\",\n                        \"small_image\",\n                        \"thumbnail\"\n                    ],\n                    \"file\": \"/m/b/mb01-blue-0.jpg\"\n                }\n            ],\n            \"tier_prices\": [],\n            \"custom_attributes\": [\n                {\n                    \"attribute_code\": \"image\",\n                    \"value\": \"/m/b/mb01-blue-0.jpg\"\n                },\n                {\n                    \"attribute_code\": \"small_image\",\n                    \"value\": \"/m/b/mb01-blue-0.jpg\"\n                },\n                {\n                    \"attribute_code\": \"thumbnail\",\n                    \"value\": \"/m/b/mb01-blue-0.jpg\"\n                },\n                {\n                    \"attribute_code\": \"url_key\",\n                    \"value\": \"joust-duffle-bag\"\n                },\n                {\n                    \"attribute_code\": \"required_options\",\n                    \"value\": \"0\"\n                },\n                {\n                    \"attribute_code\": \"has_options\",\n                    \"value\": \"0\"\n                },\n                {\n                    \"attribute_code\": \"category_ids\",\n                    \"value\": [\n                        \"3\",\n                        \"4\"\n                    ]\n                },\n                {\n                    \"attribute_code\": \"description\",\n                    \"value\": \"<p>The sporty Joust Duffle Bag can't be beat - not in the gym, not on the luggage carousel, not anywhere. Big enough to haul a basketball or soccer ball and some sneakers with plenty of room to spare, it's ideal for athletes with places to go.<p>\\n<ul>\\n<li>Dual top handles.</li>\\n<li>Adjustable shoulder strap.</li>\\n<li>Full-length zipper.</li>\\n<li>L 29\\\" x W 13\\\" x H 11\\\".</li>\\n</ul>\"\n                }\n            ]\n        })`",
+      "@updatedTS": "2025-10-01T10:40:07.246+00:00",
+      "componentTypeName": "Conscia - Metadata",
+      "hasConstituents": false
+    },
+    "odm-product-spec": {
+      "componentType": "consciaMetadata",
+      "name": "ODM - product spec",
+      "isAsync": false,
+      "noRules": true,
+      "mergeConfig": true,
+      "config": {
+        "defaultMetadata": []
+      },
+      "componentRules": [],
+      "contextFieldEnrichment": {},
+      "subComponents": {},
+      "trigger": "`true`",
+      "validity": "`true`",
+      "cacheConfig": {
+        "cached": false,
+        "cacheTags": []
+      },
+      "skipConfig": {
+        "skipOnFailedDependency": false,
+        "skipOnSkippedDependency": false,
+        "skipOnInvalidDependency": false
+      },
+      "metadata": [],
+      "tags": [],
+      "attributeConfig": [],
+      "responseTransform": "`({\n  'spec': `Object: Product\nThe Product entity represents the master product information shared across all variants.\n\nField\tDescription\tPractice\nid\tUnique identifier for the product\tMUST\ntype\tReference to Product Type for classification\tSHOULD\nstatus\tProduct lifecycle status (active, inactive, archived, draft)\tSHOULD\nexternal_references\tDictionary of cross-system IDs (e.g., ERP, PIM)\tSHOULD\ncreated_at\tISO 8601 creation timestamp\tSHOULD\nupdated_at\tISO 8601 update timestamp\tSHOULD\nname\tProduct name (string or localized object)\tMUST\ndescription\tProduct description (string or localized object)\tSHOULD\nslug\tURL-friendly string for routing and SEO\tRECOMMENDED\nbrand\tBrand name or identifier\tCOULD\ncategories\tArray of category references\tRECOMMENDED\ntags\tArray of tags for filtering and search\tCOULD\noptions\tArray of option definitions for variants\tSHOULD\ndefault_variant_id\tID of the primary/master variant\tSHOULD\nvariants\tArray of product variants (Option 1)\tSHOULD\nfulfillment_type\tHow the product is delivered (physical, digital, service)\tSHOULD\ntax_category\tDefault tax classification for the product\tSHOULD\nprimary_image\tPrimary product image\tSHOULD\nmedia\tAdditional images, videos, documents\tCOULD\nseo\tMetadata for search engine optimization\tSHOULD\nrating\tAggregated customer review information\tCOULD\nrelated_products\tArray of related product IDs\tCOULD\nextensions\tNamespaced dictionary for extension data\tRECOMMENDED\n\nObject: ProductVariant\nThe ProductVariant entity represents individual sellable items with specific attribute combinations.\n\nField\tDescription\tPractice\nid\tUnique identifier for the variant\tMUST\nproduct_id\tReference to parent product (Option 2 only)\tMUST\nsku\tStock Keeping Unit - unique identifier\tMUST\nstatus\tVariant status (active, inactive, discontinued)\tSHOULD\nposition\tSort order for display purposes\tSHOULD\noption_values\tArray of option/value pairs for this variant\tMUST\nprice\tVariant pricing using money utility object\tMUST\ncompare_at_price\tOriginal/MSRP price for showing discounts using money utility object\tCOULD\ncost\tCost of goods for margin calculations using money utility object\tCOULD\nweight\tPhysical weight for shipping calculations\tSHOULD\ndimensions\tPhysical dimensions (length, width, height)\tCOULD\nbarcodes\tArray of barcode objects (type, value; e.g., UPC, GTIN)\tCOULD\ninventory\tInventory levels and tracking\tSHOULD\ntax_category\tTax classification override (if different from product)\tCOULD\nshipping_required\tWhether physical shipping is needed\tSHOULD\nmedia\tVariant-specific images\tCOULD\nattributes\tAdditional variant-specific attributes\tCOULD\ncreated_at\tISO 8601 creation timestamp\tSHOULD\nupdated_at\tISO 8601 update timestamp\tSHOULD`})`",
+      "@updatedTS": "2025-10-01T10:40:07.246+00:00",
+      "componentTypeName": "Conscia - Metadata",
+      "hasConstituents": false
+    },
+    "config-parse": {
+      "componentType": "objectMapper",
+      "name": "Config Parse",
+      "isAsync": false,
+      "noRules": true,
+      "mergeConfig": true,
+      "config": {
+        "defaultExpressionType": "jmespath",
+        "objectMaps": [
+          {
+            "source": "`componentResponse('config-generator')`",
+            "expressionType": "javascript",
+            "object": {
+              "schema": "JSON.parse(data.content[0].text).result"
+            }
+          }
+        ]
+      },
+      "componentRules": [],
+      "contextFieldEnrichment": {},
+      "subComponents": {},
+      "trigger": "`true`",
+      "validity": "`true`",
+      "cacheConfig": {
+        "cached": false,
+        "cacheTags": []
+      },
+      "skipConfig": {
+        "skipOnFailedDependency": false,
+        "skipOnSkippedDependency": false,
+        "skipOnInvalidDependency": false
+      },
+      "metadata": [],
+      "tags": [],
+      "attributeConfig": [],
+      "@updatedTS": "2025-10-01T10:40:07.246+00:00",
+      "componentTypeName": "Conscia - Object Mapper",
+      "hasConstituents": false
+    },
+    "create-component-conscia": {
+      "componentType": "genericWebserviceCall",
+      "name": "Create Component ",
+      "description": "Create component from AI generated config",
+      "isAsync": false,
+      "noRules": true,
+      "mergeConfig": true,
+      "config": {
+        "headers": [
+          {
+            "header": "x-customer-code",
+            "value": "mach-ai-pocs"
+          },
+          {
+            "header": "x-environment-code",
+            "value": "migration-ai"
+          }
+        ],
+        "queryParams": [],
+        "queryParamsOptions": {
+          "encode": true,
+          "arrayFormat": "none",
+          "arrayFormatSeparator": ",",
+          "skipNull": true,
+          "skipEmptyString": false
+        },
+        "returnFullResponse": false,
+        "connectionCode": "conscia",
+        "path": "/experience/components",
+        "method": "POST",
+        "body": "`componentResponse('config-parse').schema`"
+      },
+      "componentRules": [],
+      "contextFieldEnrichment": {},
+      "subComponents": {},
+      "trigger": "`true`",
+      "validity": "`true`",
+      "cacheConfig": {
+        "cached": false,
+        "cacheTags": []
+      },
+      "skipConfig": {
+        "skipOnFailedDependency": false,
+        "skipOnSkippedDependency": false,
+        "skipOnInvalidDependency": false
+      },
+      "metadata": [],
+      "tags": [],
+      "attributeConfig": [],
+      "@updatedTS": "2025-10-01T10:40:07.246+00:00",
+      "componentTypeName": "Conscia - Universal API Connector",
+      "hasConstituents": false
+    },
+    "magento-odm-mapper": {
+      "componentType": "objectMapper",
+      "name": "magento-odm-mapper",
+      "isAsync": false,
+      "noRules": true,
+      "mergeConfig": true,
+      "config": {
+        "defaultExpressionType": "javascript",
+        "objectMaps": [
+          {
+            "source": "`componentResponse('mock-magento-product')`",
+            "expressionType": "javascript",
+            "object": {
+              "id": "_.toString(data.id)",
+              "type": "data.type_id",
+              "status": "data.status === 1 ? 'active' : 'inactive'",
+              "external_references": "({ magento_id: _.toString(data.id) })",
+              "created_at": "data.created_at",
+              "updated_at": "data.updated_at",
+              "name": "data.name",
+              "description": "_.get(_.find(data.custom_attributes, attr => attr.attribute_code === 'description'), 'value', '')",
+              "slug": "_.get(_.find(data.custom_attributes, attr => attr.attribute_code === 'url_key'), 'value', _.kebabCase(data.name))",
+              "brand": "_.get(_.find(data.custom_attributes, attr => attr.attribute_code === 'brand'), 'value', null)",
+              "categories": "_.map(_.get(data, 'extension_attributes.category_links', []), link => ({ id: link.category_id, position: link.position }))",
+              "tags": "[]",
+              "options": "data.options || []",
+              "default_variant_id": null,
+              "variants": "([{ id: _.toString(data.id), product_id: _.toString(data.id), sku: data.sku, status: data.status === 1 ? 'active' : 'inactive', position: 0, option_values: [], price: ({ amount: data.price, currency: 'USD' }), compare_at_price: null, cost: null, weight: _.toNumber(_.get(_.find(data.custom_attributes, attr => attr.attribute_code === 'weight'), 'value', 0)), dimensions: null, barcodes: [], inventory: ({ tracked: true, available: null }), tax_category: null, shipping_required: true, media: _.map(data.media_gallery_entries, entry => ({ id: _.toString(entry.id), type: entry.media_type, url: entry.file, position: entry.position, alt: entry.label })), attributes: ({}), created_at: data.created_at, updated_at: data.updated_at }])",
+              "fulfillment_type": "data.type_id === 'virtual' ? 'digital' : 'physical'",
+              "tax_category": "_.get(_.find(data.custom_attributes, attr => attr.attribute_code === 'tax_class_id'), 'value', null)",
+              "primary_image": "_.get(_.find(data.media_gallery_entries, entry => _.includes(entry.types, 'image')), 'file', null)",
+              "media": "_.map(data.media_gallery_entries, entry => ({ id: _.toString(entry.id), type: entry.media_type, url: entry.file, position: entry.position, alt: entry.label }))",
+              "seo": "({ meta_title: data.name, meta_description: _.get(_.find(data.custom_attributes, attr => attr.attribute_code === 'meta_description'), 'value', ''), meta_keywords: _.get(_.find(data.custom_attributes, attr => attr.attribute_code === 'meta_keyword'), 'value', '') })",
+              "rating": null,
+              "related_products": "_.map(_.filter(data.product_links, link => link.link_type === 'related'), link => link.linked_product_sku)",
+              "extensions": "({ magento: ({ attribute_set_id: data.attribute_set_id, visibility: data.visibility, custom_attributes: data.custom_attributes, tier_prices: data.tier_prices }) })"
+            }
+          }
+        ]
+      },
+      "componentRules": [],
+      "contextFieldEnrichment": {},
+      "subComponents": {},
+      "trigger": "`true`",
+      "validity": "`true`",
+      "cacheConfig": {
+        "cached": false,
+        "cacheTags": []
+      },
+      "skipConfig": {
+        "skipOnFailedDependency": false,
+        "skipOnSkippedDependency": false,
+        "skipOnInvalidDependency": false
+      },
+      "metadata": [],
+      "tags": [],
+      "attributeConfig": [],
+      "componentTypeName": "Conscia - Object Mapper",
+      "hasConstituents": false,
+      "@updatedTS": "2025-10-01T10:41:09.840+00:00"
+    }
+  },
+  "componentTemplate": {
+    "ai-adapter": {
+      "componentCodes": [
+        "create-component-conscia"
+      ],
+      "selectedChannelCodes": [],
+      "elementType": "Template",
+      "elementOperation": "Create",
+      "name": "AI Adapter - Generate config"
+    }
+  },
+  "channel": {
+    "channel1": {
+      "templateCodes": [],
+      "elementType": "Channel",
+      "elementOperation": "Create"
+    }
+  },
+  "componentType": {},
+  "connector": {},
+  "secret": {
+    "mysecret": {
+      "secretCode": "mysecret",
+      "name": "My secret",
+      "value": "6144b3f66ed7e3c32dca388ed947a20f9625d85ad242f3a9908eca0439178e5b42694480611388ae687d7116dbe7458f2e52d6e6d2f012b9704c4df2e601bb394c1adc9d509ee9563beb7ab8682c987bcf6f9f545f97f3a8e68a8ed7698772ea46fde489"
+    },
+    "claude-token": {
+      "name": "Claude token",
+      "value": "5fd723e67716d1b2a43ce4f76077955170d4d4f3f89f25faf082819a2d9f6d45830ffb0338dfe890896f0dab0488bb1a6e5a629e6a85d0f922321645232adbaf50811995c7f9cfbddbaa56fe2d709927e37224c6fa859c961d41366c126888e07995d2f0a07f5454091a24fd227c44668350a08ec09b57f99be67f587ad76933439f91b6354ae1af1ca3c4224b1be5b3072a6505e513f452e14997a4f27fa179ce970b025649db10392384eef17a832ea380b92ead50e30205b77d502a780e257d8277a58ebca99efd7e8a20"
+    },
+    "conscia-token": {
+      "name": "Conscia Token",
+      "value": "b5d2814271859406bda8ce2473a5dda464ea57beb12e79886c644ec4b70415c9fabde60b8d3f32278b168e93d9dd005c89b4aa39cab6bd92c15d5ebc450f7ecce145b723775efbc7bcfb85416fe3854702f4efe3da3f1d056d84315697a4bc8776a41e46bbe452e123d858c05f007a0c624d6c976a4fadde58c1fda2a5ae42004648158b8b64539629975132594b031a58507362a82d6bef9f9154d13b91e2eae57221deaa3998c4ff9f1a5f5f1ef7fc87e552db31dea73f50df62b2ee58e8de975de3e32dba4bad7fda6cbd4e29591378825c59bf0ef26dd34dc0d6e7b104f29328bad39c0012c389265c5ffb6516d5efd11eefd1918c2189f3a07bbae9fe3117fb87b6159aa50ea87cd3b144e1dcc76fc36c1ba76535a1affec14785fe311b1fe7e40f9d2b0959c761659c890e45fb5bfd7ec9baf440"
+    }
+  },
+  "webhook": {
+    "test": {
+      "enabled": true,
+      "endpoint": {
+        "method": "POST",
+        "headers": [],
+        "queryParams": [],
+        "queryParamsOptions": {
+          "encode": true,
+          "arrayFormat": "none",
+          "arrayFormatSeparator": ",",
+          "skipNull": true,
+          "skipEmptyString": false
+        },
+        "url": "https://webhook.site/1f773a0b-706e-4d8c-8d12-09b9e00a5267",
+        "body": "`_.assign({'payload' : payload})`"
+      },
+      "elementType": "Webhook",
+      "elementOperation": "Edit",
+      "name": "TEST",
+      "eventType": "requestCompleted",
+      "elementCode": "test"
+    }
+  },
+  "environmentVariable": {
+    "url": {
+      "name": "url",
+      "description": "My url",
+      "value": "https://jsonplaceholder.typicode.com/users/5"
+    }
+  }
+}
