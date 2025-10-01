@@ -1,5 +1,5 @@
 import { StoryblokStory } from '@storyblok/react/rsc';
-import { getStoryblokApi } from '@/lib/storyblok';
+import { getStoryblokApi } from '#lib/storyblok';
 
 export default async function Page({ params }) {
 	const { slug } = await params;

@@ -1,0 +1,26 @@
+{
+  "name": "ai-migration-poc",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "build": "npm --workspace=web build",
+    "dev": "npm --workspace=web dev",
+    "format": "npm prettier --write .",
+    "lint": "npm --workspace=web lint",
+    "lint:fix": "npm --workspace=web lint:fix",
+    "start": "npm --workspace=web start",
+    "typecheck": "npm --workspace=web typecheck"
+  },
+  "devDependencies": {
+    "prettier": "3.6.2",
+    "prettier-plugin-packagejson": "2.5.19",
+    "prettier-plugin-tailwindcss": "0.6.14",
+    "typescript": "^5.9.2"
+  },
+  "engines": {
+    "node": ">=22.18"
+  }
+}

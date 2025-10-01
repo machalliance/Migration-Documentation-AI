@@ -1,0 +1,18 @@
+{
+  "compilerOptions": {
+    "baseUrl": "."
+  },
+  "extends": "@repo/config/typescript/next",
+  "include": [
+    "${configDir}/**/*.ts",
+    "${configDir}/**/*.tsx",
+    "${configDir}/*.js",
+    "${configDir}/*.mjs",
+    "${configDir}/*.ts",
+    "${configDir}/.next/types/**/*.ts",
+    "${configDir}/next-env.d.ts",
+    "${configDir}/types/**/*.d.ts",
+    ".next/types/**/*.ts"
+  ],
+  "exclude": ["node_modules"]
+}

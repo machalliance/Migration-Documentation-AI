@@ -1,8 +1,8 @@
-import Page from '@/components/Page';
-import Feature from '@/components/Feature';
-import Grid from '@/components/Grid';
-import Teaser from '@/components/Teaser';
-import ProductDetailPage from '@/components/ProductDetailPage';
+import Page from '#components/Page';
+import Feature from '#components/Feature';
+import Grid from '#components/Grid';
+import Teaser from '#components/Teaser';
+import ProductDetailPage from '#components/ProductDetailPage';
 import { apiPlugin, storyblokInit } from '@storyblok/react/rsc';
 
 export const getStoryblokApi = storyblokInit({
