@@ -1,13 +1,53 @@
 'use client';
-import { storyblokEditable } from '@storyblok/react/rsc';
+
+import {
+  ActionIcon,
+  Breadcrumbs,
+  Button,
+  Center,
+  ColorSwatch,
+  Divider,
+  Grid,
+  Group,
+  Image,
+  NumberFormatter,
+  Rating,
+  Stack,
+  Text,
+  Title,
+} from '@mantine/core';
+import { type SbBlokData, storyblokEditable } from '@storyblok/react/rsc';
+import { IconHeart } from '@tabler/icons-react';
 import React, { useEffect, useState } from 'react';
 
-export const ProductDetailPage = ({ blok, customProps }) => {
-  const { productId } = customProps || {};
+import { Link } from './Link';
+import { ProductCarousel } from './ProductCarousel';
+import { ProductDetails } from './ProductDetails';
 
-  const [product, setProduct] = useState(null);
+// TODO: Fix and reuse
+interface Product {
+  productName?: {
+    ['en-US']: string;
+  };
+  productSku: string;
+}
+
+interface ProductDetailPageProps {
+  blok: SbBlokData;
+  customProps: {
+    productId: string;
+  };
+}
+
+export const ProductDetailPage = ({
+  blok,
+  customProps,
+}: ProductDetailPageProps) => {
+  const { productId } = customProps;
+
+  const [product, setProduct] = useState<null | Product>(null);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
+  const [error, setError] = useState('');
 
   useEffect(() => {
     if (!productId) {
@@ -15,6 +55,7 @@ export const ProductDetailPage = ({ blok, customProps }) => {
         'No productId provided. Try /product/showman or hobbit-123 or mealprep',
       );
       setLoading(false);
+
       return;
     }
 
@@ -63,7 +104,7 @@ export const ProductDetailPage = ({ blok, customProps }) => {
           setError('Product not found');
         }
       } catch (err) {
-        setError(err.message || 'Unknown error');
+        setError(err instanceof Error ? err.message : 'Unknown error');
       } finally {
         setLoading(false);
       }
@@ -75,14 +116,98 @@ export const ProductDetailPage = ({ blok, customProps }) => {
   if (loading) return <p>Loading product details...</p>;
   if (error) return <p>{error}</p>;
 
+  const items = [
+    { href: '#', title: '[Category]' },
+    { href: '#', title: '[Subcategory]' },
+    { href: '#', title: '[Product]' },
+  ].map((item, index) => (
+    <Link href={item.href} key={index}>
+      {item.title}
+    </Link>
+  ));
+
+  const SLIDES = [
+    <Image src="https://placehold.co/600x600?text=Placeholder%201" />,
+    <Image src="https://placehold.co/600x600?text=Placeholder%202" />,
+    <Image src="https://placehold.co/600x600?text=Placeholder%203" />,
+    <Image src="https://placehold.co/600x600?text=Placeholder%204" />,
+  ];
+
   return (
-    <div {...storyblokEditable(blok)}>
-      <h1>{product.productName?.['en-US'] || 'No product name'}</h1>
-      <p>
-        {product.productDescription?.['en-US'] || 'No description available'}
-      </p>
-      <p>SKU: {product.productSku}</p>
-      {/* Add more product fields as needed */}
-    </div>
+    <>
+      <Breadcrumbs mb="lg">{items}</Breadcrumbs>
+
+      <Grid {...storyblokEditable(blok)}>
+        <Grid.Col span={{ base: 12, md: 7 }}>
+          <Stack gap="sm">
+            <ProductCarousel slides={SLIDES} />
+          </Stack>
+        </Grid.Col>
+        <Grid.Col span={{ base: 12, md: 5 }}>
+          <Stack gap="lg">
+            <Stack gap={5}>
+              <Title>
+                {product?.productName?.['en-US'] || 'No product name'}
+              </Title>
+              <Rating fractions={2} readOnly value={3.5} />
+              <Text component="div" size="lg">
+                <NumberFormatter prefix="$ " thousandSeparator value={99.99} />
+              </Text>
+            </Stack>
+            <Stack gap={0}>
+              <Text fw={700} size="sm" tt="uppercase">
+                Color
+              </Text>
+              <Group gap="xs">
+                <ColorSwatch color="#009790" component="button" />
+                <ColorSwatch
+                  color="rgba(234, 22, 174, 0.5)"
+                  component="button"
+                />
+                <ColorSwatch
+                  color="var(--mantine-color-orange-5)"
+                  component="button"
+                />
+              </Group>
+            </Stack>
+            <Stack gap={0}>
+              <Group justify="space-between">
+                <Text fw={700} size="sm" tt="uppercase">
+                  Size
+                </Text>
+                <Link c="dimmed" href="#" size="sm">
+                  Size Guide
+                </Link>
+              </Group>
+              <Group gap="xs">
+                <Button variant="outline">XS</Button>
+                <Button variant="outline">S</Button>
+                <Button variant="outline">M</Button>
+                <Button variant="outline">L</Button>
+                <Button variant="outline">XL</Button>
+                <Button variant="outline">XXL</Button>
+              </Group>
+            </Stack>
+            <Group gap="xs" wrap="nowrap">
+              <Button fullWidth variant="filled">
+                Add to Cart
+              </Button>
+              <ActionIcon
+                aria-label="Save to Wishlist"
+                size="input-sm"
+                variant="outline"
+              >
+                <IconHeart />
+              </ActionIcon>
+            </Group>
+            <Text c="dimmed" component={Center<'div'>} size="xs" tt="uppercase">
+              Free Shipping for $50+ Orders and Free Returns
+            </Text>
+          </Stack>
+          <Divider mt="md" />
+          {product && <ProductDetails product={product} />}
+        </Grid.Col>
+      </Grid>
+    </>
   );
 };

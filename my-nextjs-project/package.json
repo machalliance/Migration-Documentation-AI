@@ -6,13 +6,13 @@
     "packages/*"
   ],
   "scripts": {
-    "build": "npm --workspace=web build",
-    "dev": "npm --workspace=web dev",
-    "format": "npm prettier --write .",
-    "lint": "npm --workspace=web lint",
-    "lint:fix": "npm --workspace=web lint:fix",
-    "start": "npm --workspace=web start",
-    "typecheck": "npm --workspace=web typecheck"
+    "build": "npm run build --workspace=web",
+    "dev": "npm run dev --workspace=web",
+    "format": "npx prettier --write .",
+    "lint": "npm run lint --workspace=web",
+    "lint:fix": "npm run lint:fix --workspace=web",
+    "start": "npm run start --workspace=web",
+    "typecheck": "npm run typecheck --workspace=web"
   },
   "devDependencies": {
     "prettier": "3.6.2",

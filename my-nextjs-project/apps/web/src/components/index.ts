@@ -1,6 +1,12 @@
 export { Feature } from './Feature';
+export { Footer } from './Footer';
 export { Grid } from './Grid';
+export { Header } from './Header';
+export { Link } from './Link';
+export { Logo } from './Logo';
 export { Page } from './Page';
+export { ProductCarousel } from './ProductCarousel';
 export { ProductDetailPage } from './ProductDetailPage';
+export { Story } from './Story';
 export { StoryblokProvider } from './StoryblokProvider';
 export { Teaser } from './Teaser';

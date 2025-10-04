@@ -1,12 +1,15 @@
+import { Grid as MantineGrid, GridCol as MantineGridCol } from '@mantine/core';
 import {
   storyblokEditable,
   StoryblokServerComponent,
 } from '@storyblok/react/rsc';
 
 export const Grid = ({ blok }) => (
-  <div {...storyblokEditable(blok)} className="grid">
+  <MantineGrid {...storyblokEditable(blok)}>
     {blok.columns.map((nestedBlok) => (
-      <StoryblokServerComponent blok={nestedBlok} key={nestedBlok._uid} />
+      <MantineGridCol key={nestedBlok._uid} span={{ base: 12, md: 4 }}>
+        <StoryblokServerComponent blok={nestedBlok} />
+      </MantineGridCol>
     ))}
-  </div>
+  </MantineGrid>
 );

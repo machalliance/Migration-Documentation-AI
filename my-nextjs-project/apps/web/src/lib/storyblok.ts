@@ -15,7 +15,8 @@ export const getStoryblokApi = storyblokInit({
     grid: Grid,
     page: Page,
     'product-detail-page': ProductDetailPage,
-    teaser: Teaser,
+    // teaser: Teaser,
+    teaser: ({ blok }) => null,
   },
   use: [apiPlugin],
 });
