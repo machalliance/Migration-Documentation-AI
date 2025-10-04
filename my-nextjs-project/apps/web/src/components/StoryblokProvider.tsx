@@ -1,8 +1,13 @@
 'use client';
 
+import type { PropsWithChildren } from 'react';
+
 import { getStoryblokApi } from '#lib';
 
-export function StoryblokProvider({ children }) {
+type StoryblokProviderProps = PropsWithChildren;
+
+export function StoryblokProvider({ children }: StoryblokProviderProps) {
   getStoryblokApi();
+
   return children;
 }

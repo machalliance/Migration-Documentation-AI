@@ -11,8 +11,10 @@
     "${configDir}/*.ts",
     "${configDir}/.next/types/**/*.ts",
     "${configDir}/next-env.d.ts",
-    "${configDir}/types/**/*.d.ts",
+    "${configDir}/types/**/*.ts",
     ".next/types/**/*.ts"
   ],
-  "exclude": ["node_modules"]
+  "exclude": [
+    "node_modules"
+  ]
 }

@@ -1,0 +1,32 @@
+.root {
+  &:global(.thumbnailsCarousel) {
+    :global(.mantine-Carousel-slide) {
+      cursor: pointer;
+    }
+    :global(.selectedSlide) {
+      border: 5px solid var(--mantine-color-blue-6);
+    }
+  }
+}
+
+/** Show controls on hover*/
+.controls {
+  transition: opacity 150ms ease;
+  opacity: 0;
+}
+
+/** Hide control when inactive */
+.root {
+  &:hover {
+    .controls {
+      opacity: 1;
+    }
+  }
+}
+
+.control {
+  &[data-inactive] {
+    opacity: 0;
+    cursor: default;
+  }
+}
