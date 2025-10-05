@@ -9,8 +9,8 @@ import { useDisclosure } from '@mantine/hooks';
 import clsx from 'clsx';
 
 import { Logo } from '#components';
+import { COMPANY_LINKS, HELP_LINKS, PRODUCT_LINKS } from '#constants';
 
-import { COMPANY_LINKS, HELP_LINKS, PRODUCT_LINKS } from '../constants';
 import { HeaderDesktopNavigation } from './Header.DesktopNavigation';
 import { HeaderMobileNavigation } from './Header.MobileNavigation';
 

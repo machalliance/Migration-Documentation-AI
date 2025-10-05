@@ -10,7 +10,8 @@ import {
 } from '@tabler/icons-react';
 import clsx from 'clsx';
 
-import { COPYRIGHT_TEXT, FOOTER_LINKS } from './constants';
+import { COPYRIGHT_TEXT, FOOTER_LINKS } from '#constants';
+
 import { Logo } from './Logo';
 
 type FooterProps = HTMLAttributes<HTMLDivElement>;

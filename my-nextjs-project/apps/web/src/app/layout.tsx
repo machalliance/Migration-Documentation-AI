@@ -7,9 +7,9 @@ import classes from './layout.module.css';
 import type { Metadata, Viewport } from 'next';
 
 import { Container, mantineHtmlProps, MantineProvider } from '@mantine/core';
-import { COMPANY_NAME } from 'src/components/constants';
 
 import { Footer, Header, StoryblokProvider } from '#components';
+import { COMPANY_NAME } from '#constants';
 import { theme } from '#theme';
 
 export const metadata: Metadata = {
