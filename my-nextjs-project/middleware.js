@@ -35,7 +35,7 @@ export default async function middleware(req) {
     console.log('Validations Passed')
 
     // Authentication check 
-    const authHeader = req.headers.get('authorization')
+    const authHeader = req.headers.get('Authorization')
 
     if (!authHeader) {
         console.log('Authentication header missing')
