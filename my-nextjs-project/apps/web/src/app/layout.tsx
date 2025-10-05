@@ -7,6 +7,8 @@ import classes from './layout.module.css';
 import type { Metadata, Viewport } from 'next';
 
 import { Container, mantineHtmlProps, MantineProvider } from '@mantine/core';
+import { Analytics } from '@vercel/analytics/next';
+import { SpeedInsights } from '@vercel/speed-insights/next';
 
 import { Footer, Header, StoryblokProvider } from '#components';
 import { COMPANY_NAME } from '#constants';
@@ -48,6 +50,8 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
             </div>
           </StoryblokProvider>
         </MantineProvider>
+        <Analytics />
+        <SpeedInsights />
       </body>
     </html>
   );
