@@ -12,7 +12,7 @@
     "build": "next build",
     "cms:generate": "npx storyblok types generate --filename components --space 287348870586574 --verbose",
     "cms:pull": "npx storyblok components pull  --space 287348870586574",
-    "dev": "next dev",
+    "dev": "next dev --experimental-https",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
     "start": "next start",
