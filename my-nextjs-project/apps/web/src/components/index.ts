@@ -1,8 +1,11 @@
+export { CollectionPage } from './CollectionPage';
 export { Feature } from './Feature';
 export { Footer } from './Footer';
 export { Grid } from './Grid';
 export { Header } from './Header';
+export { Hero } from './Hero';
 export { Link } from './Link';
+export { LinkButton } from './LinkButton';
 export { Logo } from './Logo';
 export { Page } from './Page';
 export { ProductCarousel } from './ProductCarousel';
