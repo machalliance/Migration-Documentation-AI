@@ -1,4 +1,8 @@
+'use client';
+
 import classes from './Header.module.css';
+
+import type { ComponentProps } from 'react';
 
 import {
   ActionIcon,
@@ -23,6 +27,10 @@ import type { NavItem } from './Header.interfaces';
 import { HeaderAccountMenu } from './Header.AccountMenu';
 import { HeaderMenu } from './Header.Menu';
 
+const MegaMenuLink = (props: ComponentProps<typeof Link>) => {
+  return <Link {...props} underline="never" />;
+};
+
 interface HeaderDesktopNavigationProps {
   links: {
     collections: NavItem[];
@@ -36,11 +44,11 @@ export function HeaderDesktopNavigation({
 }: HeaderDesktopNavigationProps) {
   const theme = useMantineTheme();
 
-    <UnstyledButton
   const collectionLinks = links.collections.map((item) => (
+    <UnstyledButton<typeof MegaMenuLink>
       className={classes.subLink}
-      component={Link}
-      href={item.link}
+      component={MegaMenuLink}
+      href={item.href}
       key={item.label}
     >
       <Group align="flex-start" wrap="nowrap">
@@ -50,7 +58,7 @@ export function HeaderDesktopNavigation({
           </ThemeIcon>
         )}
         <div>
-          <Text fw={500} size="sm">
+          <Text c="black" fw={500} size="sm">
             {item.label}
           </Text>
           <Text c="dimmed" size="xs">

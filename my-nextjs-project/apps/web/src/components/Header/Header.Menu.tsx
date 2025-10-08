@@ -3,11 +3,10 @@ import classes from './Header.module.css';
 import { Text, UnstyledButton } from '@mantine/core';
 import Link from 'next/link';
 
+import type { NavItem } from './Header.interfaces';
+
 interface HeaderMenuProps {
-  items: {
-    label: string;
-    link: string;
-  }[];
+  items: NavItem[];
 }
 
 export function HeaderMenu({ items }: HeaderMenuProps) {
@@ -15,7 +14,7 @@ export function HeaderMenu({ items }: HeaderMenuProps) {
     <UnstyledButton
       className={classes.subLink}
       component={Link}
-      href={item.link}
+      href={item.href}
       key={item.label}
     >
       <div>

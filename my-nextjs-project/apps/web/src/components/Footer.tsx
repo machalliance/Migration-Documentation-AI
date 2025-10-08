@@ -23,7 +23,7 @@ export function Footer({ className }: FooterProps) {
       <Text<'a'>
         className={classes.link}
         component="a"
-        href={link.link}
+        href={link.href}
         key={link.label}
       >
         {link.label}
