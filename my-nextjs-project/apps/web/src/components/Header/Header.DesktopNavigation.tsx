@@ -25,9 +25,9 @@ import { HeaderMenu } from './Header.Menu';
 
 interface HeaderDesktopNavigationProps {
   links: {
+    collections: NavItem[];
     company: NavItem[];
     help: NavItem[];
-    products: NavItem[];
   };
 }
 
@@ -36,8 +36,8 @@ export function HeaderDesktopNavigation({
 }: HeaderDesktopNavigationProps) {
   const theme = useMantineTheme();
 
-  const productLinks = links.products.map((item) => (
     <UnstyledButton
+  const collectionLinks = links.collections.map((item) => (
       className={classes.subLink}
       component={Link}
       href={item.link}
@@ -78,7 +78,7 @@ export function HeaderDesktopNavigation({
             <Link className={classes.link} href="#" underline="never">
               <Center inline>
                 <Box component="span" mr={5}>
-                  Products
+                  Collections
                 </Box>
                 <IconChevronDown color={theme.colors.blue[6]} size={16} />
               </Center>
@@ -87,7 +87,7 @@ export function HeaderDesktopNavigation({
 
           <HoverCard.Dropdown style={{ overflow: 'hidden' }}>
             <Group justify="space-between" px="md">
-              <Text fw={500}>Products</Text>
+              <Text fw={500}>Collections</Text>
               <Link fz="xs" href="#">
                 View all
               </Link>
@@ -96,7 +96,7 @@ export function HeaderDesktopNavigation({
             <Divider my="sm" />
 
             <SimpleGrid cols={2} spacing={0}>
-              {productLinks}
+              {collectionLinks}
             </SimpleGrid>
 
             <div className={classes.dropdownFooter}>

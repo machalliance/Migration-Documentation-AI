@@ -27,9 +27,9 @@ import { HeaderMenu } from './Header.Menu';
 
 interface HeaderMobileNavigationProps {
   links: {
+    collections: NavItem[];
     company: NavItem[];
     help: NavItem[];
-    products: NavItem[];
   };
   onClose: () => void;
   open: boolean;
@@ -40,7 +40,7 @@ export function HeaderMobileNavigation({
   onClose,
   open,
 }: HeaderMobileNavigationProps) {
-  const [productLinksOpened, { toggle: toggleProductLinks }] =
+  const [collectionLinksOpened, { toggle: toggleCollectionLinks }] =
     useDisclosure(false);
   const [companyLinksOpened, { toggle: toggleCompanyLinks }] =
     useDisclosure(false);
@@ -63,16 +63,19 @@ export function HeaderMobileNavigation({
         <Link className={classes.link} href="/">
           Home
         </Link>
-        <UnstyledButton className={classes.link} onClick={toggleProductLinks}>
+        <UnstyledButton
+          className={classes.link}
+          onClick={toggleCollectionLinks}
+        >
           <Center inline>
             <Box component="span" mr={5}>
-              Products
+              Collections
             </Box>
             <IconChevronDown color={theme.colors.blue[6]} size={16} />
           </Center>
         </UnstyledButton>
-        <Collapse in={productLinksOpened}>
-          <HeaderMenu items={links.products} />
+        <Collapse in={collectionLinksOpened}>
+          <HeaderMenu items={links.collections} />
         </Collapse>
         <UnstyledButton className={classes.link} onClick={toggleCompanyLinks}>
           <Center inline>

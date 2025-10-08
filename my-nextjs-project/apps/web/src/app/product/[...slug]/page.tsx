@@ -6,13 +6,15 @@ import { Story } from '#components';
 export default async function ProductPage({
   params,
 }: PageProps<'/product/[...slug]'>) {
-  const { slug } = await params;
+  const { slug: slugParts = [] } = await params;
 
-  const productId = slug.join('/');
+  const productId = slugParts.join('/');
+
+  const slug = `/product/${productId}`;
 
   return (
     <Suspense fallback={<Loader type="dots" />}>
-      <Story customProps={{ productId }} slug="product" />
+      <Story customProps={{ productId }} slug={slug} />
     </Suspense>
   );
 }

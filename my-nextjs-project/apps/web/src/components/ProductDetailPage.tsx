@@ -117,8 +117,8 @@ export const ProductDetailPage = ({
   if (error) return <p>{error}</p>;
 
   const items = [
-    { href: '#', title: '[Category]' },
-    { href: '#', title: '[Subcategory]' },
+    { href: '#', title: '[Collection]' },
+    { href: '#', title: '[Subcollection]' },
     { href: '#', title: '[Product]' },
   ].map((item, index) => (
     <Link href={item.href} key={index}>

@@ -12,57 +12,56 @@ import {
   IconWoman,
 } from '@tabler/icons-react';
 
+export const COLLECTION_LINKS = [
+  {
+    description: 'Lorem ipsum dolor sit amet consectetur adipisicing elit.',
+    href: '/collection/women',
+    icon: IconWoman,
+    label: 'Women',
+  },
+  {
+    description: 'Lorem ipsum dolor sit amet consectetur adipisicing elit.',
+    href: '/collection/men',
+    icon: IconMan,
+    label: 'Men',
+  },
+  {
+    description: 'Lorem ipsum dolor sit amet consectetur adipisicing elit.',
+    href: '/collection/kids',
+    icon: IconBabyCarriage,
+    label: 'Kids',
+  },
+  {
+    description: 'Lorem ipsum dolor sit amet consectetur adipisicing elit.',
+    href: '/collection/sale',
+    icon: IconCoin,
+    label: 'Sale',
+  },
+];
+
 export const COMPANY_LINKS = [
-  { icon: IconBuilding, label: 'About', link: '/company/about' },
-  { icon: IconBriefcase, label: 'Careers', link: '/company/careers' },
-  { icon: IconArticle, label: 'Blog', link: '/company/blog' },
+  { href: '/company/about', icon: IconBuilding, label: 'About' },
+  { href: '/company/careers', icon: IconBriefcase, label: 'Careers' },
+  { href: '/company/blog', icon: IconArticle, label: 'Blog' },
 ];
 
 export const COMPANY_NAME = 'ACME';
 export const COPYRIGHT_TEXT = `${new Date().getFullYear().toString()} ${COMPANY_NAME}. All rights reserved.`;
 
 export const HELP_LINKS = [
-  { icon: IconShoppingCart, label: 'Order Status', link: '/help/order-status' },
+  { href: '/help/order-status', icon: IconShoppingCart, label: 'Order Status' },
   {
+    href: '/help/shipping-and-returns',
     icon: IconTruck,
     label: 'Shipping & Returns',
-    link: '/help/shipping-and-returns',
   },
-  { icon: IconRuler, label: 'Size Guides', link: '/help/size-guides' },
-  { icon: IconMail, label: 'Contact Us', link: '/help/contact-us' },
+  { href: '/help/size-guides', icon: IconRuler, label: 'Size Guides' },
+  { href: '/help/contact-us', icon: IconMail, label: 'Contact Us' },
 ];
-
-export const PRODUCT_LINKS = [
-  {
-    description: 'Lorem ipsum dolor sit amet consectetur adipisicing elit.',
-    icon: IconWoman,
-    label: 'Women',
-    link: '/product/women',
-  },
-  {
-    description: 'Lorem ipsum dolor sit amet consectetur adipisicing elit.',
-    icon: IconMan,
-    label: 'Men',
-    link: '/product/men',
-  },
-  {
-    description: 'Lorem ipsum dolor sit amet consectetur adipisicing elit.',
-    icon: IconBabyCarriage,
-    label: 'Kids',
-    link: '/product/kids',
-  },
-  {
-    description: 'Lorem ipsum dolor sit amet consectetur adipisicing elit.',
-    icon: IconCoin,
-    label: 'Sale',
-    link: '/product/sale',
-  },
-];
-
 export const FOOTER_LINKS = [
   {
-    label: 'Products',
-    links: PRODUCT_LINKS,
+    label: 'Collections',
+    links: COLLECTION_LINKS,
   },
   {
     label: 'Company',
