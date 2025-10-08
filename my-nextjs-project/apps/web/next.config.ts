@@ -14,7 +14,7 @@ const config: NextConfig = {
     browserDebugInfoInTerminal: true,
     cssChunking: true,
     devtoolSegmentExplorer: true,
-    optimizePackageImports: ['@repo/ui'],
+    optimizePackageImports: ['@mantine/core', '@mantine/hooks', '@repo/ui'],
     optimizeRouterScrolling: true,
     turbopackRemoveUnusedExports: true,
     turbopackTreeShaking: true,
