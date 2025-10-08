@@ -29,6 +29,7 @@
   "npm.packageManager": "pnpm",
   "prettier.enable": true,
   "search.exclude": {
+    "**/.next": true,
     "**/node_modules": true,
     "**/package-lock.json": true
   },
