@@ -1,6 +1,10 @@
-import { storyblokEditable } from '@storyblok/react/rsc';
+import { type SbBlokData, storyblokEditable } from '@storyblok/react/rsc';
 
-export function Teaser({ blok }) {
+interface TeaserProps {
+  blok: SbBlokData;
+}
+
+export function Teaser({ blok }: TeaserProps) {
   return (
     <div className="teaser" {...storyblokEditable(blok)}>
       <h1>{blok.headline}</h1>
