@@ -2,6 +2,7 @@
 
 import {
   ActionIcon,
+  Anchor,
   Breadcrumbs,
   Button,
   Center,
@@ -15,14 +16,18 @@ import {
   Stack,
   Text,
   Title,
+  UnstyledButton,
 } from '@mantine/core';
+import { useDisclosure } from '@mantine/hooks';
 import { type SbBlokData, storyblokEditable } from '@storyblok/react/rsc';
 import { IconHeart } from '@tabler/icons-react';
 import React, { useEffect, useState } from 'react';
 
 import { Link } from './Link';
+import { Modal } from './Modal';
 import { ProductCarousel } from './ProductCarousel';
 import { ProductDetails } from './ProductDetails';
+import { SizeGuide } from './SizeGuide';
 
 // TODO: Fix and reuse
 interface Product {
@@ -44,6 +49,11 @@ export const ProductDetailPage = ({
   customProps,
 }: ProductDetailPageProps) => {
   const { productId } = customProps;
+
+  const [
+    isSizeGuideModalOpen,
+    { close: closeSizeGuideModal, open: openSizeGuideModal },
+  ] = useDisclosure(false);
 
   const [product, setProduct] = useState<null | Product>(null);
   const [loading, setLoading] = useState(true);
@@ -175,9 +185,14 @@ export const ProductDetailPage = ({
                 <Text fw={700} size="sm" tt="uppercase">
                   Size
                 </Text>
-                <Link c="dimmed" href="#" size="sm">
+                <Anchor<typeof UnstyledButton>
+                  c="dimmed"
+                  component={UnstyledButton}
+                  onClick={openSizeGuideModal}
+                  size="sm"
+                >
                   Size Guide
-                </Link>
+                </Anchor>
               </Group>
               <Group gap="xs">
                 <Button variant="outline">XS</Button>
@@ -208,6 +223,19 @@ export const ProductDetailPage = ({
           {product && <ProductDetails product={product} />}
         </Grid.Col>
       </Grid>
+      <Modal
+        centered
+        onClose={closeSizeGuideModal}
+        opened={isSizeGuideModalOpen}
+        size="lg"
+        title={
+          <Text fw={700} size="lg">
+            Size Guide
+          </Text>
+        }
+      >
+        <SizeGuide />
+      </Modal>
     </>
   );
 };
