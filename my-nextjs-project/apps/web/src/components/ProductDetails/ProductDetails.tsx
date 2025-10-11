@@ -1,7 +1,13 @@
 import classes from './ProductDetails.module.css';
 
-import { Accordion, List, Text } from '@mantine/core';
-import { IconPlus } from '@tabler/icons-react';
+import { Accordion, List, Text, ThemeIcon } from '@mantine/core';
+import {
+  Icon360View,
+  IconDownload,
+  IconRun,
+  IconSend,
+  IconTestPipe,
+} from '@tabler/icons-react';
 
 interface ProductDetailsProps {
   product: {
@@ -15,13 +21,12 @@ interface ProductDetailsProps {
 export function ProductDetails({ product }: ProductDetailsProps) {
   return (
     <Accordion
-      chevron={<IconPlus />}
+      chevronIconSize={22}
       classNames={{
         content: classes.accordionContent,
         control: classes.accordionControl,
       }}
       defaultValue="DetailsAndFit"
-      transitionDuration={0}
     >
       <Accordion.Item value="DetailsAndFit">
         <Accordion.Control aria-label="Details & Fit">
@@ -34,16 +39,52 @@ export function ProductDetails({ product }: ProductDetailsProps) {
             {product.productDescription?.['en-US'] ||
               'No description available'}
           </p>
-          <List>
-            <List.Item>Clone or download repository from GitHub</List.Item>
-            <List.Item>Install dependencies with yarn</List.Item>
-            <List.Item>
+          <List center classNames={{ root: classes.list }} spacing="sm">
+            <List.Item
+              icon={
+                <ThemeIcon c="dimmed" size="lg" variant="white">
+                  <Icon360View />
+                </ThemeIcon>
+              }
+            >
+              Clone or download repository from GitHub
+            </List.Item>
+            <List.Item
+              icon={
+                <ThemeIcon c="dimmed" size="lg" variant="white">
+                  <IconDownload />
+                </ThemeIcon>
+              }
+            >
+              Install dependencies with yarn
+            </List.Item>
+            <List.Item
+              icon={
+                <ThemeIcon c="dimmed" size="lg" variant="white">
+                  <IconRun />
+                </ThemeIcon>
+              }
+            >
               To start development server run npm start command
             </List.Item>
-            <List.Item>
+            <List.Item
+              icon={
+                <ThemeIcon c="dimmed" size="lg" variant="white">
+                  <IconTestPipe />
+                </ThemeIcon>
+              }
+            >
               Run tests to make sure your changes do not break the build
             </List.Item>
-            <List.Item>Submit a pull request once you are done</List.Item>
+            <List.Item
+              icon={
+                <ThemeIcon c="dimmed" size="lg" variant="white">
+                  <IconSend />
+                </ThemeIcon>
+              }
+            >
+              Submit a pull request once you are done
+            </List.Item>
           </List>
           <p>SKU: {product.productSku}</p>
         </Accordion.Panel>
