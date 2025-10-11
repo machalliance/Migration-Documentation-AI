@@ -1,0 +1,653 @@
+[
+  {
+    "name": "collaboration",
+    "display_name": "Collaboration",
+    "description": "",
+    "created_at": "2025-10-01T16:47:59.758Z",
+    "updated_at": "2025-10-01T16:50:30.595Z",
+    "id": 96860896296102,
+    "schema": {
+      "name": {
+        "type": "text",
+        "pos": 0,
+        "id": "4lTouTU-SkCw4cB0hCFgjg",
+        "required": true,
+        "translatable": true
+      },
+      "description": {
+        "type": "textarea",
+        "pos": 1,
+        "id": "nVVrgYyHQXK0JRLrLXmwAQ",
+        "translatable": true
+      },
+      "media": {
+        "type": "multiasset",
+        "pos": 2,
+        "id": "Z2wDL8XfTmqlDWNIAo7BUw"
+      },
+      "organizations": {
+        "type": "options",
+        "pos": 3,
+        "is_reference_type": true,
+        "source": "internal_stories",
+        "entry_appearance": "card",
+        "allow_advanced_search": true,
+        "display_name": "Organizations",
+        "required": true,
+        "filter_content_type": [
+          "organization"
+        ],
+        "id": "yTU-aUfBSHSm7WiqMh9Z8A"
+      }
+    },
+    "image": null,
+    "preview_field": "name",
+    "is_root": true,
+    "preview_tmpl": null,
+    "is_nestable": true,
+    "all_presets": [],
+    "preset_id": null,
+    "real_name": "Collaboration",
+    "component_group_uuid": "34d4ebc6-d55b-4a05-97c5-fc1bd7631442",
+    "color": null,
+    "icon": null,
+    "internal_tags_list": [],
+    "internal_tag_ids": [],
+    "content_type_asset_preview": null,
+    "metadata": {}
+  },
+  {
+    "name": "collection-page",
+    "display_name": "Collection",
+    "description": "",
+    "created_at": "2025-10-06T16:23:13.099Z",
+    "updated_at": "2025-10-08T23:15:17.639Z",
+    "id": 98624278939193,
+    "schema": {
+      "name": {
+        "type": "text",
+        "pos": 0,
+        "id": "-HZ-Sm0-SX6gGHLgbsxtYw",
+        "display_name": "Name",
+        "required": true
+      },
+      "title": {
+        "type": "text",
+        "pos": 1,
+        "display_name": "Title",
+        "required": true,
+        "translatable": true,
+        "id": "SuFwbs4WRxebbBeUn7HMzg"
+      },
+      "intro": {
+        "type": "bloks",
+        "pos": 2,
+        "id": "tzspUQYvStWwWZ9VAjrvkA",
+        "display_name": "Intro",
+        "restrict_type": "",
+        "restrict_components": true,
+        "component_whitelist": [
+          "hero"
+        ],
+        "required": true,
+        "minimum": 1,
+        "maximum": 1
+      }
+    },
+    "image": null,
+    "preview_field": "name",
+    "is_root": true,
+    "preview_tmpl": null,
+    "is_nestable": false,
+    "all_presets": [],
+    "preset_id": null,
+    "real_name": "Collection",
+    "component_group_uuid": "b07aee8c-e04d-431c-9fc7-7cbbabb2e478",
+    "color": null,
+    "icon": "gallery-vertical-end",
+    "internal_tags_list": [],
+    "internal_tag_ids": [],
+    "content_type_asset_preview": null,
+    "metadata": {}
+  },
+  {
+    "name": "feature",
+    "display_name": null,
+    "description": null,
+    "created_at": "2025-09-23T13:34:58.126Z",
+    "updated_at": "2025-09-23T13:34:58.126Z",
+    "id": 93982302731513,
+    "schema": {
+      "name": {
+        "type": "text",
+        "id": "D4syvJKRQbqaLFc9DGMGyg"
+      }
+    },
+    "image": null,
+    "preview_field": null,
+    "is_root": false,
+    "preview_tmpl": null,
+    "is_nestable": true,
+    "all_presets": [],
+    "preset_id": null,
+    "real_name": "feature",
+    "component_group_uuid": "192e9501-2f64-4749-b9ab-e234a308bfad",
+    "color": null,
+    "icon": null,
+    "internal_tags_list": [],
+    "internal_tag_ids": [],
+    "content_type_asset_preview": null,
+    "metadata": {}
+  },
+  {
+    "name": "grid",
+    "display_name": null,
+    "description": null,
+    "created_at": "2025-09-23T13:34:58.116Z",
+    "updated_at": "2025-10-08T23:10:20.720Z",
+    "id": 93982302690552,
+    "schema": {
+      "columns": {
+        "type": "bloks",
+        "id": "HIMs92DrSfWNc_xM73eALA",
+        "required": true
+      }
+    },
+    "image": null,
+    "preview_field": null,
+    "is_root": false,
+    "preview_tmpl": null,
+    "is_nestable": true,
+    "all_presets": [],
+    "preset_id": null,
+    "real_name": "grid",
+    "component_group_uuid": "192e9501-2f64-4749-b9ab-e234a308bfad",
+    "color": null,
+    "icon": null,
+    "internal_tags_list": [],
+    "internal_tag_ids": [],
+    "content_type_asset_preview": null,
+    "metadata": {}
+  },
+  {
+    "name": "hero",
+    "display_name": "Hero",
+    "description": "",
+    "created_at": "2025-10-06T16:36:29.929Z",
+    "updated_at": "2025-10-07T18:05:33.380Z",
+    "id": 98627542755093,
+    "schema": {
+      "name": {
+        "type": "text",
+        "pos": 0,
+        "required": true,
+        "id": "m-LeeOpYTBO_ytUmw6iSQw"
+      },
+      "background": {
+        "type": "asset",
+        "pos": 1,
+        "id": "9apUvcyHRuyXm0IvF0A0RA",
+        "display_name": "Background",
+        "required": true,
+        "filetypes": [
+          "images",
+          "videos"
+        ],
+        "allow_external_url": true
+      },
+      "heading": {
+        "type": "richtext",
+        "pos": 2,
+        "id": "Th20DfAcSayVUL0S71p42A",
+        "display_name": "Heading",
+        "required": true,
+        "translatable": true
+      },
+      "copy": {
+        "type": "richtext",
+        "pos": 3,
+        "id": "7WAJ_ksYTHSMT1A-aCKaog",
+        "translatable": true
+      },
+      "callToAction": {
+        "type": "bloks",
+        "pos": 4,
+        "id": "y5Xy0DfsTn2kU341lJhj-g",
+        "display_name": "Call to Action",
+        "restrict_type": "",
+        "restrict_components": true,
+        "component_whitelist": [
+          "linkButton"
+        ],
+        "minimum": 1
+      }
+    },
+    "image": null,
+    "preview_field": "name",
+    "is_root": false,
+    "preview_tmpl": null,
+    "is_nestable": true,
+    "all_presets": [],
+    "preset_id": null,
+    "real_name": "Hero",
+    "component_group_uuid": "192e9501-2f64-4749-b9ab-e234a308bfad",
+    "color": null,
+    "icon": null,
+    "internal_tags_list": [],
+    "internal_tag_ids": [],
+    "content_type_asset_preview": null,
+    "metadata": {}
+  },
+  {
+    "name": "linkButton",
+    "display_name": "Link Button",
+    "description": "",
+    "created_at": "2025-10-07T17:38:28.979Z",
+    "updated_at": "2025-10-07T18:07:03.445Z",
+    "id": 98996670383479,
+    "schema": {
+      "label": {
+        "type": "text",
+        "pos": 1,
+        "id": "dhRXd_ccSqywHU48SN8DBA",
+        "display_name": "Label",
+        "required": true,
+        "translatable": true
+      },
+      "href": {
+        "type": "text",
+        "pos": 2,
+        "id": "jWiYcE20RfqRi-gk6uIzTQ",
+        "display_name": "URL"
+      }
+    },
+    "image": null,
+    "preview_field": "name",
+    "is_root": false,
+    "preview_tmpl": null,
+    "is_nestable": true,
+    "all_presets": [],
+    "preset_id": null,
+    "real_name": "Link Button",
+    "component_group_uuid": "192e9501-2f64-4749-b9ab-e234a308bfad",
+    "color": null,
+    "icon": null,
+    "internal_tags_list": [],
+    "internal_tag_ids": [],
+    "content_type_asset_preview": null,
+    "metadata": {}
+  },
+  {
+    "name": "marketing_category",
+    "display_name": "Marketing Category",
+    "description": "",
+    "created_at": "2025-10-01T17:30:43.316Z",
+    "updated_at": "2025-10-01T17:31:49.050Z",
+    "id": 96871396629737,
+    "schema": {
+      "name": {
+        "type": "text",
+        "pos": 0,
+        "required": true,
+        "translatable": true,
+        "id": "scSuJrbnTAC62WG4P2HlwA"
+      },
+      "description": {
+        "type": "textarea",
+        "pos": 1,
+        "id": "FeOS_0sJSDmfZ9bNp9IzQA",
+        "translatable": true
+      },
+      "creative": {
+        "type": "text",
+        "pos": 2,
+        "id": "3yDxM9ThRE2py-wmdZ0WZw"
+      }
+    },
+    "image": null,
+    "preview_field": "name",
+    "is_root": true,
+    "preview_tmpl": null,
+    "is_nestable": true,
+    "all_presets": [],
+    "preset_id": null,
+    "real_name": "Marketing Category",
+    "component_group_uuid": "34d4ebc6-d55b-4a05-97c5-fc1bd7631442",
+    "color": null,
+    "icon": null,
+    "internal_tags_list": [],
+    "internal_tag_ids": [],
+    "content_type_asset_preview": null,
+    "metadata": {}
+  },
+  {
+    "name": "organization",
+    "display_name": "Organization",
+    "description": "",
+    "created_at": "2025-10-01T16:36:06.903Z",
+    "updated_at": "2025-10-01T16:46:26.484Z",
+    "id": 96857976446106,
+    "schema": {
+      "name": {
+        "type": "text",
+        "pos": 0,
+        "id": "dPxzmbLPRYWoxggq3uxZ2Q",
+        "required": true,
+        "translatable": false
+      },
+      "description": {
+        "type": "textarea",
+        "pos": 1,
+        "id": "fM9f63fNRvGiF6enisZfYQ",
+        "translatable": true
+      },
+      "media": {
+        "type": "multiasset",
+        "pos": 2,
+        "id": "ooMmVjhCQD6Xic8nWaekcw"
+      },
+      "people": {
+        "type": "options",
+        "pos": 3,
+        "is_reference_type": true,
+        "source": "internal_stories",
+        "entry_appearance": "link",
+        "allow_advanced_search": true,
+        "id": "zkMtqWAjSnqlYa7vlQ8Qcw",
+        "display_name": "People",
+        "filter_content_type": [
+          "person"
+        ]
+      }
+    },
+    "image": null,
+    "preview_field": "name",
+    "is_root": true,
+    "preview_tmpl": null,
+    "is_nestable": true,
+    "all_presets": [],
+    "preset_id": null,
+    "real_name": "Organization",
+    "component_group_uuid": "34d4ebc6-d55b-4a05-97c5-fc1bd7631442",
+    "color": null,
+    "icon": null,
+    "internal_tags_list": [],
+    "internal_tag_ids": [],
+    "content_type_asset_preview": null,
+    "metadata": {}
+  },
+  {
+    "name": "page",
+    "display_name": null,
+    "description": null,
+    "created_at": "2025-09-23T13:34:58.091Z",
+    "updated_at": "2025-10-08T23:12:13.905Z",
+    "id": 93982302588150,
+    "schema": {
+      "title": {
+        "type": "text",
+        "pos": 0,
+        "required": true,
+        "translatable": true,
+        "id": "nm26aKrtSICTQGwLitdQNA",
+        "display_name": "Title"
+      },
+      "body": {
+        "type": "bloks",
+        "id": "5_zHdp4ZRLK8wqsTcwMdhQ",
+        "pos": 1,
+        "display_name": "Body",
+        "required": true
+      }
+    },
+    "image": null,
+    "preview_field": null,
+    "is_root": true,
+    "preview_tmpl": null,
+    "is_nestable": false,
+    "all_presets": [],
+    "preset_id": null,
+    "real_name": "page",
+    "component_group_uuid": "b07aee8c-e04d-431c-9fc7-7cbbabb2e478",
+    "color": null,
+    "icon": null,
+    "internal_tags_list": [],
+    "internal_tag_ids": [],
+    "content_type_asset_preview": null,
+    "metadata": {}
+  },
+  {
+    "name": "person",
+    "display_name": "Person",
+    "description": "",
+    "created_at": "2025-10-01T16:39:27.177Z",
+    "updated_at": "2025-10-01T16:44:12.644Z",
+    "id": 96858796768415,
+    "schema": {
+      "first_name": {
+        "type": "text",
+        "pos": 0,
+        "required": true,
+        "id": "pjteQxXPQHiAb1uF-7XQew"
+      },
+      "last_name": {
+        "type": "text",
+        "pos": 1,
+        "id": "T4Z_lNxfRBOntq_aesitKw"
+      },
+      "bio": {
+        "type": "richtext",
+        "pos": 2,
+        "id": "7rmMoVPkTQSY7O6RM-9iCQ",
+        "translatable": true
+      },
+      "media": {
+        "type": "multiasset",
+        "pos": 3,
+        "id": "eaMM_5q9SmCJOTO0l-tIHw"
+      }
+    },
+    "image": null,
+    "preview_field": null,
+    "is_root": true,
+    "preview_tmpl": null,
+    "is_nestable": true,
+    "all_presets": [],
+    "preset_id": null,
+    "real_name": "Person",
+    "component_group_uuid": "34d4ebc6-d55b-4a05-97c5-fc1bd7631442",
+    "color": null,
+    "icon": null,
+    "internal_tags_list": [],
+    "internal_tag_ids": [],
+    "content_type_asset_preview": null,
+    "metadata": {}
+  },
+  {
+    "name": "product-detail-page",
+    "display_name": "Product Detail Page",
+    "description": "Product Page which displays product information",
+    "created_at": "2025-09-30T08:05:02.403Z",
+    "updated_at": "2025-10-06T15:27:12.479Z",
+    "id": 96378480251541,
+    "schema": {
+      "product": {
+        "type": "custom",
+        "pos": 0,
+        "required": true,
+        "display_name": "Product",
+        "field_type": "sb-shopify",
+        "options": [
+          {
+            "name": "endpoint",
+            "value": ""
+          },
+          {
+            "name": "token",
+            "value": ""
+          },
+          {
+            "name": "limit",
+            "value": ""
+          },
+          {
+            "name": "selectOnly",
+            "value": ""
+          }
+        ],
+        "id": "EsZxsfOtSo6D3BlDTHKgag"
+      },
+      "name": {
+        "type": "text",
+        "pos": 1,
+        "required": true,
+        "translatable": true,
+        "id": "yODOiqbRTpaiQWYUdAO6eg"
+      },
+      "size_annotation": {
+        "type": "text",
+        "pos": 2,
+        "translatable": true,
+        "default_value": "e.g. \"model is 6'1\" wearing...\"",
+        "id": "jt1D9x19Sfa2kS6jDgbMfA"
+      },
+      "size_guide": {
+        "type": "options",
+        "pos": 3,
+        "is_reference_type": true,
+        "source": "internal_stories",
+        "entry_appearance": "link",
+        "allow_advanced_search": true,
+        "required": true,
+        "translatable": true,
+        "filter_content_type": [
+          "size_guide"
+        ],
+        "min_options": "1",
+        "max_options": "1",
+        "id": "SUO516HxQ3K_krGcnkcF2Q"
+      },
+      "collaborations": {
+        "type": "options",
+        "pos": 4,
+        "is_reference_type": true,
+        "source": "internal_stories",
+        "entry_appearance": "link",
+        "allow_advanced_search": true,
+        "filter_content_type": [
+          "collaboration"
+        ],
+        "id": "FVi-Jfj3TX2uOXnLb02Bbg"
+      }
+    },
+    "image": null,
+    "preview_field": "name",
+    "is_root": true,
+    "preview_tmpl": null,
+    "is_nestable": false,
+    "all_presets": [],
+    "preset_id": null,
+    "real_name": "Product Detail Page",
+    "component_group_uuid": "b07aee8c-e04d-431c-9fc7-7cbbabb2e478",
+    "color": "var(--sb-color-accent-background-green-cyan)",
+    "icon": "tag",
+    "internal_tags_list": [],
+    "internal_tag_ids": [],
+    "content_type_asset_preview": null,
+    "metadata": {}
+  },
+  {
+    "name": "size_guide",
+    "display_name": "Size Guide",
+    "description": "",
+    "created_at": "2025-10-01T17:04:56.189Z",
+    "updated_at": "2025-10-01T17:19:19.632Z",
+    "id": 96865059597524,
+    "schema": {
+      "title": {
+        "type": "text",
+        "pos": 0,
+        "required": true,
+        "translatable": true,
+        "id": "K_iO_xgjRtKs_m-jRGmWXw"
+      },
+      "copy": {
+        "type": "richtext",
+        "pos": 1,
+        "id": "_EDdHvqsTqaFbhoadHCNTQ",
+        "translatable": true
+      },
+      "product_type": {
+        "type": "option",
+        "pos": 2,
+        "source": "internal",
+        "entry_appearance": "card",
+        "allow_advanced_search": true,
+        "id": "OKPqer1ITUysVzuXnQEzDg",
+        "use_uuid": true,
+        "required": true,
+        "datasource_slug": "product-type",
+        "exclude_empty_option": false
+      },
+      "chart": {
+        "type": "richtext",
+        "pos": 3,
+        "id": "1He9CwECQsmFQWU1w0lFow",
+        "required": true,
+        "translatable": true
+      },
+      "footer": {
+        "type": "richtext",
+        "pos": 4,
+        "id": "CxhzhTFISb6D0oDLOpD7MQ",
+        "translatable": true
+      }
+    },
+    "image": null,
+    "preview_field": "title",
+    "is_root": true,
+    "preview_tmpl": null,
+    "is_nestable": true,
+    "all_presets": [],
+    "preset_id": null,
+    "real_name": "Size Guide",
+    "component_group_uuid": "34d4ebc6-d55b-4a05-97c5-fc1bd7631442",
+    "color": null,
+    "icon": null,
+    "internal_tags_list": [],
+    "internal_tag_ids": [],
+    "content_type_asset_preview": null,
+    "metadata": {}
+  },
+  {
+    "name": "teaser",
+    "display_name": null,
+    "description": null,
+    "created_at": "2025-09-23T13:34:58.105Z",
+    "updated_at": "2025-10-08T23:13:39.508Z",
+    "id": 93982302645495,
+    "schema": {
+      "headline": {
+        "type": "text",
+        "id": "MQfN0p39Rd-52gwO-zQSCg",
+        "required": true,
+        "translatable": true
+      }
+    },
+    "image": null,
+    "preview_field": null,
+    "is_root": false,
+    "preview_tmpl": null,
+    "is_nestable": true,
+    "all_presets": [],
+    "preset_id": null,
+    "real_name": "teaser",
+    "component_group_uuid": "192e9501-2f64-4749-b9ab-e234a308bfad",
+    "color": null,
+    "icon": null,
+    "internal_tags_list": [],
+    "internal_tag_ids": [],
+    "content_type_asset_preview": null,
+    "metadata": {}
+  }
+]

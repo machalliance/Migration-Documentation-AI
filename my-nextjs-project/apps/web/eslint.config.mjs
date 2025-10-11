@@ -1,4 +1,7 @@
 import nextJsConfig from '@repo/config/eslint/nextjs';
-import { defineConfig } from 'eslint/config';
+import { defineConfig, globalIgnores } from 'eslint/config';
 
-export default defineConfig(nextJsConfig);
+export default defineConfig([
+  ...nextJsConfig,
+  globalIgnores(['./.storyblok/'], 'storyblok'),
+]);

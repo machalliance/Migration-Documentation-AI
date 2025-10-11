@@ -1,20 +1,25 @@
 import { Grid as MantineGrid, GridCol as MantineGridCol } from '@mantine/core';
 import {
-  type SbBlokData,
   storyblokEditable,
   StoryblokServerComponent,
 } from '@storyblok/react/rsc';
 
+import type { StoryblokComponentGrid } from '#types';
+
 interface GridProps {
-  blok: SbBlokData;
+  blok: StoryblokComponentGrid;
 }
 
-export const Grid = ({ blok }: GridProps) => (
-  <MantineGrid {...storyblokEditable(blok)}>
-    {blok.columns?.map((nestedBlok) => (
-      <MantineGridCol key={nestedBlok._uid} span={{ base: 12, md: 4 }}>
-        <StoryblokServerComponent blok={nestedBlok} />
-      </MantineGridCol>
-    ))}
-  </MantineGrid>
-);
+export const Grid = ({ blok }: GridProps) => {
+  const { columns = [] } = blok;
+
+  return (
+    <MantineGrid {...storyblokEditable(blok)}>
+      {columns?.map((nestedBlok) => (
+        <MantineGridCol key={nestedBlok._uid} span={{ base: 12, md: 4 }}>
+          <StoryblokServerComponent blok={nestedBlok} />
+        </MantineGridCol>
+      ))}
+    </MantineGrid>
+  );
+};

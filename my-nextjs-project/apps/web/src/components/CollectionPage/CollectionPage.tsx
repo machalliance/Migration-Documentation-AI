@@ -1,12 +1,13 @@
 import { Title } from '@mantine/core';
 import {
-  type SbBlokData,
   storyblokEditable,
   StoryblokServerComponent,
 } from '@storyblok/react/rsc';
 
+import type { StoryblokComponentCollectionPage } from '#types';
+
 interface CollectionPageProps {
-  blok: SbBlokData;
+  blok: StoryblokComponentCollectionPage;
 }
 
 export function CollectionPage({ blok }: CollectionPageProps) {
@@ -15,7 +16,7 @@ export function CollectionPage({ blok }: CollectionPageProps) {
   return (
     <div {...storyblokEditable(blok)}>
       <Title>{title}</Title>
-      {intro?.map((nestedBlok) => (
+      {intro.map((nestedBlok) => (
         <StoryblokServerComponent blok={nestedBlok} key={nestedBlok._uid} />
       ))}
     </div>
