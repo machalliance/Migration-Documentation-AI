@@ -1,0 +1,28 @@
+{
+  "folders": [
+    {
+      "path": "../.vscode"
+    },
+    {
+      "path": "../Concept Schemas"
+    },
+    {
+      "path": "../dx-engine-config"
+    },
+    {
+      "path": "../my-nextjs-project"
+    }
+  ],
+  "settings": {
+    "cSpell.words": ["Embla"],
+    "cssVariables.lookupFiles": [
+      "**/*.css",
+      "**/*.scss",
+      "**/*.sass",
+      "**/*.less",
+      "**/node_modules/@mantine/core/styles.css"
+    ],
+    "typescript.enablePromptUseWorkspaceTsdk": true,
+    "typescript.tsdk": "my-nextjs-project/node_modules/typescript/lib"
+  }
+}

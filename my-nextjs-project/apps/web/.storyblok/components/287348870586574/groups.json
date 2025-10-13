@@ -1,0 +1,23 @@
+[
+  {
+    "name": "components",
+    "id": 96859525976474,
+    "uuid": "192e9501-2f64-4749-b9ab-e234a308bfad",
+    "parent_id": null,
+    "parent_uuid": null
+  },
+  {
+    "name": "entities",
+    "id": 96859496526233,
+    "uuid": "34d4ebc6-d55b-4a05-97c5-fc1bd7631442",
+    "parent_id": null,
+    "parent_uuid": null
+  },
+  {
+    "name": "pages",
+    "id": 96859631649179,
+    "uuid": "b07aee8c-e04d-431c-9fc7-7cbbabb2e478",
+    "parent_id": null,
+    "parent_uuid": null
+  }
+]
