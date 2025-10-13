@@ -3,10 +3,6 @@ import type { NextConfig } from 'next';
 import bundleAnalyzer from '@next/bundle-analyzer';
 
 const config: NextConfig = {
-  env: {
-    STORYBLOK_API_BASE_URL: process.env.STORYBLOK_API_BASE_URL,
-    STORYBLOK_DELIVERY_API_TOKEN: process.env.STORYBLOK_DELIVERY_API_TOKEN,
-  },
   eslint: {
     ignoreDuringBuilds: process.env.VERCEL_ENV === 'production',
   },

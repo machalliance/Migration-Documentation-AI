@@ -20,10 +20,10 @@ interface LinkButtonBlok extends SbBlokData {
 }
 
 export const getStoryblokApi = storyblokInit({
-  accessToken: process.env.STORYBLOK_DELIVERY_API_TOKEN,
+  accessToken: process.env.NEXT_PUBLIC_STORYBLOK_DELIVERY_API_TOKEN,
   apiOptions: {
-    endpoint: process.env.STORYBLOK_API_BASE_URL
-      ? `${new URL(process.env.STORYBLOK_API_BASE_URL).origin}/v2`
+    endpoint: process.env.NEXT_PUBLIC_STORYBLOK_API_BASE_URL
+      ? `${new URL(process.env.NEXT_PUBLIC_STORYBLOK_API_BASE_URL).origin}/v2`
       : undefined,
     region: 'eu',
   },
