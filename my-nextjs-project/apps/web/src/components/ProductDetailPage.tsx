@@ -71,25 +71,9 @@ export const ProductDetailPage = ({
 
     const fetchProducts = async () => {
       try {
-        const res = await fetch(
-          'https://query-staging.conscia.io/api/experience/components/_query',
-          {
-            body: JSON.stringify({
-              componentCodes: ['merge-book-product-data'],
-              context: {
-                productTypeId: '6eb9f35c-d8ed-4120-8c10-49de4900a056',
-              },
-            }),
-            headers: {
-              Authorization:
-                'Bearer eyJhbGciOiJIUzI1NiJ9.eyJpYXQiOjE3NTkxNjQ2MzQsImh0dHBzOi8vY29uc2NpYS5pby9keGVuZ2luZV9hY2wiOnsibWFjaC1haS1wb2NzIjp7IkBRVUVSWSI6dHJ1ZX19LCJlbWFpbCI6Im1hY2hAY29uc2NpYS5haSJ9.82bcOUs0gcWAmSgeHmarZk6Vr2vqidGQ-YPxzQhrbVI',
-              'Content-Type': 'application/json',
-              'x-customer-code': 'mach-ai-pocs',
-              'x-environment-code': 'sample-stitch-data-datatransformation',
-            },
-            method: 'POST',
-          },
-        );
+        const res = await fetch(`/api/product/${productId}`, {
+          method: 'GET',
+        });
 
         if (!res.ok) {
           throw new Error('Failed to fetch products');
