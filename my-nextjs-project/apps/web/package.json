@@ -3,6 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "imports": {
+    "#api": "./src/app/api/index.ts",
     "#components": "./src/components/index.ts",
     "#constants": "./src/app/constants.ts",
     "#lib": "./src/lib/index.ts",
