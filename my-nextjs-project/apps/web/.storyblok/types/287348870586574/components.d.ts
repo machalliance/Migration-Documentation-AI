@@ -37,6 +37,7 @@ export interface StoryblokComponentGrid {
     | StoryblokComponentOrganization
     | StoryblokComponentPage
     | StoryblokComponentPerson
+    | StoryblokComponentProductCollectionHero
     | StoryblokComponentProductDetailPage
     | StoryblokComponentSizeGuide
     | StoryblokComponentTeaser
@@ -92,6 +93,7 @@ export interface StoryblokComponentPage {
     | StoryblokComponentOrganization
     | StoryblokComponentPage
     | StoryblokComponentPerson
+    | StoryblokComponentProductCollectionHero
     | StoryblokComponentProductDetailPage
     | StoryblokComponentSizeGuide
     | StoryblokComponentTeaser
@@ -109,12 +111,22 @@ export interface StoryblokComponentPerson {
   _uid: string;
 }
 
+export interface StoryblokComponentProductCollectionHero {
+  name: string;
+  heading: StoryblokRichtext;
+  copy?: StoryblokRichtext;
+  media: StoryblokAsset;
+  component: "productCollectionHero";
+  _uid: string;
+}
+
 export interface StoryblokComponentProductDetailPage {
   product: unknown;
   name: string;
   size_annotation?: string;
   size_guide: (ISbStoryData<StoryblokComponentSizeGuide> | string)[];
   collaborations?: (ISbStoryData<StoryblokComponentCollaboration> | string)[];
+  collection_hero: StoryblokComponentProductCollectionHero[];
   component: "product-detail-page";
   _uid: string;
 }
@@ -122,7 +134,7 @@ export interface StoryblokComponentProductDetailPage {
 export interface StoryblokComponentSizeGuide {
   title: string;
   copy?: StoryblokRichtext;
-  product_type: number | string;
+  collection: number | string;
   chart: StoryblokRichtext;
   footer?: StoryblokRichtext;
   component: "size_guide";
