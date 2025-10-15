@@ -17,6 +17,26 @@ const config: NextConfig = {
     typedEnv: true,
     webVitalsAttribution: ['CLS', 'LCP'],
   },
+  images: {
+    localPatterns: [
+      {
+        pathname: '/assets/images/**',
+        search: '',
+      },
+    ],
+    remotePatterns: [
+      {
+        hostname: 'a.storyblok.com',
+        port: '',
+        protocol: 'https',
+      },
+      {
+        hostname: 'placehold.co',
+        port: '',
+        protocol: 'https',
+      },
+    ],
+  },
   poweredByHeader: false,
   reactStrictMode: true,
   transpilePackages: [],

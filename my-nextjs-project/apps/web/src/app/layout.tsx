@@ -35,7 +35,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<'/'>) {
   return (
-    <html lang="en" {...mantineHtmlProps}>
+    <html {...mantineHtmlProps} lang="en">
       <body>
         <MantineProvider theme={theme}>
           <StoryblokProvider>

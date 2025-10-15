@@ -1,10 +1,19 @@
 .root {
   &:global(.thumbnailsCarousel) {
+    height: 100%;
+
+    :global(.mantine-Carousel-container) {
+      justify-content: space-between;
+      row-gap: var(--mantine-spacing-xs);
+    }
+
     :global(.mantine-Carousel-slide) {
       cursor: pointer;
+      border: 1px solid transparent;
     }
+
     :global(.selectedSlide) {
-      border: 5px solid var(--mantine-color-blue-6);
+      border: 1px solid var(--mantine-color-black);
     }
   }
 }
@@ -25,6 +34,8 @@
 }
 
 .control {
+  background-color: var(--mantine-color-white);
+
   &[data-inactive] {
     opacity: 0;
     cursor: default;

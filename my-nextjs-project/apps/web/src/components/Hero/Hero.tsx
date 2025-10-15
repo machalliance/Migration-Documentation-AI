@@ -1,21 +1,14 @@
 import classes from './Hero.module.css';
 
 import { Box, Container, Overlay, Text, Title } from '@mantine/core';
-import {
-  type SbBlokData,
-  StoryblokRichText,
-  type StoryblokRichTextProps,
-  StoryblokServerComponent,
-} from '@storyblok/react/rsc';
+import { StoryblokServerComponent } from '@storyblok/react/rsc';
 
-interface HeroBlok extends SbBlokData {
-  callToAction: SbBlokData[];
-  copy: StoryblokRichTextProps['doc'];
-  heading: StoryblokRichTextProps['doc'];
-}
+import type { StoryblokComponentHero } from '#types';
+
+import { StoryblokRichTextWrapper } from '../StoryblokRichTextWrapper';
 
 interface HeroProps {
-  blok: HeroBlok;
+  blok: StoryblokComponentHero;
 }
 
 export function Hero({ blok }: HeroProps) {
@@ -30,10 +23,10 @@ export function Hero({ blok }: HeroProps) {
       />
       <Container className={classes.container} size="md">
         <Title className={classes.heading}>
-          <StoryblokRichText doc={heading} />
+          <StoryblokRichTextWrapper doc={heading} />
         </Title>
         <Text className={classes.copy} component="div" mt="xl" size="xl">
-          <StoryblokRichText doc={copy} />
+          <StoryblokRichTextWrapper doc={copy} />
         </Text>
 
         <Box className={classes.callToAction} variant="gradient">

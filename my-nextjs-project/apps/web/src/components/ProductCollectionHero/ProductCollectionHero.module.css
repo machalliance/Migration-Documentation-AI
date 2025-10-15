@@ -1,0 +1,27 @@
+.heading {
+  font-size: calc(var(--mantine-font-size-md) * 1.5);
+  line-height: 1.1;
+
+  @media (min-width: $mantine-breakpoint-md) {
+    font-size: calc(var(--mantine-font-size-md) * 2);
+    line-height: 1.2;
+  }
+
+  @media (min-width: $mantine-breakpoint-lg) {
+    font-size: calc(var(--mantine-font-size-md) * 3);
+    line-height: 1.3;
+  }
+}
+
+.copy {
+  font-size: var(--mantine-font-size-sm);
+
+  @media (min-width: $mantine-breakpoint-md) {
+    font-size: var(--mantine-font-size-md);
+  }
+}
+
+.asset {
+  height: auto;
+  object-fit: cover;
+}

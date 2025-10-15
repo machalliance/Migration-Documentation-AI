@@ -12,6 +12,7 @@ import {
   IconWoman,
 } from '@tabler/icons-react';
 
+export const CDN_BASE_URL = 'https://a.storyblok.com/f/287348870586574';
 export const COLLECTION_LINKS = [
   {
     description: 'Lorem ipsum dolor sit amet consectetur adipisicing elit.',

@@ -1,7 +1,6 @@
 'use client';
 
-import { Grid, useMantineTheme } from '@mantine/core';
-import { useMediaQuery } from '@mantine/hooks';
+import { Grid } from '@mantine/core';
 import { type ReactNode, useCallback, useMemo, useState } from 'react';
 
 import { ProductCarouselSlides } from './ProductCarouselSlides';
@@ -11,8 +10,6 @@ interface ProductCarouselProps {
 }
 
 export function ProductCarousel({ slides }: ProductCarouselProps) {
-  const theme = useMantineTheme();
-  const isMobile = useMediaQuery(`(max-width: ${theme.breakpoints.sm})`);
   const [selectedIndex, setSelectedIndex] = useState(0);
 
   const handleSelect = useCallback(
@@ -31,29 +28,37 @@ export function ProductCarousel({ slides }: ProductCarouselProps) {
     [selectedIndex, slides],
   );
 
-  const THUMBNAILS_ORIENTATION = isMobile ? 'horizontal' : 'vertical';
-
   return (
     <Grid>
-      <Grid.Col span={{ base: 12, md: 3 }}>
+      <Grid.Col py={0} span={{ base: 12, md: 3 }} visibleFrom="md">
         <ProductCarouselSlides
           className="thumbnailsCarousel"
+          controlSize={24}
+          controlsOffset="md"
+          emblaOptions={{ slidesToScroll: 3 }}
           height="100%"
+          includeGapInSize={false}
           initialSlide={selectedIndex}
           onSlideChange={handleSelect}
-          orientation={THUMBNAILS_ORIENTATION}
-          slideGap={{ base: 'sm', md: 'sm' }}
+          orientation="vertical"
+          slideGap={0}
           slides={SLIDES}
-          slideSize={{ base: '33.3333333333%', lg: '20%', md: '25%' }}
+          slideSize="20%"
         />
       </Grid.Col>
-      <Grid.Col span={{ base: 12, md: 9 }}>
+      <Grid.Col
+        p={0}
+        span={{ base: 12, md: 9 }}
+        style={{ border: '1px solid var(--mantine-color-gray-3)' }}
+      >
         <ProductCarouselSlides
+          controlSize={36}
+          controlsOffset="md"
           initialSlide={selectedIndex}
           onSlideChange={handleSelect}
           slideGap={0}
           slides={SLIDES}
-          slideSize={{ base: '100%' }}
+          slideSize="100%"
         />
       </Grid.Col>
     </Grid>

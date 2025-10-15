@@ -11,6 +11,7 @@ export function Feature({ blok }: FeatureProps) {
   const { name = '' } = blok;
 
   return (
+    // @ts-expect-error: Argument of type 'StoryblokComponentPage' is not assignable to parameter of type 'SbBlokData'
     <Card className="feature" {...storyblokEditable(blok)} withBorder>
       {/* TODO: Replace with `Link` component. */}
       <CardSection className="background" component="a" href="#">

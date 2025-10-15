@@ -14,6 +14,7 @@ export function Page({ blok }: PageProps) {
   const { body = [], title = '' } = blok;
 
   return (
+    // @ts-expect-error: Argument of type 'StoryblokComponentPage' is not assignable to parameter of type 'SbBlokData'
     <div {...storyblokEditable(blok)}>
       <Title>{title}</Title>
       {body.map((nestedBlok) => (

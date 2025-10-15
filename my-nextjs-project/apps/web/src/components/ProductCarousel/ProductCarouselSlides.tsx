@@ -2,7 +2,7 @@ import classes from './ProductCarousel.module.css';
 
 import { Carousel, type CarouselProps } from '@mantine/carousel';
 import clsx from 'clsx';
-import { type ReactNode, useCallback } from 'react';
+import { type ReactNode, useCallback, useMemo } from 'react';
 
 interface ProductCarouselSlidesProps extends CarouselProps {
   slides: {
@@ -19,17 +19,11 @@ export function ProductCarouselSlides({
 }: ProductCarouselSlidesProps) {
   const handleSelect = useCallback(onSlideChange, [onSlideChange]);
 
-  return (
-    <Carousel
-      {...otherProps}
-      classNames={{
-        control: classes.control,
-        controls: classes.controls,
-        root: [classes.root, className].join(' '),
-      }}
-      onSlideChange={handleSelect}
-    >
-      {slides.map(({ content, isSelected }, index) => {
+  const rootClassnames = [classes.root, className].join(' ');
+
+  const SLIDES = useMemo(
+    () =>
+      slides.map(({ content, isSelected }, index) => {
         const classNames = clsx({
           selectedSlide: isSelected,
         });
@@ -45,7 +39,21 @@ export function ProductCarouselSlides({
             {content}
           </Carousel.Slide>
         );
-      })}
+      }),
+    [slides, handleSelect],
+  );
+
+  return (
+    <Carousel
+      {...otherProps}
+      classNames={{
+        control: classes.control,
+        controls: classes.controls,
+        root: rootClassnames,
+      }}
+      onSlideChange={handleSelect}
+    >
+      {SLIDES}
     </Carousel>
   );
 }

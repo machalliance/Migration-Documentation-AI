@@ -1,44 +1,58 @@
 'use client';
 
 import {
-  ActionIcon,
-  Anchor,
-  Breadcrumbs,
-  Button,
+  Alert,
   Center,
-  ColorSwatch,
   Divider,
   Grid,
-  Group,
-  Image,
+  LoadingOverlay,
   NumberFormatter,
   Rating,
   Stack,
   Text,
   Title,
-  UnstyledButton,
 } from '@mantine/core';
 import { useDisclosure } from '@mantine/hooks';
-import { type SbBlokData, storyblokEditable } from '@storyblok/react/rsc';
-import { IconHeart } from '@tabler/icons-react';
-import React, { useEffect, useState } from 'react';
+import { storyblokEditable } from '@storyblok/react/rsc';
+import { IconAlertCircle } from '@tabler/icons-react';
+import { useEffect, useState } from 'react';
 
-import { Link } from './Link';
+import { CDN_BASE_URL } from '#constants';
+import type {
+  Product,
+  ProductWithDefaultVariant,
+  StoryblokComponentProductDetailPage,
+} from '#types';
+
+import { Image } from './Image';
 import { Modal } from './Modal';
+import { ProductActions } from './ProductActions/ProductActions';
+import { ProductBreadcrumbs } from './ProductBreadcrumbs';
 import { ProductCarousel } from './ProductCarousel';
+import { ProductCollectionHero } from './ProductCollectionHero';
+import { ProductColor } from './ProductColor/ProductColor';
 import { ProductDetails } from './ProductDetails';
+import { ProductSize } from './ProductSize/ProductSize';
 import { SizeGuide } from './SizeGuide';
+import { StoryblokRichTextWrapper } from './StoryblokRichTextWrapper';
 
-// TODO: Fix and reuse
-interface Product {
-  productName?: {
-    ['en-US']: string;
-  };
-  productSku: string;
-}
+// TODO: Generate from API response
+const BREADCRUMBS_ANCESTORS = [
+  { href: '/', title: 'Home' },
+  { href: '#', title: '[Collections]' },
+  { href: '#', title: '[Special Collection]' },
+];
+
+// Map product image paths to CDN paths temporarily
+// TODO: Update paths in API response
+const PRODUCT_IMAGES_MAP = {
+  '/w/s/wsh12-green_alt1_1.jpg': '/1080x1340/7f7a93eb91/wsh12-green_alt1_1.jpg',
+  '/w/s/wsh12-green_back_1.jpg': '/1080x1340/cee726032f/wsh12-green_back_1.jpg',
+  '/w/s/wsh12-green_main_1.jpg': '/1080x1340/1e95bb3407/wsh12-green_main_1.jpg',
+};
 
 interface ProductDetailPageProps {
-  blok: SbBlokData;
+  blok: StoryblokComponentProductDetailPage;
   customProps: {
     productId: string;
   };
@@ -55,15 +69,15 @@ export const ProductDetailPage = ({
     { close: closeSizeGuideModal, open: openSizeGuideModal },
   ] = useDisclosure(false);
 
-  const [product, setProduct] = useState<null | Product>(null);
+  const [product, setProduct] = useState<null | ProductWithDefaultVariant>(
+    null,
+  );
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
 
   useEffect(() => {
     if (!productId) {
-      setError(
-        'No productId provided. Try /product/showman or hobbit-123 or mealprep',
-      );
+      setError('Product ID is required.');
       setLoading(false);
 
       return;
@@ -76,29 +90,29 @@ export const ProductDetailPage = ({
         });
 
         if (!res.ok) {
-          throw new Error('Failed to fetch products');
-        }
-
-        const data = await res.json();
-
-        console.log('Fetched product data:', data);
-
-        // Find matching product by productSku or productId
-        const products =
-          data.components?.['merge-book-product-data']?.response || [];
-
-        // Try to find by SKU or by productId
-        const matchedProduct = products.find(
-          (p) => p.productSku === productId || p.productId === productId,
-        );
-
-        if (matchedProduct) {
-          setProduct(matchedProduct);
+          setError('Unable to retrieve product.');
         } else {
-          setError('Product not found');
+          const data = (await res.json()) as null | Product;
+
+          // eslint-disable-next-line no-console
+          console.log('Product Data:', data);
+
+          if (data) {
+            const transformedProduct = {
+              ...data,
+              defaultVariant:
+                data.variants.find(
+                  (variant) => variant.id === data.default_variant_id,
+                ) ?? ({} as ProductWithDefaultVariant['defaultVariant']),
+            };
+
+            setProduct(transformedProduct);
+          } else {
+            setError('Unable to retrieve product.');
+          }
         }
-      } catch (err) {
-        setError(err instanceof Error ? err.message : 'Unknown error');
+      } catch (error) {
+        setError(error instanceof Error ? error.message : 'Unknown error');
       } finally {
         setLoading(false);
       }
@@ -107,31 +121,55 @@ export const ProductDetailPage = ({
     fetchProducts();
   }, [productId]);
 
-  if (loading) return <p>Loading product details...</p>;
-  if (error) return <p>{error}</p>;
+  if (loading) {
+    return <LoadingOverlay loaderProps={{ type: 'bars' }} visible={loading} />;
+  }
 
-  const items = [
-    { href: '#', title: '[Collection]' },
-    { href: '#', title: '[Subcollection]' },
-    { href: '#', title: '[Product]' },
-  ].map((item, index) => (
-    <Link href={item.href} key={index}>
-      {item.title}
-    </Link>
-  ));
+  if (error) {
+    return (
+      <Alert
+        color="red"
+        icon={<IconAlertCircle />}
+        style={{ marginInline: 'auto', maxWidth: '50%' }}
+        title="Error"
+        variant="light"
+      >
+        {error}
+      </Alert>
+    );
+  }
 
-  const SLIDES = [
-    <Image src="https://placehold.co/600x600?text=Placeholder%201" />,
-    <Image src="https://placehold.co/600x600?text=Placeholder%202" />,
-    <Image src="https://placehold.co/600x600?text=Placeholder%203" />,
-    <Image src="https://placehold.co/600x600?text=Placeholder%204" />,
-  ];
+  const SLIDES =
+    product?.media?.map((media) => {
+      const localPath = media.url as keyof typeof PRODUCT_IMAGES_MAP;
+      const cdnPath = PRODUCT_IMAGES_MAP[localPath];
+      const cdnUrl = `${CDN_BASE_URL}${cdnPath}`;
+
+      return (
+        <Image
+          alt={media.alt || product.name}
+          fit="contain"
+          key={media.url}
+          src={cdnUrl}
+          width="auto"
+        />
+      );
+    }) ?? [];
+
+  const BREADCRUMBS_ITEM = {
+    title: product?.name || 'No product name',
+  };
 
   return (
     <>
-      <Breadcrumbs mb="lg">{items}</Breadcrumbs>
+      <ProductBreadcrumbs
+        ancestors={BREADCRUMBS_ANCESTORS}
+        item={BREADCRUMBS_ITEM}
+        mb="lg"
+      />
 
-      <Grid {...storyblokEditable(blok)}>
+      {/* @ts-expect-error: Argument of type 'StoryblokComponentPage' is not assignable to parameter of type 'SbBlokData' */}
+      <Grid {...storyblokEditable(blok)} mb="lg">
         <Grid.Col span={{ base: 12, md: 7 }}>
           <Stack gap="sm">
             <ProductCarousel slides={SLIDES} />
@@ -140,65 +178,15 @@ export const ProductDetailPage = ({
         <Grid.Col span={{ base: 12, md: 5 }}>
           <Stack gap="lg">
             <Stack gap={5}>
-              <Title>
-                {product?.productName?.['en-US'] || 'No product name'}
-              </Title>
+              <Title>{product?.name || 'No product name'}</Title>
               <Rating fractions={2} readOnly value={3.5} />
               <Text component="div" size="lg">
                 <NumberFormatter prefix="$ " thousandSeparator value={99.99} />
               </Text>
             </Stack>
-            <Stack gap={0}>
-              <Text fw={700} size="sm" tt="uppercase">
-                Color
-              </Text>
-              <Group gap="xs">
-                <ColorSwatch color="#009790" component="button" />
-                <ColorSwatch
-                  color="rgba(234, 22, 174, 0.5)"
-                  component="button"
-                />
-                <ColorSwatch
-                  color="var(--mantine-color-orange-5)"
-                  component="button"
-                />
-              </Group>
-            </Stack>
-            <Stack gap={0}>
-              <Group justify="space-between">
-                <Text fw={700} size="sm" tt="uppercase">
-                  Size
-                </Text>
-                <Anchor<typeof UnstyledButton>
-                  c="dimmed"
-                  component={UnstyledButton}
-                  onClick={openSizeGuideModal}
-                  size="sm"
-                >
-                  Size Guide
-                </Anchor>
-              </Group>
-              <Group gap="xs">
-                <Button variant="outline">XS</Button>
-                <Button variant="outline">S</Button>
-                <Button variant="outline">M</Button>
-                <Button variant="outline">L</Button>
-                <Button variant="outline">XL</Button>
-                <Button variant="outline">XXL</Button>
-              </Group>
-            </Stack>
-            <Group gap="xs" wrap="nowrap">
-              <Button fullWidth variant="filled">
-                Add to Cart
-              </Button>
-              <ActionIcon
-                aria-label="Save to Wishlist"
-                size="input-sm"
-                variant="outline"
-              >
-                <IconHeart />
-              </ActionIcon>
-            </Group>
+            <ProductColor />
+            <ProductSize onSizeGuideClick={openSizeGuideModal} />
+            <ProductActions />
             <Text c="dimmed" component={Center<'div'>} size="xs" tt="uppercase">
               Free Shipping for $50+ Orders and Free Returns
             </Text>
@@ -207,6 +195,18 @@ export const ProductDetailPage = ({
           {product && <ProductDetails product={product} />}
         </Grid.Col>
       </Grid>
+
+      <ProductCollectionHero
+        copy={<StoryblokRichTextWrapper doc={blok.collection_hero[0]?.copy} />}
+        heading={
+          <StoryblokRichTextWrapper doc={blok.collection_hero[0]?.heading} />
+        }
+        media={{
+          alt: blok.collection_hero[0]?.media.alt ?? '',
+          src: blok.collection_hero[0]?.media.filename ?? '',
+        }}
+      />
+
       <Modal
         centered
         onClose={closeSizeGuideModal}
