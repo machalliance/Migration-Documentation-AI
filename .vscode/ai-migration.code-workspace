@@ -11,6 +11,9 @@
     },
     {
       "path": "../my-nextjs-project"
+    },
+    {
+      "path": "../pluginsblok"
     }
   ],
   "settings": {
