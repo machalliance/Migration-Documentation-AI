@@ -18,9 +18,7 @@ export function ProductSize({ onSizeGuideClick }: ProductSizeProps) {
         </UnstyledButton>
       </Group>
       <Group gap="xs">
-        <Button color="black" variant="outline">
-          XS
-        </Button>
+        <Button variant="outline">XS</Button>
         <Button variant="outline">S</Button>
         <Button variant="outline">M</Button>
         <Button variant="outline">L</Button>

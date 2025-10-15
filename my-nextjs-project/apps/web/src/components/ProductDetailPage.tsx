@@ -128,7 +128,7 @@ export const ProductDetailPage = ({
   if (error) {
     return (
       <Alert
-        color="red"
+        color="accent"
         icon={<IconAlertCircle />}
         style={{ marginInline: 'auto', maxWidth: '50%' }}
         title="Error"
@@ -179,7 +179,7 @@ export const ProductDetailPage = ({
           <Stack gap="lg">
             <Stack gap={5}>
               <Title>{product?.name || 'No product name'}</Title>
-              <Rating fractions={2} readOnly value={3.5} />
+              <Rating color="primary.2" fractions={2} readOnly value={3.5} />
               <Text component="div" size="lg">
                 <NumberFormatter prefix="$ " thousandSeparator value={99.99} />
               </Text>

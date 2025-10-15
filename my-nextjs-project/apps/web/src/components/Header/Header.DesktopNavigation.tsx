@@ -54,7 +54,7 @@ export function HeaderDesktopNavigation({
       <Group align="flex-start" wrap="nowrap">
         {item.icon && (
           <ThemeIcon radius="md" size={34} variant="default">
-            <item.icon color={theme.colors.blue[6]} size={22} />
+            <item.icon color={theme.colors.accent[6]} size={22} />
           </ThemeIcon>
         )}
         <div>
@@ -88,7 +88,7 @@ export function HeaderDesktopNavigation({
                 <Box component="span" mr={5}>
                   Collections
                 </Box>
-                <IconChevronDown color={theme.colors.blue[6]} size={16} />
+                <IconChevronDown color={theme.colors.accent[6]} size={16} />
               </Center>
             </Link>
           </HoverCard.Target>
@@ -130,7 +130,7 @@ export function HeaderDesktopNavigation({
                 <Box component="span" mr={5}>
                   Company
                 </Box>
-                <IconChevronDown color={theme.colors.blue[6]} size={16} />
+                <IconChevronDown color={theme.colors.accent[6]} size={16} />
               </Center>
             </Link>
           </HoverCard.Target>
@@ -148,7 +148,7 @@ export function HeaderDesktopNavigation({
                 <Box component="span" mr={5}>
                   Help
                 </Box>
-                <IconChevronDown color={theme.colors.blue[6]} size={16} />
+                <IconChevronDown color={theme.colors.accent[6]} size={16} />
               </Center>
             </Link>
           </HoverCard.Target>

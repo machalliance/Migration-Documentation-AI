@@ -7,9 +7,9 @@ export function ProductColor() {
         Color
       </Text>
       <Group gap="xs">
-        <ColorSwatch color="#009790" component="button" />
-        <ColorSwatch color="rgba(234, 22, 174, 0.5)" component="button" />
-        <ColorSwatch color="var(--mantine-color-orange-5)" component="button" />
+        <ColorSwatch color="var(--mantine-color-cyan-7)" component="button" />
+        <ColorSwatch color="var(--mantine-color-grape-7)" component="button" />
+        <ColorSwatch color="var(--mantine-color-orange-7)" component="button" />
       </Group>
     </Stack>
   );

@@ -71,7 +71,7 @@ export function HeaderMobileNavigation({
             <Box component="span" mr={5}>
               Collections
             </Box>
-            <IconChevronDown color={theme.colors.blue[6]} size={16} />
+            <IconChevronDown color={theme.colors.accent[6]} size={16} />
           </Center>
         </UnstyledButton>
         <Collapse in={collectionLinksOpened}>
@@ -82,7 +82,7 @@ export function HeaderMobileNavigation({
             <Box component="span" mr={5}>
               Company
             </Box>
-            <IconChevronDown color={theme.colors.blue[6]} size={16} />
+            <IconChevronDown color={theme.colors.accent[6]} size={16} />
           </Center>
         </UnstyledButton>
         <Collapse in={companyLinksOpened}>
@@ -93,7 +93,7 @@ export function HeaderMobileNavigation({
             <Box component="span" mr={5}>
               Help
             </Box>
-            <IconChevronDown color={theme.colors.blue[6]} size={16} />
+            <IconChevronDown color={theme.colors.accent[6]} size={16} />
           </Center>
         </UnstyledButton>
         <Collapse in={helpLinksOpened}>
