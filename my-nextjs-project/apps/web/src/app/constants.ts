@@ -46,7 +46,7 @@ export const COMPANY_LINKS = [
   { href: '/company/blog', icon: IconArticle, label: 'Blog' },
 ];
 
-export const COMPANY_NAME = 'Adapté';
+export const COMPANY_NAME = 'DeepShift';
 export const COPYRIGHT_TEXT = `${new Date().getFullYear().toString()} ${COMPANY_NAME}. All rights reserved.`;
 
 export const HELP_LINKS = [
