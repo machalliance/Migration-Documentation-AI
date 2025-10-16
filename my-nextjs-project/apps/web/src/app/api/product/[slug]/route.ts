@@ -1,8 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 
+import { validateOrigin } from '#api';
 import type { Product } from '#types';
-
-import { ALLOWED_ORIGINS } from '../../constants';
 
 // TODO: Complete
 interface ConsciaResponseBody {
@@ -30,7 +29,7 @@ export async function GET(
 ) {
   const { slug: productSlug } = await context.params;
 
-  if (!ALLOWED_ORIGINS.includes(req.nextUrl.origin)) {
+  if (!validateOrigin(req.nextUrl.origin)) {
     return NextResponse.json<ResponseError>(
       { error: 'Origin not allowed.' },
       {
