@@ -115,12 +115,27 @@
     "display_name": null,
     "description": null,
     "created_at": "2025-09-23T13:34:58.126Z",
-    "updated_at": "2025-09-23T13:34:58.126Z",
+    "updated_at": "2025-10-16T16:34:56.831Z",
     "id": 93982302731513,
     "schema": {
       "name": {
         "type": "text",
-        "id": "D4syvJKRQbqaLFc9DGMGyg"
+        "id": "D4syvJKRQbqaLFc9DGMGyg",
+        "required": true,
+        "translatable": true,
+        "pos": 0
+      },
+      "media": {
+        "type": "asset",
+        "pos": 1,
+        "filetypes": [
+          "images",
+          "videos"
+        ],
+        "asset_folder_id": 96859276125452,
+        "id": "2qeKvvudTFi6Ycf9X23uaQ",
+        "required": true,
+        "display_name": "Media"
       }
     },
     "image": null,
