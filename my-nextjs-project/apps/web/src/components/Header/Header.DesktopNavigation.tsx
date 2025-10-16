@@ -79,15 +79,7 @@ export function HeaderDesktopNavigation({
         <Link className={classes.link} href="/" underline="never">
           Home
         </Link>
-        <HoverCard
-          defaultOpened
-          initiallyOpened
-          keepMounted
-          position="bottom"
-          shadow="md"
-          width={600}
-          withinPortal
-        >
+        <HoverCard position="bottom" shadow="md" width={600} withinPortal>
           <HoverCard.Target>
             <Link className={classes.link} href="#" underline="never">
               <Center inline>
