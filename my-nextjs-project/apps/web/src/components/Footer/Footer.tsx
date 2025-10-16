@@ -2,7 +2,7 @@ import classes from './Footer.module.css';
 
 import type { HTMLAttributes } from 'react';
 
-import { ActionIcon, Container, Group, Text } from '@mantine/core';
+import { ActionIcon, Container, Group, Stack, Text } from '@mantine/core';
 import {
   IconBrandInstagram,
   IconBrandTwitter,
@@ -10,9 +10,8 @@ import {
 } from '@tabler/icons-react';
 import clsx from 'clsx';
 
+import { Link, Logo } from '#components';
 import { COPYRIGHT_TEXT, FOOTER_LINKS } from '#constants';
-
-import { Logo } from './Logo';
 
 type FooterProps = HTMLAttributes<HTMLDivElement>;
 
@@ -20,21 +19,23 @@ export function Footer({ className }: FooterProps) {
   const classNames = clsx(classes.footer, className);
   const groups = FOOTER_LINKS.map((group) => {
     const links = group.links.map((link) => (
-      <Text<'a'>
-        className={classes.link}
-        component="a"
-        href={link.href}
-        key={link.label}
-      >
-        {link.label}
-      </Text>
+      <div key={link.label}>
+        <Link
+          className={classes.link}
+          href={link.href}
+          size="sm"
+          underline="hover"
+        >
+          {link.label}
+        </Link>
+      </div>
     ));
 
     return (
-      <div className={classes.wrapper} key={group.label}>
+      <Stack className={classes.wrapper} gap={0} key={group.label}>
         <Text className={classes.title}>{group.label}</Text>
         {links}
-      </div>
+      </Stack>
     );
   });
 

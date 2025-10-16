@@ -1,0 +1,1 @@
+export { ProductColor } from './ProductColor';

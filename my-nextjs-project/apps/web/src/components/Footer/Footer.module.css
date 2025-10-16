@@ -1,5 +1,6 @@
+/* TODO: Adoped from Mantine UI, improve. */
+
 .footer {
-  /* margin-top: 120px; */
   padding-top: calc(var(--mantine-spacing-xl) * 2);
   padding-bottom: calc(var(--mantine-spacing-xl) * 2);
   background-color: light-dark(
@@ -41,7 +42,8 @@
 
 .groups {
   display: flex;
-  flex-wrap: wrap;
+  flex-basis: 50%;
+  justify-content: space-between;
 
   @media (max-width: $mantine-breakpoint-sm) {
     display: none;
@@ -50,18 +52,6 @@
 
 .wrapper {
   width: 160px;
-}
-
-.link {
-  display: block;
-  color: light-dark(var(--mantine-color-gray-6), var(--mantine-color-dark-1));
-  font-size: var(--mantine-font-size-sm);
-  padding-top: 3px;
-  padding-bottom: 3px;
-
-  &:hover {
-    text-decoration: underline;
-  }
 }
 
 .title {

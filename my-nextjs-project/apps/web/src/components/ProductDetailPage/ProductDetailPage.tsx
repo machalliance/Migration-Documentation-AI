@@ -17,6 +17,18 @@ import { storyblokEditable } from '@storyblok/react/rsc';
 import { IconAlertCircle } from '@tabler/icons-react';
 import { useEffect, useState } from 'react';
 
+import {
+  Image,
+  Modal,
+  ProductActions,
+  ProductBreadcrumbs,
+  ProductCarousel,
+  ProductCollectionHero,
+  ProductColor,
+  ProductSize,
+  SizeGuide,
+  StoryblokRichTextWrapper,
+} from '#components';
 import { CDN_BASE_URL } from '#constants';
 import type {
   Product,
@@ -24,17 +36,7 @@ import type {
   StoryblokComponentProductDetailPage,
 } from '#types';
 
-import { Image } from './Image';
-import { Modal } from './Modal';
-import { ProductActions } from './ProductActions/ProductActions';
-import { ProductBreadcrumbs } from './ProductBreadcrumbs';
-import { ProductCarousel } from './ProductCarousel';
-import { ProductCollectionHero } from './ProductCollectionHero';
-import { ProductColor } from './ProductColor/ProductColor';
-import { ProductDetails } from './ProductDetails';
-import { ProductSize } from './ProductSize/ProductSize';
-import { SizeGuide } from './SizeGuide';
-import { StoryblokRichTextWrapper } from './StoryblokRichTextWrapper';
+import { ProductDetails } from '../ProductDetails';
 
 // TODO: Generate from API response
 const BREADCRUMBS_ANCESTORS = [
