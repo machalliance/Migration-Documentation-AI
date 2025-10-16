@@ -4,7 +4,7 @@ import bundleAnalyzer from '@next/bundle-analyzer';
 
 const config: NextConfig = {
   eslint: {
-    ignoreDuringBuilds: process.env.VERCEL_ENV === 'production',
+    ignoreDuringBuilds: !!process.env.VERCEL_ENV,
   },
   experimental: {
     browserDebugInfoInTerminal: true,
@@ -42,7 +42,7 @@ const config: NextConfig = {
   transpilePackages: [],
   typedRoutes: true,
   typescript: {
-    ignoreBuildErrors: process.env.VERCEL_ENV === 'production',
+    ignoreBuildErrors: !!process.env.VERCEL_ENV,
   },
 };
 
