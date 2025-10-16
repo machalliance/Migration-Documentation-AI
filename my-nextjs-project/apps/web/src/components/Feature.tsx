@@ -8,18 +8,20 @@ interface FeatureProps {
 }
 
 export function Feature({ blok }: FeatureProps) {
-  const { name = '' } = blok;
+  const { media, name = '' } = blok;
 
   return (
     // @ts-expect-error: Argument of type 'StoryblokComponentPage' is not assignable to parameter of type 'SbBlokData'
     <Card className="feature" {...storyblokEditable(blok)} withBorder>
       {/* TODO: Replace with `Link` component. */}
-      <CardSection className="background" component="a" href="#">
-        <Image
-          alt="Alternate Text"
-          src={`https://placehold.co/600x600?text=${name}`}
-        />
-      </CardSection>
+      {media?.filename ? (
+        <CardSection className="background" component="a" href="#">
+          <Image
+            alt={media.alt || `Alternate text for "${name}"`}
+            src={media.filename}
+          />
+        </CardSection>
+      ) : null}
       <div className="content">
         <Text fw={700} size="lg" tt="uppercase">
           {name}

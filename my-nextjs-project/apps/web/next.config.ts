@@ -26,12 +26,8 @@ const config: NextConfig = {
     ],
     remotePatterns: [
       {
-        hostname: 'a.storyblok.com',
-        port: '',
-        protocol: 'https',
-      },
-      {
-        hostname: 'placehold.co',
+        hostname: '**.storyblok.com',
+        pathname: '/f/**',
         port: '',
         protocol: 'https',
       },
