@@ -9,7 +9,12 @@ import { useDisclosure } from '@mantine/hooks';
 import clsx from 'clsx';
 
 import { Logo } from '#components';
-import { COLLECTION_LINKS, COMPANY_LINKS, HELP_LINKS } from '#constants';
+import {
+  ACCOUNT_LINKS,
+  COLLECTION_LINKS,
+  COMPANY_LINKS,
+  HELP_LINKS,
+} from '#constants';
 
 import { HeaderDesktopNavigation } from './Header.DesktopNavigation';
 import { HeaderMobileNavigation } from './Header.MobileNavigation';
@@ -31,6 +36,7 @@ export function Header({ className }: HeaderProps) {
 
             <HeaderDesktopNavigation
               links={{
+                account: ACCOUNT_LINKS,
                 collections: COLLECTION_LINKS,
                 company: COMPANY_LINKS,
                 help: HELP_LINKS,

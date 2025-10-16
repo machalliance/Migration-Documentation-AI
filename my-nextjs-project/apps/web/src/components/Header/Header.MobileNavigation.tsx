@@ -4,15 +4,12 @@ import {
   ActionIcon,
   Box,
   Center,
-  Collapse,
   Divider,
   Drawer,
   Group,
   ScrollArea,
-  UnstyledButton,
   useMantineTheme,
 } from '@mantine/core';
-import { useDisclosure } from '@mantine/hooks';
 import {
   IconChevronDown,
   IconShoppingBag,
@@ -35,16 +32,13 @@ interface HeaderMobileNavigationProps {
   open: boolean;
 }
 
+// TODO: Improve expanding/collapsing logic
+// TODO: Verify it works on mobile devices
 export function HeaderMobileNavigation({
   links,
   onClose,
   open,
 }: HeaderMobileNavigationProps) {
-  const [collectionLinksOpened, { toggle: toggleCollectionLinks }] =
-    useDisclosure(false);
-  const [companyLinksOpened, { toggle: toggleCompanyLinks }] =
-    useDisclosure(false);
-  const [helpLinksOpened, { toggle: toggleHelpLinks }] = useDisclosure(false);
   const theme = useMantineTheme();
 
   return (
@@ -55,50 +49,92 @@ export function HeaderMobileNavigation({
       padding="md"
       size="100%"
       title="Navigation"
-      zIndex={1000000}
+      zIndex="var(--mantine-z-index-max)"
     >
       <ScrollArea h="calc(100vh - 80px" mx="-md">
         <Divider my="sm" />
 
-        <Link className={classes.link} href="/">
+        <Link className={classes.link} href="/" underline="never">
           Home
         </Link>
-        <UnstyledButton
-          className={classes.link}
-          onClick={toggleCollectionLinks}
-        >
-          <Center inline>
-            <Box component="span" mr={5}>
-              Collections
-            </Box>
-            <IconChevronDown color={theme.colors.accent[6]} size={16} />
-          </Center>
-        </UnstyledButton>
-        <Collapse in={collectionLinksOpened}>
-          <HeaderMenu items={links.collections} />
-        </Collapse>
-        <UnstyledButton className={classes.link} onClick={toggleCompanyLinks}>
-          <Center inline>
-            <Box component="span" mr={5}>
-              Company
-            </Box>
-            <IconChevronDown color={theme.colors.accent[6]} size={16} />
-          </Center>
-        </UnstyledButton>
-        <Collapse in={companyLinksOpened}>
-          <HeaderMenu items={links.company} />
-        </Collapse>
-        <UnstyledButton className={classes.link} onClick={toggleHelpLinks}>
-          <Center inline>
-            <Box component="span" mr={5}>
-              Help
-            </Box>
-            <IconChevronDown color={theme.colors.accent[6]} size={16} />
-          </Center>
-        </UnstyledButton>
-        <Collapse in={helpLinksOpened}>
-          <HeaderMenu items={links.help} />
-        </Collapse>
+        <HeaderMenu
+          classNames={{ dropdown: classes.mobileDropdown }}
+          closeOnClickOutside
+          hideDetached={false}
+          items={links.collections}
+          keepMounted
+          label={
+            <Link className={classes.link} href="#" underline="never">
+              <Center inline>
+                <Box component="span" mr={5}>
+                  Collections
+                </Box>
+                <IconChevronDown color={theme.colors.accent[6]} size={16} />
+              </Center>
+            </Link>
+          }
+          offset={0}
+          shadow="none"
+          transitionProps={{
+            duration: 0,
+            timingFunction: 'linear',
+            transition: 'scale-y',
+          }}
+          trigger="click"
+          width="target"
+        />
+        <HeaderMenu
+          classNames={{ dropdown: classes.mobileDropdown }}
+          closeOnClickOutside
+          hideDetached={false}
+          items={links.company}
+          keepMounted
+          label={
+            <Link className={classes.link} href="#" underline="never">
+              <Center inline>
+                <Box component="span" mr={5}>
+                  Company
+                </Box>
+                <IconChevronDown color={theme.colors.accent[6]} size={16} />
+              </Center>
+            </Link>
+          }
+          offset={0}
+          shadow="none"
+          transitionProps={{
+            duration: 0,
+            timingFunction: 'linear',
+            transition: 'scale-y',
+          }}
+          trigger="click"
+          width="target"
+        />
+        <HeaderMenu
+          classNames={{ dropdown: classes.mobileDropdown }}
+          closeOnClickOutside
+          hideDetached={false}
+          items={links.help}
+          keepMounted
+          label={
+            <Link className={classes.link} href="#" underline="never">
+              <Center inline>
+                <Box component="span" mr={5}>
+                  Help
+                </Box>
+                <IconChevronDown color={theme.colors.accent[6]} size={16} />
+              </Center>
+            </Link>
+          }
+          offset={0}
+          shadow="none"
+          transitionProps={{
+            duration: 0,
+            timingFunction: 'linear',
+            transition: 'scale-y',
+          }}
+          trigger="click"
+          width="target"
+        />
 
         <Divider my="sm" />
 

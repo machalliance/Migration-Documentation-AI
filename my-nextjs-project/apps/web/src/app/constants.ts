@@ -12,6 +12,10 @@ import {
   IconWoman,
 } from '@tabler/icons-react';
 
+export const ACCOUNT_LINKS = [
+  { href: '#', label: 'Log In' },
+  { href: '#', label: 'Create Account' },
+];
 export const CDN_BASE_URL = 'https://a.storyblok.com/f/287348870586574';
 export const COLLECTION_LINKS = [
   {

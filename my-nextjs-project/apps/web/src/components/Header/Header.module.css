@@ -1,5 +1,4 @@
 .header {
-  /* height: 60px; */
   padding-left: var(--mantine-spacing-md);
   padding-right: var(--mantine-spacing-md);
   border-bottom: 1px solid
@@ -22,19 +21,18 @@
     height: 42px;
     width: 100%;
   }
+}
 
-  @mixin hover {
-    background-color: light-dark(
-      var(--mantine-color-gray-0),
-      var(--mantine-color-dark-6)
-    );
-  }
+.mobileDropdown {
+  border: none;
+  box-shadow: none;
+  position: static;
 }
 
 .subLink {
   display: block;
   width: 100%;
-  padding: var(--mantine-spacing-xs) var(--mantine-spacing-md);
+  padding: var(--mantine-spacing-xs) var(--mantine-spacing-sm);
   border-radius: var(--mantine-radius-md);
 
   @mixin hover {
@@ -52,7 +50,7 @@
   );
   margin: calc(var(--mantine-spacing-md) * -1);
   margin-top: var(--mantine-spacing-sm);
-  padding: var(--mantine-spacing-md) calc(var(--mantine-spacing-md) * 2);
+  padding: var(--mantine-spacing-sm) calc(var(--mantine-spacing-sm) * 2);
   padding-bottom: var(--mantine-spacing-xl);
   border-top: 1px solid
     light-dark(var(--mantine-color-gray-1), var(--mantine-color-dark-5));

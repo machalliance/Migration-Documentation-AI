@@ -18,13 +18,16 @@ import {
   UnstyledButton,
   useMantineTheme,
 } from '@mantine/core';
-import { IconChevronDown, IconShoppingBag } from '@tabler/icons-react';
+import {
+  IconChevronDown,
+  IconShoppingBag,
+  IconUser,
+} from '@tabler/icons-react';
 
 import { Link } from '#components';
 
 import type { NavItem } from './Header.interfaces';
 
-import { HeaderAccountMenu } from './Header.AccountMenu';
 import { HeaderMenu } from './Header.Menu';
 
 const MegaMenuLink = (props: ComponentProps<typeof Link>) => {
@@ -33,6 +36,7 @@ const MegaMenuLink = (props: ComponentProps<typeof Link>) => {
 
 interface HeaderDesktopNavigationProps {
   links: {
+    account: NavItem[];
     collections: NavItem[];
     company: NavItem[];
     help: NavItem[];
@@ -76,8 +80,10 @@ export function HeaderDesktopNavigation({
           Home
         </Link>
         <HoverCard
+          defaultOpened
+          initiallyOpened
+          keepMounted
           position="bottom"
-          radius="md"
           shadow="md"
           width={600}
           withinPortal
@@ -93,8 +99,11 @@ export function HeaderDesktopNavigation({
             </Link>
           </HoverCard.Target>
 
-          <HoverCard.Dropdown style={{ overflow: 'hidden' }}>
-            <Group justify="space-between" px="md">
+          <HoverCard.Dropdown
+            className={classes.megamenu}
+            style={{ overflow: 'hidden' }}
+          >
+            <Group justify="space-between" px="xs">
               <Text fw={500}>Collections</Text>
               <Link fz="xs" href="#">
                 View all
@@ -103,7 +112,7 @@ export function HeaderDesktopNavigation({
 
             <Divider my="sm" />
 
-            <SimpleGrid cols={2} spacing={0}>
+            <SimpleGrid cols={2} spacing="xs">
               {collectionLinks}
             </SimpleGrid>
 
@@ -123,8 +132,9 @@ export function HeaderDesktopNavigation({
           </HoverCard.Dropdown>
         </HoverCard>
 
-        <HoverCard position="bottom" radius="md" shadow="md" withinPortal>
-          <HoverCard.Target>
+        <HeaderMenu
+          items={links.company}
+          label={
             <Link className={classes.link} href="#" underline="never">
               <Center inline>
                 <Box component="span" mr={5}>
@@ -133,16 +143,12 @@ export function HeaderDesktopNavigation({
                 <IconChevronDown color={theme.colors.accent[6]} size={16} />
               </Center>
             </Link>
-          </HoverCard.Target>
+          }
+        />
 
-          <HoverCard.Dropdown style={{ overflow: 'hidden' }}>
-            <SimpleGrid cols={1} spacing={0}>
-              <HeaderMenu items={links.company} />
-            </SimpleGrid>
-          </HoverCard.Dropdown>
-        </HoverCard>
-        <HoverCard position="bottom" radius="md" shadow="md" withinPortal>
-          <HoverCard.Target>
+        <HeaderMenu
+          items={links.help}
+          label={
             <Link className={classes.link} href="#" underline="never">
               <Center inline>
                 <Box component="span" mr={5}>
@@ -151,18 +157,19 @@ export function HeaderDesktopNavigation({
                 <IconChevronDown color={theme.colors.accent[6]} size={16} />
               </Center>
             </Link>
-          </HoverCard.Target>
-
-          <HoverCard.Dropdown style={{ overflow: 'hidden' }}>
-            <SimpleGrid cols={1} spacing={0}>
-              <HeaderMenu items={links.help} />
-            </SimpleGrid>
-          </HoverCard.Dropdown>
-        </HoverCard>
+          }
+        />
       </Group>
 
       <Group visibleFrom="sm">
-        <HeaderAccountMenu />
+        <HeaderMenu
+          items={links.account}
+          label={
+            <ActionIcon aria-label="Open Account Menu" variant="subtle">
+              <IconUser />
+            </ActionIcon>
+          }
+        />
         <ActionIcon aria-label="View Shopping Cart" variant="subtle">
           <IconShoppingBag />
         </ActionIcon>
