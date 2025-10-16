@@ -1,9 +1,9 @@
 import {
   IconArticle,
   IconBabyCarriage,
+  IconBrandAsana,
   IconBriefcase,
   IconBuilding,
-  IconCoin,
   IconMail,
   IconMan,
   IconRuler,
@@ -34,9 +34,9 @@ export const COLLECTION_LINKS = [
   },
   {
     description: 'Lorem ipsum dolor sit amet consectetur adipisicing elit.',
-    href: '/collection/sale',
-    icon: IconCoin,
-    label: 'Sale',
+    href: '/collection/collaboration',
+    icon: IconBrandAsana,
+    label: 'Collaboration',
   },
 ];
 
