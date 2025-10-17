@@ -1,6 +1,6 @@
 'use client';
 
-import { Button, Group, Stack, Text, UnstyledButton } from '@mantine/core';
+import { Anchor, Button, Group, Stack, Text } from '@mantine/core';
 
 interface ProductSizeProps {
   onSizeGuideClick?: () => void;
@@ -8,14 +8,19 @@ interface ProductSizeProps {
 
 export function ProductSize({ onSizeGuideClick }: ProductSizeProps) {
   return (
-    <Stack gap={0}>
+    <Stack gap="xs">
       <Group justify="space-between">
         <Text fw={700} size="sm" span tt="uppercase">
           Size
         </Text>
-        <UnstyledButton c="dimmed" onClick={onSizeGuideClick} size="sm">
-          Size Guide
-        </UnstyledButton>
+        <Anchor
+          c="dimmed"
+          onClick={onSizeGuideClick}
+          size="sm"
+          underline="not-hover"
+        >
+          <Text size="sm">Size Guide</Text>
+        </Anchor>
       </Group>
       <Group gap="xs">
         <Button variant="outline">XS</Button>
