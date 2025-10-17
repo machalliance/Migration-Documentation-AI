@@ -1,20 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 
 import { validateOrigin } from '#api';
-import type { Product } from '#types';
-
-// TODO: Complete
-interface ConsciaResponseBody {
-  components: {
-    'get-record-by-slug': {
-      '@extras': Record<string, unknown>;
-      response: Product;
-      status: string;
-    };
-  };
-  duration: number;
-  errors: unknown[];
-}
+import type { ConsciaResponseBody } from '#types';
 
 interface ResponseError {
   error: string;
@@ -27,6 +14,8 @@ export async function GET(
   req: NextRequest,
   context: RouteContext<'/api/product/[slug]'>,
 ) {
+  const isLoggingEnabled = process.env.VERCEL_ENV !== 'production';
+
   const { slug: productSlug } = await context.params;
 
   if (!validateOrigin(req.nextUrl.origin)) {
@@ -60,33 +49,58 @@ export async function GET(
   }
 
   try {
-    const consciaRequest = new NextRequest(
-      `${process.env.CONSCIA_API_BASE_URL ?? ''}/experience/components/_query`,
-      {
-        body: JSON.stringify({
-          componentCodes: [process.env.CONSCIA_COMPONENT_CODE],
-          context: {
-            slug: productSlug,
-          },
-        }),
-        headers: {
-          Authorization: `Bearer ${process.env.CONSCIA_API_TOKEN ?? ''}`,
-          'Content-Type': 'application/json',
-          'x-customer-code': process.env.CONSCIA_CUSTOMER_CODE ?? '',
-          'x-environment-code': process.env.CONSCIA_ENVIRONMENT_CODE ?? '',
-        },
-        method: 'POST',
+    const consciaRequestBody = JSON.stringify({
+      componentCodes: [process.env.CONSCIA_COMPONENT_CODE],
+      context: {
+        slug: productSlug,
       },
-    );
+    });
+    const consciaRequestUrl = `${process.env.CONSCIA_API_BASE_URL ?? ''}/experience/components/_query`;
 
-    // TODO: Replace usage of `as Product`
+    const consciaRequest = new NextRequest(consciaRequestUrl, {
+      body: consciaRequestBody,
+      headers: {
+        Authorization: `Bearer ${process.env.CONSCIA_API_TOKEN ?? ''}`,
+        'Content-Type': 'application/json',
+        'x-customer-code': process.env.CONSCIA_CUSTOMER_CODE ?? '',
+        'x-environment-code': process.env.CONSCIA_ENVIRONMENT_CODE ?? '',
+      },
+      method: 'POST',
+    });
+
+    if (isLoggingEnabled) {
+      // eslint-disable-next-line no-console
+      console.log('consciaRequest', {
+        body: consciaRequestBody,
+        method: 'POST',
+        url: consciaRequestUrl,
+      });
+    }
+
+    // TODO: Replace usage of `as ConsciaResponseBody`
     const consciaResponse = await fetch(consciaRequest);
     const consciaResponseBody = consciaResponse.ok
       ? ((await consciaResponse.json()) as ConsciaResponseBody)
-      : null;
+      : undefined;
 
-    const responseBody =
-      consciaResponseBody?.components['get-record-by-slug'].response ?? null;
+    if (isLoggingEnabled) {
+      // eslint-disable-next-line no-console
+      console.log('consciaResponseBody??', consciaResponseBody);
+    }
+
+    // TODO: Replace usage of `as 'pdp-mapper'`
+    const responseBody = {
+      data:
+        consciaResponseBody?.components[
+          (process.env.CONSCIA_COMPONENT_CODE ?? '') as 'pdp-mapper'
+        ] ?? null,
+      errors: consciaResponseBody?.errors ?? [],
+    };
+
+    if (isLoggingEnabled) {
+      // eslint-disable-next-line no-console
+      console.log('responseBody', responseBody);
+    }
 
     return NextResponse.json(responseBody, {
       status: consciaResponse.status,

@@ -31,12 +31,14 @@ import {
 } from '#components';
 import { CDN_BASE_URL } from '#constants';
 import type {
-  Product,
+  ConsciaResponseComponentData,
+  ConsciaResponseErrors,
   ProductWithDefaultVariant,
   StoryblokComponentProductDetailPage,
 } from '#types';
 
 import { ProductDetails } from '../ProductDetails';
+import { transformResponse } from './ProductDetailPage.helpers';
 
 // TODO: Generate from API response
 const BREADCRUMBS_ANCESTORS = [
@@ -48,22 +50,20 @@ const BREADCRUMBS_ANCESTORS = [
 // Map product image paths to CDN paths temporarily
 // TODO: Update paths in API response
 const PRODUCT_IMAGES_MAP = {
-  '/w/s/wsh12-green_alt1_1.jpg': '/1080x1340/7f7a93eb91/wsh12-green_alt1_1.jpg',
-  '/w/s/wsh12-green_back_1.jpg': '/1080x1340/cee726032f/wsh12-green_back_1.jpg',
-  '/w/s/wsh12-green_main_1.jpg': '/1080x1340/1e95bb3407/wsh12-green_main_1.jpg',
+  '/m/j/mj06-blue_alt1_1.jpg': '/1080x1340/1d806e5bfd/mj06-blue_alt1_1.jpg',
+  '/m/j/mj06-blue_back_1.jpg': '/1274x1580/f42c42edaa/mj06-blue_back_1.jpg',
+  '/m/j/mj06-blue_main_1.jpg': '/1274x1580/3d395c86e7/mj06-blue_main_1.jpg',
+  '/m/j/mj06-green_main_1.jpg': '/1274x1580/f3181e31f2/mj06-green_main_1.jpg',
+  '/m/j/mj06-purple_main_1.jpg': '/1274x1580/36474fad3d/mj06-purple_main_1.jpg',
 };
 
 interface ProductDetailPageProps {
-  blok: StoryblokComponentProductDetailPage;
   customProps: {
     productId: string;
   };
 }
 
-export const ProductDetailPage = ({
-  blok,
-  customProps,
-}: ProductDetailPageProps) => {
+export const ProductDetailPage = ({ customProps }: ProductDetailPageProps) => {
   const { productId } = customProps;
 
   const [
@@ -71,9 +71,10 @@ export const ProductDetailPage = ({
     { close: closeSizeGuideModal, open: openSizeGuideModal },
   ] = useDisclosure(false);
 
-  const [product, setProduct] = useState<null | ProductWithDefaultVariant>(
-    null,
-  );
+  const [productData, setProductData] =
+    useState<null | ProductWithDefaultVariant>(null);
+  const [productContent, setProductContent] =
+    useState<null | StoryblokComponentProductDetailPage>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
 
@@ -85,7 +86,7 @@ export const ProductDetailPage = ({
       return;
     }
 
-    const fetchProducts = async () => {
+    const fetchProduct = async () => {
       try {
         const res = await fetch(`/api/product/${productId}`, {
           method: 'GET',
@@ -94,21 +95,28 @@ export const ProductDetailPage = ({
         if (!res.ok) {
           setError('Unable to retrieve product.');
         } else {
-          const data = (await res.json()) as null | Product;
+          // TODO: Replace usage of `as`
+          const responseBody = (await res.json()) as {
+            data: ConsciaResponseComponentData | null;
+            errors: ConsciaResponseErrors;
+          };
 
-          // eslint-disable-next-line no-console
-          console.log('Product Data:', data);
+          if (process.env.VERCEL_ENV !== 'production') {
+            console.log('Product Data:', responseBody);
+          }
 
-          if (data) {
-            const transformedProduct = {
-              ...data,
-              defaultVariant:
-                data.variants.find(
-                  (variant) => variant.id === data.default_variant_id,
-                ) ?? ({} as ProductWithDefaultVariant['defaultVariant']),
-            };
+          if (responseBody.data) {
+            const { content, product } = transformResponse({
+              data: responseBody.data,
+              errors: responseBody.errors,
+            });
 
-            setProduct(transformedProduct);
+            if (product) {
+              setProductContent(content?.content ?? null);
+              setProductData(product);
+            } else {
+              setError('Unable to retrieve product.');
+            }
           } else {
             setError('Unable to retrieve product.');
           }
@@ -120,7 +128,7 @@ export const ProductDetailPage = ({
       }
     };
 
-    fetchProducts();
+    fetchProduct();
   }, [productId]);
 
   if (loading) {
@@ -142,14 +150,14 @@ export const ProductDetailPage = ({
   }
 
   const SLIDES =
-    product?.media?.map((media) => {
+    productData?.media?.map((media) => {
       const localPath = media.url as keyof typeof PRODUCT_IMAGES_MAP;
       const cdnPath = PRODUCT_IMAGES_MAP[localPath];
       const cdnUrl = `${CDN_BASE_URL}${cdnPath}`;
 
       return (
         <Image
-          alt={media.alt || product.name}
+          alt={media.alt || productData.name}
           fit="contain"
           key={media.url}
           src={cdnUrl}
@@ -159,7 +167,7 @@ export const ProductDetailPage = ({
     }) ?? [];
 
   const BREADCRUMBS_ITEM = {
-    title: product?.name || 'No product name',
+    title: productData?.name || 'No product name',
   };
 
   return (
@@ -171,16 +179,16 @@ export const ProductDetailPage = ({
       />
 
       {/* @ts-expect-error: Argument of type 'StoryblokComponentPage' is not assignable to parameter of type 'SbBlokData' */}
-      <Grid {...storyblokEditable(blok)} mb="lg">
+      <Grid {...storyblokEditable(productContent)} mb="lg">
         <Grid.Col span={{ base: 12, md: 7 }}>
-          <Stack gap="sm">
-            <ProductCarousel slides={SLIDES} />
-          </Stack>
+          {/* <Stack gap="sm"> */}
+          <ProductCarousel slides={SLIDES} />
+          {/* </Stack> */}
         </Grid.Col>
         <Grid.Col span={{ base: 12, md: 5 }}>
           <Stack gap="lg">
             <Stack gap={5}>
-              <Title>{product?.name || 'No product name'}</Title>
+              <Title>{productData?.name || 'No product name'}</Title>
               <Rating color="primary.2" fractions={2} readOnly value={3.5} />
               <Text component="div" size="lg">
                 <NumberFormatter prefix="$ " thousandSeparator value={99.99} />
@@ -194,20 +202,28 @@ export const ProductDetailPage = ({
             </Text>
           </Stack>
           <Divider mt="md" />
-          {product && <ProductDetails product={product} />}
+          {productData && <ProductDetails product={productData} />}
         </Grid.Col>
       </Grid>
 
-      <ProductCollectionHero
-        copy={<StoryblokRichTextWrapper doc={blok.collection_hero[0]?.copy} />}
-        heading={
-          <StoryblokRichTextWrapper doc={blok.collection_hero[0]?.heading} />
-        }
-        media={{
-          alt: blok.collection_hero[0]?.media.alt ?? '',
-          src: blok.collection_hero[0]?.media.filename ?? '',
-        }}
-      />
+      {productContent?.collection_hero ? (
+        <ProductCollectionHero
+          copy={
+            <StoryblokRichTextWrapper
+              doc={productContent?.collection_hero[0]?.copy}
+            />
+          }
+          heading={
+            <StoryblokRichTextWrapper
+              doc={productContent?.collection_hero[0]?.heading}
+            />
+          }
+          media={{
+            alt: productContent.collection_hero[0]?.media.alt ?? '',
+            src: productContent.collection_hero[0]?.media.filename ?? '',
+          }}
+        />
+      ) : null}
 
       <Modal
         centered

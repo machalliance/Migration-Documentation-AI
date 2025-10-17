@@ -1,7 +1,7 @@
 import { Loader } from '@mantine/core';
 import { Suspense } from 'react';
 
-import { Story } from '#components';
+import { ProductDetailPage } from '#components';
 
 export default async function ProductPage({
   params,
@@ -10,11 +10,9 @@ export default async function ProductPage({
 
   const productId = slugParts.join('/');
 
-  const slug = `/product/${productId}`;
-
   return (
     <Suspense fallback={<Loader type="dots" />}>
-      <Story customProps={{ productId }} slug={slug} />
+      <ProductDetailPage customProps={{ productId }} />
     </Suspense>
   );
 }
