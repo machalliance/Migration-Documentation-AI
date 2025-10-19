@@ -6,10 +6,14 @@ import { type ReactNode, useCallback, useMemo, useState } from 'react';
 import { ProductCarouselSlides } from './ProductCarouselSlides';
 
 interface ProductCarouselProps {
+  sizeAnnotation?: ReactNode;
   slides: ReactNode[];
 }
 
-export function ProductCarousel({ slides }: ProductCarouselProps) {
+export function ProductCarousel({
+  sizeAnnotation,
+  slides,
+}: ProductCarouselProps) {
   const [selectedIndex, setSelectedIndex] = useState(0);
 
   const handleSelect = useCallback(
@@ -29,8 +33,12 @@ export function ProductCarousel({ slides }: ProductCarouselProps) {
   );
 
   return (
-    <Grid>
-      <Grid.Col py={0} span={{ base: 12, md: 3 }} visibleFrom="md">
+    <Grid id="product-carousel" overflow="hidden">
+      <Grid.Col
+        id="product-carousel-slides-thumbnails"
+        span={{ base: 12, md: 3 }}
+        visibleFrom="md"
+      >
         <ProductCarouselSlides
           className="thumbnailsCarousel"
           controlSize={24}
@@ -47,9 +55,9 @@ export function ProductCarousel({ slides }: ProductCarouselProps) {
         />
       </Grid.Col>
       <Grid.Col
-        p={0}
+        id="product-carousel-slides"
         span={{ base: 12, md: 9 }}
-        style={{ border: '1px solid var(--mantine-color-gray-3)' }}
+        style={{ position: 'relative' }}
       >
         <ProductCarouselSlides
           controlSize={36}
@@ -59,7 +67,9 @@ export function ProductCarousel({ slides }: ProductCarouselProps) {
           slideGap={0}
           slides={SLIDES}
           slideSize="100%"
+          style={{ border: '1px solid var(--mantine-color-gray-3)' }}
         />
+        {sizeAnnotation}
       </Grid.Col>
     </Grid>
   );

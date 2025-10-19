@@ -2,12 +2,14 @@
 
 import {
   Alert,
+  Box,
   Center,
   Divider,
   Grid,
   LoadingOverlay,
   NumberFormatter,
   Rating,
+  rgba,
   Stack,
   Text,
   Title,
@@ -55,7 +57,10 @@ const PRODUCT_IMAGES_MAP = {
   '/m/j/mj06-blue_main_1.jpg': '/1274x1580/3d395c86e7/mj06-blue_main_1.jpg',
   '/m/j/mj06-green_main_1.jpg': '/1274x1580/f3181e31f2/mj06-green_main_1.jpg',
   '/m/j/mj06-purple_main_1.jpg': '/1274x1580/36474fad3d/mj06-purple_main_1.jpg',
-};
+  '/w/s/wsh12-green_alt1_1.jpg': '/1080x1340/7f7a93eb91/wsh12-green_alt1_1.jpg',
+  '/w/s/wsh12-green_back_1.jpg': '/1080x1340/cee726032f/wsh12-green_back_1.jpg',
+  '/w/s/wsh12-green_main_1.jpg': '/1080x1340/1e95bb3407/wsh12-green_main_1.jpg',
+} as const;
 
 interface ProductDetailPageProps {
   customProps: {
@@ -102,7 +107,7 @@ export const ProductDetailPage = ({ customProps }: ProductDetailPageProps) => {
           };
 
           if (process.env.VERCEL_ENV !== 'production') {
-            console.log('Product Data:', responseBody);
+            console.log('Product Details:', responseBody);
           }
 
           if (responseBody.data) {
@@ -170,6 +175,26 @@ export const ProductDetailPage = ({ customProps }: ProductDetailPageProps) => {
     title: productData?.name || 'No product name',
   };
 
+  const SIZE_ANNOTATION = productContent?.size_annotation ? (
+    <Box
+      style={{
+        backgroundColor: rgba('#000000', 0.5),
+        bottom: 0,
+        color: '#FFFFFF',
+        fontSize: 'var(--mantine-font-size-sm)',
+        left: 0,
+        margin: 'var(--grid-col-padding)',
+        padding: 'var(--mantine-spacing-xs) var(--mantine-spacing-sm)',
+        position: 'absolute',
+        right: 0,
+        // textAlign: 'center',
+        zIndex: 'var(--z-index-overlay)',
+      }}
+    >
+      {productContent?.size_annotation}
+    </Box>
+  ) : null;
+
   return (
     <>
       <ProductBreadcrumbs
@@ -178,14 +203,20 @@ export const ProductDetailPage = ({ customProps }: ProductDetailPageProps) => {
         mb="lg"
       />
 
-      {/* @ts-expect-error: Argument of type 'StoryblokComponentPage' is not assignable to parameter of type 'SbBlokData' */}
-      <Grid {...storyblokEditable(productContent)} mb="lg">
-        <Grid.Col span={{ base: 12, md: 7 }}>
-          {/* <Stack gap="sm"> */}
-          <ProductCarousel slides={SLIDES} />
-          {/* </Stack> */}
+      <Grid
+        {...storyblokEditable(productContent)}
+        gutter="md"
+        mb="lg"
+        overflow="hidden"
+      >
+        <Grid.Col
+          id="product-carousel-container"
+          span={{ base: 12, md: 7 }}
+          style={{ position: 'relative' }}
+        >
+          <ProductCarousel sizeAnnotation={SIZE_ANNOTATION} slides={SLIDES} />
         </Grid.Col>
-        <Grid.Col span={{ base: 12, md: 5 }}>
+        <Grid.Col id="product-details-container" span={{ base: 12, md: 5 }}>
           <Stack gap="lg">
             <Stack gap={5}>
               <Title>{productData?.name || 'No product name'}</Title>
@@ -195,7 +226,10 @@ export const ProductDetailPage = ({ customProps }: ProductDetailPageProps) => {
               </Text>
             </Stack>
             <ProductColor />
-            <ProductSize onSizeGuideClick={openSizeGuideModal} />
+            <ProductSize
+              annotation={productContent?.size_annotation}
+              onSizeGuideClick={openSizeGuideModal}
+            />
             <ProductActions />
             <Text c="dimmed" component={Center<'div'>} size="xs" tt="uppercase">
               Free Shipping for $50+ Orders and Free Returns
