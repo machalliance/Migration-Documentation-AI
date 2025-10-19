@@ -297,7 +297,7 @@
     "display_name": "Marketing Category",
     "description": "",
     "created_at": "2025-10-01T17:30:43.316Z",
-    "updated_at": "2025-10-01T17:31:49.050Z",
+    "updated_at": "2025-10-19T21:52:22.531Z",
     "id": 96871396629737,
     "schema": {
       "name": {
@@ -313,10 +313,18 @@
         "id": "FeOS_0sJSDmfZ9bNp9IzQA",
         "translatable": true
       },
-      "creative": {
-        "type": "text",
-        "pos": 2,
-        "id": "3yDxM9ThRE2py-wmdZ0WZw"
+      "product_hero": {
+        "type": "bloks",
+        "pos": 3,
+        "required": true,
+        "maximum": 1,
+        "minimum": 1,
+        "restrict_type": "",
+        "restrict_components": true,
+        "component_whitelist": [
+          "productCollectionHero"
+        ],
+        "id": "FdU7RN8GTuW2EVt6lPrrAQ"
       }
     },
     "image": null,
@@ -483,15 +491,9 @@
     "display_name": "Product Collection Hero",
     "description": "",
     "created_at": "2025-10-14T02:14:23.970Z",
-    "updated_at": "2025-10-14T02:17:02.207Z",
+    "updated_at": "2025-10-19T21:52:43.392Z",
     "id": 101246828435411,
     "schema": {
-      "name": {
-        "type": "text",
-        "pos": 0,
-        "required": true,
-        "id": "m-LeeOpYTBO_ytUmw6iSQw"
-      },
       "heading": {
         "type": "richtext",
         "pos": 1,
@@ -540,7 +542,7 @@
     "display_name": "Product Detail Page",
     "description": "Product Page which displays product information",
     "created_at": "2025-09-30T08:05:02.403Z",
-    "updated_at": "2025-10-14T02:18:17.154Z",
+    "updated_at": "2025-10-19T21:51:48.183Z",
     "id": 96378480251541,
     "schema": {
       "product": {
@@ -582,9 +584,16 @@
         "max_options": "1",
         "id": "SUO516HxQ3K_krGcnkcF2Q"
       },
-      "collaborations": {
+      "merchandising_tags": {
         "type": "options",
         "pos": 4,
+        "source": "internal",
+        "datasource_slug": "merchandising-tags",
+        "id": "eThX4mTtTzKjNwhn_9yxPA"
+      },
+      "collaborations": {
+        "type": "options",
+        "pos": 5,
         "is_reference_type": true,
         "source": "internal_stories",
         "entry_appearance": "link",
@@ -596,7 +605,7 @@
       },
       "collection_hero": {
         "type": "bloks",
-        "pos": 5,
+        "pos": 6,
         "display_name": "Collection Hero",
         "required": true,
         "minimum": 0,
@@ -607,6 +616,18 @@
           "productCollectionHero"
         ],
         "id": "Tsng6XyPQCKiO0OeFLl_TQ"
+      },
+      "marketing_categories": {
+        "type": "options",
+        "pos": 7,
+        "is_reference_type": true,
+        "source": "internal_stories",
+        "entry_appearance": "card",
+        "allow_advanced_search": true,
+        "filter_content_type": [
+          "marketing_category"
+        ],
+        "id": "5_aHeqGdTTS08uViMIKwcw"
       }
     },
     "image": null,

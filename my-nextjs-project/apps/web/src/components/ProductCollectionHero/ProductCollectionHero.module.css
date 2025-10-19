@@ -8,7 +8,7 @@
   }
 
   @media (min-width: $mantine-breakpoint-lg) {
-    font-size: calc(var(--mantine-font-size-md) * 3);
+    font-size: calc(var(--mantine-font-size-md) * 2.5);
     line-height: 1.3;
   }
 }

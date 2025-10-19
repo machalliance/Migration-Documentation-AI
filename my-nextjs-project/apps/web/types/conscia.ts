@@ -1,7 +1,5 @@
-import type { ISbStory } from '@storyblok/react';
-
 import type { Product } from './openDataModel';
-import type { StoryblokComponentProductDetailPage } from './storyblok';
+import type { StoryblokComponentProductDetailPageData } from './storyblok';
 
 // TODO: Complete
 export interface ConsciaResponseBody {
@@ -16,7 +14,7 @@ export interface ConsciaResponseComponentData {
   '@extras': Record<string, unknown>;
   response: {
     content: {
-      body: ISbStory<StoryblokComponentProductDetailPage>['data'];
+      body: StoryblokComponentProductDetailPageData;
       cookies: Record<string, string>;
       headers: Record<string, string>;
     };

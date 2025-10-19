@@ -265,21 +265,28 @@ export const ProductDetailPage = ({ customProps }: ProductDetailPageProps) => {
         </Grid.Col>
       </Grid>
 
-      {productContent?.collection_hero ? (
+      {productContent?.marketing_categories &&
+      productContent.marketing_categories.length ? (
         <ProductCollectionHero
           copy={
             <StoryblokRichTextWrapper
-              doc={productContent?.collection_hero[0]?.copy}
+              doc={productContent?.marketing_categories[0].product_hero[0].copy}
             />
           }
           heading={
             <StoryblokRichTextWrapper
-              doc={productContent?.collection_hero[0]?.heading}
+              doc={
+                productContent?.marketing_categories[0].product_hero[0].heading
+              }
             />
           }
           media={{
-            alt: productContent.collection_hero[0]?.media.alt ?? '',
-            src: productContent.collection_hero[0]?.media.filename ?? '',
+            alt:
+              productContent.marketing_categories[0].product_hero[0].media
+                .alt ?? '',
+            src:
+              productContent.marketing_categories[0].product_hero[0].media
+                .filename ?? '',
           }}
         />
       ) : null}
@@ -291,7 +298,7 @@ export const ProductDetailPage = ({ customProps }: ProductDetailPageProps) => {
         size="lg"
         title={
           <Text fw={700} size="lg">
-            Size Guide
+            {productContent?.size_guide[0]?.title}
           </Text>
         }
       >
