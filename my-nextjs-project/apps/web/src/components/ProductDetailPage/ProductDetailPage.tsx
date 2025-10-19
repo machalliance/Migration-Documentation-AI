@@ -6,6 +6,7 @@ import {
   Center,
   Divider,
   Grid,
+  Indicator,
   LoadingOverlay,
   NumberFormatter,
   Rating,
@@ -48,6 +49,10 @@ const BREADCRUMBS_ANCESTORS = [
   { href: '#', title: '[Collections]' },
   { href: '#', title: '[Special Collection]' },
 ];
+// TODO: Retrieve via API
+const MERCHANDISING_TAGS_MAP = {
+  new: 'New',
+} as const;
 
 // Map product image paths to CDN paths temporarily
 // TODO: Update paths in API response
@@ -171,6 +176,12 @@ export const ProductDetailPage = ({ customProps }: ProductDetailPageProps) => {
       );
     }) ?? [];
 
+  const MERCHANDISING_TAGS = productContent?.merchandising_tags?.length
+    ? productContent?.merchandising_tags.map(
+        (tag) => MERCHANDISING_TAGS_MAP[tag],
+      )
+    : null;
+
   const BREADCRUMBS_ITEM = {
     title: productData?.name || 'No product name',
   };
@@ -219,7 +230,21 @@ export const ProductDetailPage = ({ customProps }: ProductDetailPageProps) => {
         <Grid.Col id="product-details-container" span={{ base: 12, md: 5 }}>
           <Stack gap="lg">
             <Stack gap={5}>
-              <Title>{productData?.name || 'No product name'}</Title>
+              <Indicator
+                color="accent"
+                // inline
+                label={MERCHANDISING_TAGS}
+                radius="sm"
+                size="md"
+                styles={{
+                  indicator: {
+                    transform: 'none',
+                  },
+                }}
+                tt="uppercase"
+              >
+                <Title>{productData?.name || 'No product name'}</Title>
+              </Indicator>
               <Rating color="primary.2" fractions={2} readOnly value={3.5} />
               <Text component="div" size="lg">
                 <NumberFormatter prefix="$ " thousandSeparator value={99.99} />
