@@ -85,7 +85,7 @@ export async function GET(
 
     if (isLoggingEnabled) {
       // eslint-disable-next-line no-console
-      console.log('consciaResponseBody??', consciaResponseBody);
+      console.log('consciaResponseBody', consciaResponseBody);
     }
 
     // TODO: Replace usage of `as 'pdp-mapper'`
@@ -99,7 +99,12 @@ export async function GET(
 
     if (isLoggingEnabled) {
       // eslint-disable-next-line no-console
-      console.log('responseBody', responseBody);
+      console.log(
+        'responseBody',
+        responseBody.errors,
+        responseBody.data?.response.content.body,
+        responseBody.data?.response.product,
+      );
     }
 
     return NextResponse.json(responseBody, {
@@ -108,6 +113,11 @@ export async function GET(
     });
   } catch (error) {
     const message = error instanceof Error ? error.message : 'Unknown error';
+
+    if (isLoggingEnabled) {
+      // eslint-disable-next-line no-console
+      console.log('error', error);
+    }
 
     return NextResponse.json<ResponseError>(
       { error: `Unable to fetch product: ${message}.` },
