@@ -3,20 +3,17 @@
 import classes from './ProductDetailPage.module.css';
 
 import {
-  Alert,
   Center,
   Divider,
   Grid,
   Indicator,
-  LoadingOverlay,
   Stack,
   Text,
   Title,
 } from '@mantine/core';
 import { useDisclosure } from '@mantine/hooks';
 import { storyblokEditable } from '@storyblok/react/rsc';
-import { IconAlertCircle } from '@tabler/icons-react';
-import { useEffect, useState } from 'react';
+import { use } from 'react';
 
 import {
   Image,
@@ -34,8 +31,6 @@ import {
 } from '#components';
 import { CDN_BASE_URL } from '#constants';
 import type {
-  ConsciaResponseComponentData,
-  ConsciaResponseErrors,
   ProductVariant,
   ProductWithDefaultVariant,
   StoryblokComponentProductDetailPage,
@@ -46,106 +41,24 @@ import {
   BREADCRUMBS_ANCESTORS,
   PRODUCT_IMAGES_MAP,
 } from './ProductDetailPage.constants';
-import {
-  resolveMerchandisingTags,
-  transformResponse,
-} from './ProductDetailPage.helpers';
+import { resolveMerchandisingTags } from './ProductDetailPage.helpers';
 import { ProductSizeAnnotationOverlay } from './ProductSizeAnnotationOverlay';
 
 interface ProductDetailPageProps {
-  customProps: {
-    productId: string;
-  };
+  product: Promise<{
+    productContent: null | StoryblokComponentProductDetailPage;
+    productData: null | ProductWithDefaultVariant;
+    productVariantData: null | ProductVariant;
+  }>;
 }
 
-export const ProductDetailPage = ({ customProps }: ProductDetailPageProps) => {
-  const { productId } = customProps;
+export const ProductDetailPage = ({ product }: ProductDetailPageProps) => {
+  const { productContent, productData, productVariantData } = use(product);
 
   const [
     isSizeGuideModalOpen,
     { close: closeSizeGuideModal, open: openSizeGuideModal },
   ] = useDisclosure(false);
-
-  const [productData, setProductData] =
-    useState<null | ProductWithDefaultVariant>(null);
-  const [productContent, setProductContent] =
-    useState<null | StoryblokComponentProductDetailPage>(null);
-  const [productVariantData, setProductVariantData] =
-    useState<null | ProductVariant>(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState('');
-
-  useEffect(() => {
-    if (!productId) {
-      setError('Product ID is required.');
-      setLoading(false);
-
-      return;
-    }
-
-    const fetchProduct = async () => {
-      try {
-        const res = await fetch(`/api/product/${productId}`, {
-          method: 'GET',
-        });
-
-        if (!res.ok) {
-          setError('Unable to retrieve product.');
-        } else {
-          // TODO: Replace usage of `as`
-          const responseBody = (await res.json()) as {
-            data: ConsciaResponseComponentData | null;
-            errors: ConsciaResponseErrors;
-          };
-
-          if (process.env.VERCEL_ENV !== 'production') {
-            console.log('Product Details:', responseBody);
-          }
-
-          if (responseBody.data) {
-            const { content, product } = transformResponse({
-              data: responseBody.data,
-              errors: responseBody.errors,
-            });
-
-            if (product) {
-              setProductContent(content?.content ?? null);
-              setProductData(product);
-              setProductVariantData(product.defaultVariant);
-            } else {
-              setError('Unable to retrieve product.');
-            }
-          } else {
-            setError('Unable to retrieve product.');
-          }
-        }
-      } catch (error) {
-        setError(error instanceof Error ? error.message : 'Unknown error');
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    fetchProduct();
-  }, [productId]);
-
-  if (loading) {
-    return <LoadingOverlay loaderProps={{ type: 'bars' }} visible={loading} />;
-  }
-
-  if (error) {
-    return (
-      <Alert
-        color="accent"
-        icon={<IconAlertCircle />}
-        style={{ marginInline: 'auto', maxWidth: '50%' }}
-        title="Error"
-        variant="light"
-      >
-        {error}
-      </Alert>
-    );
-  }
 
   const SLIDES =
     productData?.media?.map((media) => {
