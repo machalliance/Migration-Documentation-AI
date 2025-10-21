@@ -1,5 +1,3 @@
-'use client';
-
 import classes from './Header.module.css';
 
 import type { ComponentProps } from 'react';
@@ -12,11 +10,12 @@ import {
   Divider,
   Group,
   HoverCard,
+  HoverCardDropdown,
+  HoverCardTarget,
   SimpleGrid,
   Text,
   ThemeIcon,
   UnstyledButton,
-  useMantineTheme,
 } from '@mantine/core';
 import {
   IconChevronDown,
@@ -46,8 +45,6 @@ interface HeaderDesktopNavigationProps {
 export function HeaderDesktopNavigation({
   links,
 }: HeaderDesktopNavigationProps) {
-  const theme = useMantineTheme();
-
   const collectionLinks = links.collections.map((item) => (
     <UnstyledButton<typeof MegaMenuLink>
       className={classes.subLink}
@@ -58,7 +55,7 @@ export function HeaderDesktopNavigation({
       <Group align="flex-start" wrap="nowrap">
         {item.icon && (
           <ThemeIcon radius="md" size={34} variant="default">
-            <item.icon color={theme.colors.accent[6]} size={22} />
+            <item.icon color="var(--mantine-color-accent-6)" size={22} />
           </ThemeIcon>
         )}
         <div>
@@ -80,21 +77,21 @@ export function HeaderDesktopNavigation({
           Home
         </Link>
         <HoverCard position="bottom" shadow="md" width={600} withinPortal>
-          <HoverCard.Target>
+          <HoverCardTarget>
             <Link className={classes.link} href="#" underline="never">
               <Center inline>
                 <Box component="span" mr={5}>
                   Collections
                 </Box>
-                <IconChevronDown color={theme.colors.accent[6]} size={16} />
+                <IconChevronDown
+                  color="var(--mantine-color-accent-6)"
+                  size={16}
+                />
               </Center>
             </Link>
-          </HoverCard.Target>
+          </HoverCardTarget>
 
-          <HoverCard.Dropdown
-            className={classes.megamenu}
-            style={{ overflow: 'hidden' }}
-          >
+          <HoverCardDropdown className={classes.megaMenu}>
             <Group justify="space-between" px="xs">
               <Text fw={500}>Collections</Text>
               <Link fz="xs" href="#">
@@ -121,7 +118,7 @@ export function HeaderDesktopNavigation({
                 <Button variant="default">Adipisicing Elit</Button>
               </Group>
             </div>
-          </HoverCard.Dropdown>
+          </HoverCardDropdown>
         </HoverCard>
 
         <HeaderMenu
@@ -132,7 +129,10 @@ export function HeaderDesktopNavigation({
                 <Box component="span" mr={5}>
                   Company
                 </Box>
-                <IconChevronDown color={theme.colors.accent[6]} size={16} />
+                <IconChevronDown
+                  color="var(--mantine-color-accent-6)"
+                  size={16}
+                />
               </Center>
             </Link>
           }
@@ -146,7 +146,10 @@ export function HeaderDesktopNavigation({
                 <Box component="span" mr={5}>
                   Help
                 </Box>
-                <IconChevronDown color={theme.colors.accent[6]} size={16} />
+                <IconChevronDown
+                  color="var(--mantine-color-accent-6)"
+                  size={16}
+                />
               </Center>
             </Link>
           }

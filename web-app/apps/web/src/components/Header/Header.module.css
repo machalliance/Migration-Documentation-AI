@@ -23,6 +23,10 @@
   }
 }
 
+.megaMenu {
+  overflow: hidden;
+}
+
 .mobileDropdown {
   border: none;
   box-shadow: none;
