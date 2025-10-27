@@ -14,7 +14,8 @@ export interface StoryblokComponentCollaboration {
 export interface StoryblokComponentCollectionPage {
   name: string;
   title: string;
-  intro: StoryblokComponentHero[];
+  intro: (StoryblokComponentComponent | StoryblokComponentFullHero)[];
+  size_guide?: ISbStoryData<StoryblokComponentSizeGuide> | ISbStoryData<StoryblokComponentPerson> | string;
   component: "collection-page";
   _uid: string;
 }
@@ -26,34 +27,34 @@ export interface StoryblokComponentFeature {
   _uid: string;
 }
 
-export interface StoryblokComponentGrid {
-  columns: (
-    | StoryblokComponentCollaboration
-    | StoryblokComponentCollectionPage
-    | StoryblokComponentFeature
-    | StoryblokComponentGrid
-    | StoryblokComponentHero
-    | StoryblokComponentLinkButton
-    | StoryblokComponentMarketingCategory
-    | StoryblokComponentOrganization
-    | StoryblokComponentPage
-    | StoryblokComponentPerson
-    | StoryblokComponentProductCollectionHero
-    | StoryblokComponentProductDetailPage
-    | StoryblokComponentSizeGuide
-    | StoryblokComponentTeaser
-  )[];
-  component: "grid";
-  _uid: string;
-}
-
-export interface StoryblokComponentHero {
+export interface StoryblokComponentFullHero {
   name: string;
   background: StoryblokAsset;
   heading: StoryblokRichtext;
   copy?: StoryblokRichtext;
   callToAction?: StoryblokComponentLinkButton[];
-  component: "hero";
+  component: "fullHero";
+  _uid: string;
+}
+
+export interface StoryblokComponentGrid {
+  columns: (
+    | StoryblokComponentCollaboration
+    | StoryblokComponentCollectionPage
+    | StoryblokComponentFeature
+    | StoryblokComponentFullHero
+    | StoryblokComponentGrid
+    | StoryblokComponentLinkButton
+    | StoryblokComponentMarketingCategory
+    | StoryblokComponentOrganization
+    | StoryblokComponentPage
+    | StoryblokComponentPerson
+    | StoryblokComponentProductDetailPage
+    | StoryblokComponentSizeGuide
+    | StoryblokComponentSplitHero
+    | StoryblokComponentTeaser
+  )[];
+  component: "grid";
   _uid: string;
 }
 
@@ -67,7 +68,7 @@ export interface StoryblokComponentLinkButton {
 export interface StoryblokComponentMarketingCategory {
   name: string;
   description?: string;
-  product_hero: StoryblokComponentProductCollectionHero[];
+  product_hero: StoryblokComponentSplitHero[];
   component: "marketing_category";
   _uid: string;
 }
@@ -87,16 +88,16 @@ export interface StoryblokComponentPage {
     | StoryblokComponentCollaboration
     | StoryblokComponentCollectionPage
     | StoryblokComponentFeature
+    | StoryblokComponentFullHero
     | StoryblokComponentGrid
-    | StoryblokComponentHero
     | StoryblokComponentLinkButton
     | StoryblokComponentMarketingCategory
     | StoryblokComponentOrganization
     | StoryblokComponentPage
     | StoryblokComponentPerson
-    | StoryblokComponentProductCollectionHero
     | StoryblokComponentProductDetailPage
     | StoryblokComponentSizeGuide
+    | StoryblokComponentSplitHero
     | StoryblokComponentTeaser
   )[];
   component: "page";
@@ -112,23 +113,15 @@ export interface StoryblokComponentPerson {
   _uid: string;
 }
 
-export interface StoryblokComponentProductCollectionHero {
-  heading: StoryblokRichtext;
-  copy?: StoryblokRichtext;
-  media: StoryblokAsset;
-  component: "productCollectionHero";
-  _uid: string;
-}
-
 export interface StoryblokComponentProductDetailPage {
   product: unknown;
   name: string;
+  size_guide: ISbStoryData<StoryblokComponentSizeGuide> | string;
   size_annotation?: string;
-  size_guide: (ISbStoryData<StoryblokComponentSizeGuide> | string)[];
+  marketing_categories?: (ISbStoryData<StoryblokComponentMarketingCategory> | string)[];
   merchandising_tags?: (number | string)[];
   collaborations?: (ISbStoryData<StoryblokComponentCollaboration> | string)[];
-  collection_hero: StoryblokComponentProductCollectionHero[];
-  marketing_categories?: (ISbStoryData<StoryblokComponentMarketingCategory> | string)[];
+  collection_hero: StoryblokComponentSplitHero[];
   component: "product-detail-page";
   _uid: string;
 }
@@ -140,6 +133,14 @@ export interface StoryblokComponentSizeGuide {
   chart: StoryblokRichtext;
   footer?: StoryblokRichtext;
   component: "size_guide";
+  _uid: string;
+}
+
+export interface StoryblokComponentSplitHero {
+  heading: StoryblokRichtext;
+  copy?: StoryblokRichtext;
+  media: StoryblokAsset;
+  component: "splitHero";
   _uid: string;
 }
 

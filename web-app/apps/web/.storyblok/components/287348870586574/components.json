@@ -4,7 +4,7 @@
     "display_name": "Collaboration",
     "description": "",
     "created_at": "2025-10-01T16:47:59.758Z",
-    "updated_at": "2025-10-01T16:50:30.595Z",
+    "updated_at": "2025-10-23T17:26:33.611Z",
     "id": 96860896296102,
     "schema": {
       "name": {
@@ -50,7 +50,7 @@
     "real_name": "Collaboration",
     "component_group_uuid": "34d4ebc6-d55b-4a05-97c5-fc1bd7631442",
     "color": null,
-    "icon": null,
+    "icon": "sticker",
     "internal_tags_list": [],
     "internal_tag_ids": [],
     "content_type_asset_preview": null,
@@ -61,7 +61,7 @@
     "display_name": "Collection",
     "description": "",
     "created_at": "2025-10-06T16:23:13.099Z",
-    "updated_at": "2025-10-08T23:15:17.639Z",
+    "updated_at": "2025-10-23T17:22:14.616Z",
     "id": 98624278939193,
     "schema": {
       "name": {
@@ -87,11 +87,25 @@
         "restrict_type": "",
         "restrict_components": true,
         "component_whitelist": [
-          "hero"
+          "component",
+          "fullHero"
         ],
         "required": true,
         "minimum": 1,
         "maximum": 1
+      },
+      "size_guide": {
+        "type": "option",
+        "pos": 3,
+        "use_uuid": true,
+        "source": "internal_stories",
+        "filter_content_type": [
+          "size_guide",
+          "person"
+        ],
+        "required": false,
+        "id": "ZjGi3ZtoSDSXnU47-QIs_w",
+        "display_name": "Size Guide"
       }
     },
     "image": null,
@@ -155,41 +169,11 @@
     "metadata": {}
   },
   {
-    "name": "grid",
-    "display_name": null,
-    "description": null,
-    "created_at": "2025-09-23T13:34:58.116Z",
-    "updated_at": "2025-10-08T23:10:20.720Z",
-    "id": 93982302690552,
-    "schema": {
-      "columns": {
-        "type": "bloks",
-        "id": "HIMs92DrSfWNc_xM73eALA",
-        "required": true
-      }
-    },
-    "image": null,
-    "preview_field": null,
-    "is_root": false,
-    "preview_tmpl": null,
-    "is_nestable": true,
-    "all_presets": [],
-    "preset_id": null,
-    "real_name": "grid",
-    "component_group_uuid": "192e9501-2f64-4749-b9ab-e234a308bfad",
-    "color": null,
-    "icon": null,
-    "internal_tags_list": [],
-    "internal_tag_ids": [],
-    "content_type_asset_preview": null,
-    "metadata": {}
-  },
-  {
-    "name": "hero",
-    "display_name": "Hero",
+    "name": "fullHero",
+    "display_name": "Hero (Full)",
     "description": "",
     "created_at": "2025-10-06T16:36:29.929Z",
-    "updated_at": "2025-10-07T18:05:33.380Z",
+    "updated_at": "2025-10-23T17:26:52.316Z",
     "id": 98627542755093,
     "schema": {
       "name": {
@@ -244,10 +228,40 @@
     "is_nestable": true,
     "all_presets": [],
     "preset_id": null,
-    "real_name": "Hero",
+    "real_name": "Hero (Full)",
     "component_group_uuid": "192e9501-2f64-4749-b9ab-e234a308bfad",
     "color": null,
-    "icon": null,
+    "icon": "image",
+    "internal_tags_list": [],
+    "internal_tag_ids": [],
+    "content_type_asset_preview": null,
+    "metadata": {}
+  },
+  {
+    "name": "grid",
+    "display_name": null,
+    "description": null,
+    "created_at": "2025-09-23T13:34:58.116Z",
+    "updated_at": "2025-10-23T17:27:17.517Z",
+    "id": 93982302690552,
+    "schema": {
+      "columns": {
+        "type": "bloks",
+        "id": "HIMs92DrSfWNc_xM73eALA",
+        "required": true
+      }
+    },
+    "image": null,
+    "preview_field": null,
+    "is_root": false,
+    "preview_tmpl": null,
+    "is_nestable": true,
+    "all_presets": [],
+    "preset_id": null,
+    "real_name": "grid",
+    "component_group_uuid": "192e9501-2f64-4749-b9ab-e234a308bfad",
+    "color": null,
+    "icon": "layout-panel-top",
     "internal_tags_list": [],
     "internal_tag_ids": [],
     "content_type_asset_preview": null,
@@ -297,7 +311,7 @@
     "display_name": "Marketing Category",
     "description": "",
     "created_at": "2025-10-01T17:30:43.316Z",
-    "updated_at": "2025-10-19T21:52:22.531Z",
+    "updated_at": "2025-10-23T16:13:27.417Z",
     "id": 96871396629737,
     "schema": {
       "name": {
@@ -322,7 +336,7 @@
         "restrict_type": "",
         "restrict_components": true,
         "component_whitelist": [
-          "productCollectionHero"
+          "splitHero"
         ],
         "id": "FdU7RN8GTuW2EVt6lPrrAQ"
       }
@@ -487,62 +501,11 @@
     "metadata": {}
   },
   {
-    "name": "productCollectionHero",
-    "display_name": "Product Collection Hero",
-    "description": "",
-    "created_at": "2025-10-14T02:14:23.970Z",
-    "updated_at": "2025-10-19T21:52:43.392Z",
-    "id": 101246828435411,
-    "schema": {
-      "heading": {
-        "type": "richtext",
-        "pos": 1,
-        "id": "Th20DfAcSayVUL0S71p42A",
-        "display_name": "Heading",
-        "required": true,
-        "translatable": true
-      },
-      "copy": {
-        "type": "richtext",
-        "pos": 2,
-        "id": "7WAJ_ksYTHSMT1A-aCKaog",
-        "translatable": true
-      },
-      "media": {
-        "type": "asset",
-        "pos": 3,
-        "id": "9apUvcyHRuyXm0IvF0A0RA",
-        "display_name": "Media",
-        "required": true,
-        "filetypes": [
-          "images",
-          "videos"
-        ],
-        "allow_external_url": true
-      }
-    },
-    "image": null,
-    "preview_field": "name",
-    "is_root": false,
-    "preview_tmpl": null,
-    "is_nestable": true,
-    "all_presets": [],
-    "preset_id": null,
-    "real_name": "Product Collection Hero",
-    "component_group_uuid": "192e9501-2f64-4749-b9ab-e234a308bfad",
-    "color": null,
-    "icon": null,
-    "internal_tags_list": [],
-    "internal_tag_ids": [],
-    "content_type_asset_preview": null,
-    "metadata": {}
-  },
-  {
     "name": "product-detail-page",
     "display_name": "Product Detail Page",
     "description": "Product Page which displays product information",
     "created_at": "2025-09-30T08:05:02.403Z",
-    "updated_at": "2025-10-19T21:51:48.183Z",
+    "updated_at": "2025-10-23T17:29:24.705Z",
     "id": 96378480251541,
     "schema": {
       "product": {
@@ -561,39 +524,51 @@
         "translatable": true,
         "id": "yODOiqbRTpaiQWYUdAO6eg"
       },
-      "size_annotation": {
-        "type": "text",
-        "pos": 2,
-        "translatable": true,
-        "default_value": "e.g. \"model is 6'1\" wearing...\"",
-        "id": "jt1D9x19Sfa2kS6jDgbMfA"
-      },
       "size_guide": {
-        "type": "options",
-        "pos": 3,
-        "is_reference_type": true,
+        "type": "option",
+        "pos": 2,
         "source": "internal_stories",
         "entry_appearance": "link",
         "allow_advanced_search": true,
         "required": true,
-        "translatable": true,
+        "translatable": false,
         "filter_content_type": [
           "size_guide"
         ],
         "min_options": "1",
         "max_options": "1",
-        "id": "SUO516HxQ3K_krGcnkcF2Q"
+        "id": "SUO516HxQ3K_krGcnkcF2Q",
+        "use_uuid": true
+      },
+      "size_annotation": {
+        "type": "text",
+        "pos": 3,
+        "translatable": true,
+        "default_value": "e.g. \"model is 6'1\" wearing...\"",
+        "id": "jt1D9x19Sfa2kS6jDgbMfA"
+      },
+      "marketing_categories": {
+        "type": "options",
+        "pos": 4,
+        "is_reference_type": true,
+        "source": "internal_stories",
+        "entry_appearance": "card",
+        "allow_advanced_search": true,
+        "filter_content_type": [
+          "marketing_category"
+        ],
+        "id": "5_aHeqGdTTS08uViMIKwcw"
       },
       "merchandising_tags": {
         "type": "options",
-        "pos": 4,
+        "pos": 6,
         "source": "internal",
         "datasource_slug": "merchandising-tags",
         "id": "eThX4mTtTzKjNwhn_9yxPA"
       },
       "collaborations": {
         "type": "options",
-        "pos": 5,
+        "pos": 7,
         "is_reference_type": true,
         "source": "internal_stories",
         "entry_appearance": "link",
@@ -605,7 +580,7 @@
       },
       "collection_hero": {
         "type": "bloks",
-        "pos": 6,
+        "pos": 8,
         "display_name": "Collection Hero",
         "required": true,
         "minimum": 0,
@@ -613,21 +588,9 @@
         "restrict_type": "",
         "restrict_components": true,
         "component_whitelist": [
-          "productCollectionHero"
+          "splitHero"
         ],
         "id": "Tsng6XyPQCKiO0OeFLl_TQ"
-      },
-      "marketing_categories": {
-        "type": "options",
-        "pos": 7,
-        "is_reference_type": true,
-        "source": "internal_stories",
-        "entry_appearance": "card",
-        "allow_advanced_search": true,
-        "filter_content_type": [
-          "marketing_category"
-        ],
-        "id": "5_aHeqGdTTS08uViMIKwcw"
       }
     },
     "image": null,
@@ -703,6 +666,57 @@
     "preset_id": null,
     "real_name": "Size Guide",
     "component_group_uuid": "34d4ebc6-d55b-4a05-97c5-fc1bd7631442",
+    "color": null,
+    "icon": null,
+    "internal_tags_list": [],
+    "internal_tag_ids": [],
+    "content_type_asset_preview": null,
+    "metadata": {}
+  },
+  {
+    "name": "splitHero",
+    "display_name": "Hero (Split)",
+    "description": "",
+    "created_at": "2025-10-14T02:14:23.970Z",
+    "updated_at": "2025-10-23T16:13:41.766Z",
+    "id": 101246828435411,
+    "schema": {
+      "heading": {
+        "type": "richtext",
+        "pos": 1,
+        "id": "Th20DfAcSayVUL0S71p42A",
+        "display_name": "Heading",
+        "required": true,
+        "translatable": true
+      },
+      "copy": {
+        "type": "richtext",
+        "pos": 2,
+        "id": "7WAJ_ksYTHSMT1A-aCKaog",
+        "translatable": true
+      },
+      "media": {
+        "type": "asset",
+        "pos": 3,
+        "id": "9apUvcyHRuyXm0IvF0A0RA",
+        "display_name": "Media",
+        "required": true,
+        "filetypes": [
+          "images",
+          "videos"
+        ],
+        "allow_external_url": true
+      }
+    },
+    "image": null,
+    "preview_field": "name",
+    "is_root": false,
+    "preview_tmpl": null,
+    "is_nestable": true,
+    "all_presets": [],
+    "preset_id": null,
+    "real_name": "Hero (Split)",
+    "component_group_uuid": "192e9501-2f64-4749-b9ab-e234a308bfad",
     "color": null,
     "icon": null,
     "internal_tags_list": [],
