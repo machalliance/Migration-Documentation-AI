@@ -25,7 +25,8 @@
     "@mantine/core": "^8.3.2",
     "@mantine/hooks": "^8.3.2",
     "@repo/config": "0.1.0",
-    "@storyblok/react": "^5.4.14",
+    "@storyblok/react": "^5.4.17",
+    "@storyblok/richtext": "^3.8.2",
     "@tabler/icons-react": "^3.35.0",
     "@vercel/analytics": "^1.5.0",
     "@vercel/speed-insights": "^1.2.0",
@@ -46,7 +47,7 @@
     "postcss": "^8.4.31",
     "postcss-preset-mantine": "^1.18.0",
     "postcss-simple-vars": "^7.0.1",
-    "storyblok": "^4.6.7",
+    "storyblok": "^4.6.12",
     "typescript": "^5.9.2"
   }
 }
