@@ -1,1 +1,4 @@
 .DS_Store
+
+# Ignore user-specific Git submodules
+/web-app/.cursor

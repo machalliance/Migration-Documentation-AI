@@ -1,0 +1,3 @@
+[submodule ".agents"]
+  path = web-app/.agents
+  url = https://matthewborgman@github.com/matthewborgman/agents.git
