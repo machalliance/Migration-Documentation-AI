@@ -5,6 +5,16 @@
   background-position: center;
 }
 
+.overlay {
+  background: linear-gradient(
+    180deg,
+    rgb(0 0 0 / 0.25) 0%,
+    rgb(0 0 0 / 0.65) 40%
+  );
+  opacity: 1;
+  z-index: 0;
+}
+
 .container {
   height: 700px;
   display: flex;

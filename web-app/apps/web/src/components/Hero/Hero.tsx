@@ -16,11 +16,7 @@ export function Hero({ blok }: HeroProps) {
 
   return (
     <div className={classes.hero}>
-      <Overlay
-        gradient="linear-gradient(180deg, rgba(0, 0, 0, 0.25) 0%, rgba(0, 0, 0, .65) 40%)"
-        opacity={1}
-        zIndex={0}
-      />
+      <Overlay className={classes.overlay} />
       <Container className={classes.container} size="md">
         <Title className={classes.heading}>
           <StoryblokRichTextWrapper doc={heading} />
