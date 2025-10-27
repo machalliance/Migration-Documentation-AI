@@ -3,17 +3,18 @@ import type { NextConfig } from 'next';
 import bundleAnalyzer from '@next/bundle-analyzer';
 
 const config: NextConfig = {
-  eslint: {
-    ignoreDuringBuilds: !!process.env.VERCEL_ENV,
-  },
   experimental: {
     browserDebugInfoInTerminal: true,
     cssChunking: true,
-    devtoolSegmentExplorer: true,
-    optimizePackageImports: ['@mantine/core', '@mantine/hooks', '@repo/ui'],
-    optimizeRouterScrolling: true,
+    optimizePackageImports: [
+      '@mantine/carousel',
+      '@mantine/core',
+      '@mantine/hooks',
+      '@repo/config',
+      '@repo/ui',
+    ],
     turbopackRemoveUnusedExports: true,
-    turbopackTreeShaking: true,
+    // turbopackTreeShaking: true,
     typedEnv: true,
     webVitalsAttribution: ['CLS', 'LCP'],
   },
@@ -34,8 +35,9 @@ const config: NextConfig = {
     ],
   },
   poweredByHeader: false,
+  reactCompiler: true,
   reactStrictMode: true,
-  transpilePackages: [],
+  transpilePackages: ['@repo/ui'],
   typedRoutes: true,
   typescript: {
     ignoreBuildErrors: !!process.env.VERCEL_ENV,
