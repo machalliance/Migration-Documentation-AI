@@ -38,7 +38,7 @@ export interface StoryblokComponentFullHero {
 }
 
 export interface StoryblokComponentGrid {
-  columns: (
+  items: (
     | StoryblokComponentCollaboration
     | StoryblokComponentCollectionPage
     | StoryblokComponentFeature
@@ -68,7 +68,7 @@ export interface StoryblokComponentLinkButton {
 export interface StoryblokComponentMarketingCategory {
   name: string;
   description?: string;
-  product_hero: StoryblokComponentSplitHero[];
+  product_page_hero: StoryblokComponentSplitHero[];
   component: "marketing_category";
   _uid: string;
 }
