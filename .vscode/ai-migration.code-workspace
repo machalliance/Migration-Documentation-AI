@@ -1,19 +1,7 @@
 {
   "folders": [
     {
-      "path": "../.vscode"
-    },
-    {
-      "path": "../dx-engine-config"
-    },
-    {
-      "path": "../odm-content-extensions"
-    },
-    {
-      "path": "../storyblok-plugin"
-    },
-    {
-      "path": "../web-app"
+      "path": ".."
     }
   ],
   "settings": {
