@@ -27,7 +27,7 @@
     "package.json": "package-lock.json, yarn.lock, pnpm-lock.yaml, bun.lockb, bun.lock",
     "tsconfig.json": "tsconfig.*.json"
   },
-  "npm.packageManager": "pnpm",
+  "npm.packageManager": "npm",
   "prettier.enable": true,
   "search.exclude": {
     "**/.next": true,
