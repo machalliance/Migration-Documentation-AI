@@ -119,7 +119,7 @@ export type ProductStatus = 'active' | 'archived' | 'draft';
  * Product variant
  */
 export interface ProductVariant {
-  attributes?: Record<string, any>;
+  attributes?: Record<string, unknown>;
   // Identification and tracking
   barcodes?: Barcodes;
   compare_at_price?: Money;
