@@ -1,16 +1,14 @@
 'use client';
 
+import classes from './ProductDetailPage.module.css';
+
 import {
   Alert,
-  Box,
   Center,
   Divider,
   Grid,
   Indicator,
   LoadingOverlay,
-  NumberFormatter,
-  Rating,
-  rgba,
   Stack,
   Text,
   Title,
@@ -28,6 +26,8 @@ import {
   ProductCarousel,
   ProductCollectionHero,
   ProductColor,
+  ProductPrice,
+  ProductRating,
   ProductSize,
   SizeGuide,
   StoryblokRichTextWrapper,
@@ -36,36 +36,21 @@ import { CDN_BASE_URL } from '#constants';
 import type {
   ConsciaResponseComponentData,
   ConsciaResponseErrors,
+  ProductVariant,
   ProductWithDefaultVariant,
   StoryblokComponentProductDetailPage,
 } from '#types';
 
 import { ProductDetails } from '../ProductDetails';
-import { transformResponse } from './ProductDetailPage.helpers';
-
-// TODO: Generate from API response
-const BREADCRUMBS_ANCESTORS = [
-  { href: '/', title: 'Home' },
-  { href: '#', title: '[Collections]' },
-  { href: '#', title: '[Special Collection]' },
-];
-// TODO: Retrieve via API
-const MERCHANDISING_TAGS_MAP = {
-  new: 'New',
-} as const;
-
-// Map product image paths to CDN paths temporarily
-// TODO: Update paths in API response
-const PRODUCT_IMAGES_MAP = {
-  '/m/j/mj06-blue_alt1_1.jpg': '/1080x1340/1d806e5bfd/mj06-blue_alt1_1.jpg',
-  '/m/j/mj06-blue_back_1.jpg': '/1274x1580/f42c42edaa/mj06-blue_back_1.jpg',
-  '/m/j/mj06-blue_main_1.jpg': '/1274x1580/3d395c86e7/mj06-blue_main_1.jpg',
-  '/m/j/mj06-green_main_1.jpg': '/1274x1580/f3181e31f2/mj06-green_main_1.jpg',
-  '/m/j/mj06-purple_main_1.jpg': '/1274x1580/36474fad3d/mj06-purple_main_1.jpg',
-  '/w/s/wsh12-green_alt1_1.jpg': '/1080x1340/7f7a93eb91/wsh12-green_alt1_1.jpg',
-  '/w/s/wsh12-green_back_1.jpg': '/1080x1340/cee726032f/wsh12-green_back_1.jpg',
-  '/w/s/wsh12-green_main_1.jpg': '/1080x1340/1e95bb3407/wsh12-green_main_1.jpg',
-} as const;
+import {
+  BREADCRUMBS_ANCESTORS,
+  PRODUCT_IMAGES_MAP,
+} from './ProductDetailPage.constants';
+import {
+  resolveMerchandisingTags,
+  transformResponse,
+} from './ProductDetailPage.helpers';
+import { ProductSizeAnnotationOverlay } from './ProductSizeAnnotationOverlay';
 
 interface ProductDetailPageProps {
   customProps: {
@@ -85,6 +70,8 @@ export const ProductDetailPage = ({ customProps }: ProductDetailPageProps) => {
     useState<null | ProductWithDefaultVariant>(null);
   const [productContent, setProductContent] =
     useState<null | StoryblokComponentProductDetailPage>(null);
+  const [productVariantData, setProductVariantData] =
+    useState<null | ProductVariant>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
 
@@ -124,6 +111,7 @@ export const ProductDetailPage = ({ customProps }: ProductDetailPageProps) => {
             if (product) {
               setProductContent(content?.content ?? null);
               setProductData(product);
+              setProductVariantData(product.defaultVariant);
             } else {
               setError('Unable to retrieve product.');
             }
@@ -176,35 +164,19 @@ export const ProductDetailPage = ({ customProps }: ProductDetailPageProps) => {
       );
     }) ?? [];
 
-  const MERCHANDISING_TAGS = productContent?.merchandising_tags?.length
-    ? productContent?.merchandising_tags.map(
-        (tag) => MERCHANDISING_TAGS_MAP[tag],
-      )
-    : null;
-
   const BREADCRUMBS_ITEM = {
     title: productData?.name || 'No product name',
   };
 
-  const SIZE_ANNOTATION = productContent?.size_annotation ? (
-    <Box
-      style={{
-        backgroundColor: rgba('#000000', 0.5),
-        bottom: 0,
-        color: '#FFFFFF',
-        fontSize: 'var(--mantine-font-size-sm)',
-        left: 0,
-        margin: 'var(--grid-col-padding)',
-        padding: 'var(--mantine-spacing-xs) var(--mantine-spacing-sm)',
-        position: 'absolute',
-        right: 0,
-        // textAlign: 'center',
-        zIndex: 'var(--z-index-overlay)',
-      }}
-    >
-      {productContent?.size_annotation}
-    </Box>
-  ) : null;
+  const MERCHANDISING_TAGS = resolveMerchandisingTags(
+    productContent?.merchandising_tags,
+  ).join(', ');
+
+  const SizeAnnotationOverlay = (
+    <ProductSizeAnnotationOverlay
+      sizeAnnotation={productContent?.size_annotation}
+    />
+  );
 
   return (
     <>
@@ -221,33 +193,40 @@ export const ProductDetailPage = ({ customProps }: ProductDetailPageProps) => {
         overflow="hidden"
       >
         <Grid.Col
+          className={classes.productCarouselContainer}
           id="product-carousel-container"
           span={{ base: 12, md: 7 }}
-          style={{ position: 'relative' }}
         >
-          <ProductCarousel sizeAnnotation={SIZE_ANNOTATION} slides={SLIDES} />
+          <ProductCarousel
+            sizeAnnotation={SizeAnnotationOverlay}
+            slides={SLIDES}
+          />
         </Grid.Col>
         <Grid.Col id="product-details-container" span={{ base: 12, md: 5 }}>
           <Stack gap="lg">
             <Stack gap={5}>
+              {/* TODO: Support multiple tags */}
               <Indicator
+                className={classes.productMerchandisingTag}
                 color="accent"
-                // inline
                 label={MERCHANDISING_TAGS}
                 radius="sm"
                 size="md"
-                styles={{
-                  indicator: {
-                    transform: 'none',
-                  },
-                }}
-                tt="uppercase"
               >
                 <Title>{productData?.name || 'No product name'}</Title>
               </Indicator>
-              <Rating color="primary.2" fractions={2} readOnly value={3.5} />
-              <Text component="div" size="lg">
-                <NumberFormatter prefix="$ " thousandSeparator value={99.99} />
+              <ProductRating value={3.5} />
+              <Text component="div" fw={500} size="lg">
+                <ProductPrice
+                  price={
+                    productVariantData?.price ?? {
+                      amount: 0,
+                      currency: 'USD',
+                      precision: 2,
+                      symbol: '$',
+                    }
+                  }
+                />
               </Text>
             </Stack>
             <ProductColor />
@@ -261,7 +240,12 @@ export const ProductDetailPage = ({ customProps }: ProductDetailPageProps) => {
             </Text>
           </Stack>
           <Divider mt="md" />
-          {productData && <ProductDetails product={productData} />}
+          {productData && productVariantData && (
+            <ProductDetails
+              product={productData}
+              productVariant={productVariantData}
+            />
+          )}
         </Grid.Col>
       </Grid>
 
