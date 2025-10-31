@@ -1,0 +1,12 @@
+.root {
+  background-color: rgb(0 0 0 / 0.5);
+  bottom: 0;
+  color: var(--mantine-color-white);
+  font-size: var(--mantine-font-size-sm);
+  left: 0;
+  margin: var(--grid-col-padding);
+  padding: var(--mantine-spacing-xs) var(--mantine-spacing-sm);
+  position: absolute;
+  right: 0;
+  z-index: var(--z-index-overlay);
+}

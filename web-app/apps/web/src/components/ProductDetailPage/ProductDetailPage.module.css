@@ -1,0 +1,10 @@
+.productCarouselContainer {
+  position: relative;
+}
+
+.productMerchandisingTag {
+  :global(.mantine-Indicator-indicator) {
+    text-transform: uppercase;
+    transform: none;
+  }
+}

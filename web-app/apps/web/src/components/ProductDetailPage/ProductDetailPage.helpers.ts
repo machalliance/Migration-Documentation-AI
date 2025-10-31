@@ -7,6 +7,13 @@ import type {
   StoryblokComponentProductDetailPageRelComponentId,
 } from '#types';
 
+const CONTENT_RELS_COMPONENT_IDS_MAP = {
+  collaboration: 'collaborations',
+  marketing_category: 'marketing_categories',
+  organization: 'organizations',
+  size_guide: 'size_guide',
+} as const;
+
 // TODO: Refactor types
 // TODO: Replace usage of `as`
 const EMPTY_CONTENT_STORY =
@@ -24,12 +31,12 @@ const EMPTY_PRODUCT = {
 } as unknown as Product;
 const EMPTY_PRODUCT_VARIANT = {} as ProductWithDefaultVariant['defaultVariant'];
 
-const CONTENT_RELS_COMPONENT_IDS_MAP = {
-  collaboration: 'collaborations',
-  marketing_category: 'marketing_categories',
-  organization: 'organizations',
-  size_guide: 'size_guide',
+// TODO: Retrieve via API
+const MERCHANDISING_TAGS_MAP = {
+  new: 'New',
 } as const;
+
+type MerchandisingTag = keyof typeof MERCHANDISING_TAGS_MAP;
 
 type ProductContentRelsMap = Record<
   StoryblokComponentProductDetailPageRelComponentId,
@@ -40,6 +47,15 @@ type TransformProductOptions = {
   data: ConsciaResponseComponentData | null;
   errors: ConsciaResponseErrors;
 };
+
+export function resolveMerchandisingTags(
+  merchandisingTags: (number | string)[] = [],
+) {
+  return merchandisingTags.map(
+    // @ts-expect-error: Type 'string' is not assignable to type '"new"'
+    (tag: MerchandisingTag) => MERCHANDISING_TAGS_MAP[tag],
+  );
+}
 
 export function transformResponse({ data, errors }: TransformProductOptions) {
   const hasErrors = !!errors.length;

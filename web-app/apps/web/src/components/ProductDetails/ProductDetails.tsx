@@ -2,7 +2,7 @@ import classes from './ProductDetails.module.css';
 
 import { Accordion, List, Text, Typography } from '@mantine/core';
 
-import type { ProductWithDefaultVariant } from '#types';
+import type { ProductVariant, ProductWithDefaultVariant } from '#types';
 
 // NOTE: This is _not_ safe and is for demo purposes only.
 const cleanupMagentoProductDescription = (markup: string) => {
@@ -11,9 +11,13 @@ const cleanupMagentoProductDescription = (markup: string) => {
 
 interface ProductDetailsProps {
   product: ProductWithDefaultVariant;
+  productVariant: ProductVariant;
 }
 
-export function ProductDetails({ product }: ProductDetailsProps) {
+export function ProductDetails({
+  product,
+  productVariant,
+}: ProductDetailsProps) {
   const description =
     typeof product.description === 'string'
       ? product.description
@@ -41,8 +45,7 @@ export function ProductDetails({ product }: ProductDetailsProps) {
             <div
               dangerouslySetInnerHTML={{
                 __html:
-                  productDescription +
-                  `<p>SKU: ${product.defaultVariant.sku}</p>`,
+                  productDescription + `<p>SKU: ${productVariant.sku}</p>`,
               }}
             />
           </Typography>

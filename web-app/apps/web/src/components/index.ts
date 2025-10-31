@@ -16,6 +16,8 @@ export { ProductCarousel } from './ProductCarousel';
 export { ProductCollectionHero } from './ProductCollectionHero';
 export { ProductColor } from './ProductColor';
 export { ProductDetailPage } from './ProductDetailPage';
+export { ProductPrice } from './ProductPrice';
+export { ProductRating } from './ProductRating';
 export { ProductSize } from './ProductSize';
 export { SizeGuide } from './SizeGuide';
 export { Story } from './Story';
