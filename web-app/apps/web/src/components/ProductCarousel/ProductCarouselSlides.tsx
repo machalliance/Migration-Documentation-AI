@@ -17,7 +17,10 @@ export function ProductCarouselSlides({
   slides,
   ...otherProps
 }: ProductCarouselSlidesProps) {
-  const handleSelect = useCallback(onSlideChange, [onSlideChange]);
+  const handleSelect = useCallback(
+    (index: number) => onSlideChange(index),
+    [onSlideChange],
+  );
 
   const rootClassnames = [classes.root, className].join(' ');
 
