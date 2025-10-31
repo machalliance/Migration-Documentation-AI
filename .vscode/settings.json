@@ -1,10 +1,11 @@
 {
   "cssVariables.lookupFiles": [
     "**/*.css",
-    "**/*.scss",
-    "**/*.sass",
     "**/*.less",
-    "node_modules/@mantine/core/styles.css"
+    "**/*.sass",
+    "**/*.scss",
+    "**/node_modules/@mantine/carousel/styles.css",
+    "**/node_modules/@mantine/core/styles.css"
   ],
   "editor.codeActionsOnSave": {
     "source.fixAll": "always",
