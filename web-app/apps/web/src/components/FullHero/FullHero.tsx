@@ -1,17 +1,29 @@
-import classes from './Hero.module.css';
+import classes from './FullHero.module.css';
+
+import type { ReactElement } from 'react';
 
 import { Box, Container, Overlay, Text, Title } from '@mantine/core';
-import { StoryblokServerComponent } from '@storyblok/react/rsc';
+import {
+  type StoryblokRichTextNode,
+  StoryblokServerComponent,
+} from '@storyblok/react/rsc';
 
-import type { StoryblokComponentHero } from '#types';
+import type { StoryblokComponentFullHero } from '#types';
 
 import { StoryblokRichTextWrapper } from '../StoryblokRichTextWrapper';
 
-interface HeroProps {
-  blok: StoryblokComponentHero;
+interface FullHeroProps {
+  blok: ModifiedStoryblokComponentFullHero;
 }
 
-export function Hero({ blok }: HeroProps) {
+// TODO: Fix
+interface ModifiedStoryblokComponentFullHero
+  extends StoryblokComponentFullHero {
+  copy?: StoryblokRichTextNode<ReactElement>;
+  heading: StoryblokRichTextNode<ReactElement>;
+}
+
+export function FullHero({ blok }: FullHeroProps) {
   const { callToAction, copy, heading } = blok;
 
   return (
