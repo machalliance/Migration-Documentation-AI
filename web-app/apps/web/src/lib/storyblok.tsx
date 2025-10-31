@@ -7,8 +7,8 @@ import {
 import {
   CollectionPage,
   Feature,
+  FullHero,
   Grid,
-  Hero,
   LinkButton,
   Page,
   ProductDetailPage,
@@ -30,8 +30,8 @@ export const getStoryblokApi = storyblokInit({
   components: {
     'collection-page': CollectionPage,
     feature: Feature,
+    fullhero: FullHero,
     grid: Grid,
-    hero: Hero,
     linkButton: ({
       blok: { href, label, ...otherProps },
     }: {
