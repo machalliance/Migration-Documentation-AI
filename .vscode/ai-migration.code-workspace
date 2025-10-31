@@ -4,16 +4,16 @@
       "path": "../.vscode"
     },
     {
-      "path": "../Concept Schemas"
-    },
-    {
       "path": "../dx-engine-config"
     },
     {
-      "path": "../my-nextjs-project"
+      "path": "../odm-content-extensions"
     },
     {
-      "path": "../pluginsblok"
+      "path": "../storyblok-plugin"
+    },
+    {
+      "path": "../web-app"
     }
   ],
   "settings": {
@@ -26,6 +26,6 @@
       "**/node_modules/@mantine/core/styles.css"
     ],
     "typescript.enablePromptUseWorkspaceTsdk": true,
-    "typescript.tsdk": "my-nextjs-project/node_modules/typescript/lib"
+    "typescript.tsdk": "web-app/node_modules/typescript/lib"
   }
 }
