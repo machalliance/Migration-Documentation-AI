@@ -1,3 +1,5 @@
+'use client';
+
 import { Anchor, type AnchorProps, type ElementProps } from '@mantine/core';
 import NextLink, { type LinkProps as NextLinkProps } from 'next/link';
 

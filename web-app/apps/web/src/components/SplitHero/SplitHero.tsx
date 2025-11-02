@@ -1,4 +1,4 @@
-import classes from './ProductCollectionHero.module.css';
+import classes from './SplitHero.module.css';
 
 import type { ReactNode } from 'react';
 
@@ -6,7 +6,7 @@ import { Grid, Stack, Text, Title, Typography } from '@mantine/core';
 
 import { Image } from '../Image';
 
-interface ProductCollectionHeroProps {
+interface SplitHeroProps {
   copy: ReactNode;
   heading: ReactNode;
   media: {
@@ -15,11 +15,7 @@ interface ProductCollectionHeroProps {
   };
 }
 
-export function ProductCollectionHero({
-  copy,
-  heading,
-  media,
-}: ProductCollectionHeroProps) {
+export function SplitHero({ copy, heading, media }: SplitHeroProps) {
   return (
     <Grid className={classes.hero} gutter="md">
       <Grid.Col
