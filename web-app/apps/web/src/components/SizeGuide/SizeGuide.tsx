@@ -1,5 +1,7 @@
 import { Table } from '@mantine/core';
 
+import type { StoryblokComponentSizeGuide } from '#types';
+
 const elements = [
   {
     lg: '41-43',
@@ -27,7 +29,9 @@ const elements = [
   },
 ];
 
-export function SizeGuide() {
+type SizeGuideProps = StoryblokComponentSizeGuide;
+
+export function SizeGuide({ chart, copy, footer }: SizeGuideProps) {
   const rows = elements.map((element) => (
     <Table.Tr key={element.name}>
       <Table.Td>{element.name}</Table.Td>
@@ -40,18 +44,23 @@ export function SizeGuide() {
   ));
 
   return (
-    <Table verticalSpacing="md">
-      <Table.Thead>
-        <Table.Tr>
-          <Table.Th>&nbsp;</Table.Th>
-          <Table.Th>XS</Table.Th>
-          <Table.Th>S</Table.Th>
-          <Table.Th>M</Table.Th>
-          <Table.Th>L</Table.Th>
-          <Table.Th>XL</Table.Th>
-        </Table.Tr>
-      </Table.Thead>
-      <Table.Tbody>{rows}</Table.Tbody>
-    </Table>
+    <>
+      {copy}
+      <Table verticalSpacing="md">
+        <Table.Thead>
+          <Table.Tr>
+            <Table.Th>&nbsp;</Table.Th>
+            <Table.Th>XS</Table.Th>
+            <Table.Th>S</Table.Th>
+            <Table.Th>M</Table.Th>
+            <Table.Th>L</Table.Th>
+            <Table.Th>XL</Table.Th>
+          </Table.Tr>
+        </Table.Thead>
+        <Table.Tbody>{rows}</Table.Tbody>
+      </Table>
+      {chart}
+      {footer}
+    </>
   );
 }

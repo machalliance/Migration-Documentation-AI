@@ -2,7 +2,7 @@ import classes from './ProductDetails.module.css';
 
 import { Accordion, List, Text, Typography } from '@mantine/core';
 
-import type { ProductVariant, ProductWithDefaultVariant } from '#types';
+import type { Product, ProductVariant } from '#types';
 
 // NOTE: This is _not_ safe and is for demo purposes only.
 const cleanupMagentoProductDescription = (markup: string) => {
@@ -10,7 +10,7 @@ const cleanupMagentoProductDescription = (markup: string) => {
 };
 
 interface ProductDetailsProps {
-  product: ProductWithDefaultVariant;
+  product: Product;
   productVariant: ProductVariant;
 }
 

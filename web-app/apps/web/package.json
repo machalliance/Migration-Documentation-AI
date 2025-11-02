@@ -33,6 +33,7 @@
     "clsx": "^2.1.1",
     "embla-carousel": "^8.6.0",
     "embla-carousel-react": "^8.6.0",
+    "lodash-es": "^4.17.21",
     "next": "^16.0.0",
     "react": "^19.2.0",
     "react-dom": "^19.2.0"
@@ -40,6 +41,7 @@
   "devDependencies": {
     "@netlify/plugin-nextjs": "^5.10.6",
     "@next/bundle-analyzer": "^16.0.0",
+    "@types/lodash-es": "^4.17.12",
     "@types/node": "24.3.0",
     "@types/react": "^19.2.2",
     "@types/react-dom": "^19.2.2",

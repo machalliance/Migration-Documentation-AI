@@ -1,5 +1,7 @@
 import type {
+  StoryblokComponentCollaboration,
   StoryblokComponentMarketingCategory,
+  StoryblokComponentOrganization,
   StoryblokComponentProductDetailPage,
   StoryblokComponentSizeGuide,
 } from '.storyblok/types/287348870586574/components';
@@ -13,11 +15,16 @@ export type StoryblokComponentProductDetailPageData =
     rels: StoryblokComponentProductDetailPageRel[];
   };
 export type StoryblokComponentProductDetailPageRel = ISbStoryData<
-  StoryblokComponentMarketingCategory | StoryblokComponentSizeGuide
+  | StoryblokComponentCollaboration
+  | StoryblokComponentMarketingCategory
+  | StoryblokComponentOrganization
+  | StoryblokComponentSizeGuide
 >;
 
 export type StoryblokComponentProductDetailPageRelComponentId =
+  | StoryblokComponentCollaboration['component']
   | StoryblokComponentMarketingCategory['component']
+  | StoryblokComponentOrganization['component']
   | StoryblokComponentSizeGuide['component'];
 
 type StoryblokComponentProductDetailPageStory =

@@ -2,7 +2,7 @@ import { LoadingOverlay } from '@mantine/core';
 import { Suspense } from 'react';
 
 import { ProductDetailPage } from '#components';
-import { transformResponse } from '#lib';
+import { getStoryblokApi, transformResponse } from '#lib';
 import type {
   ConsciaResponseComponentData,
   ConsciaResponseErrors,
@@ -19,16 +19,18 @@ export default async function ProductPage({
     throw new Error('Product ID is required.');
   }
 
-  const product = fetchProduct(productId);
+  const productPromise = fetchProduct(productId);
 
   return (
     <Suspense fallback={<Loading />}>
-      <ProductDetailPage product={product} />
+      <ProductDetailPage product={productPromise} />
     </Suspense>
   );
 }
 
 async function fetchProduct(productId: string) {
+  const storyblokApi = getStoryblokApi();
+
   // TODO: Replace API route given move to server-side
   const url = new URL(
     `/api/product/${productId}`,
@@ -50,20 +52,29 @@ async function fetchProduct(productId: string) {
       };
 
       if (process.env.VERCEL_ENV !== 'production') {
+        // eslint-disable-next-line no-console
         console.log('Product Details:', responseBody);
       }
 
       if (responseBody.data) {
-        const { content, product } = transformResponse({
+        const { content, product, productDefaultVariant } = transformResponse({
           data: responseBody.data,
           errors: responseBody.errors,
         });
 
+        // Resolve content references in-place
+        // @ts-expect-error: Property 'resolveStoryRelationsFromApiResponse' does not exist on type 'Storyblok'
+        // eslint-disable-next-line @typescript-eslint/no-unsafe-call
+        await storyblokApi.resolveStoryRelationsFromApiResponse({
+          data: content,
+        });
+
+        // TODO: Fix too many "empty" checks here and in `transformResponse`; handle in 1 place
         if (product) {
           return {
-            productContent: content?.content ?? null,
+            productContent: content ?? null,
             productData: product,
-            productVariantData: product.defaultVariant,
+            productVariantData: productDefaultVariant,
           };
         } else {
           throw new Error('Unable to retrieve product.');
