@@ -1,4 +1,4 @@
-import eslintCommentsPluginConfigs from '@eslint-community/eslint-plugin-eslint-comments/configs';
+import eslintCommentsConfigs from '@eslint-community/eslint-plugin-eslint-comments/configs';
 import jsEslint from '@eslint/js';
 import jsonPlugin from '@eslint/json';
 import prettierConfig from 'eslint-config-prettier/flat';
@@ -11,12 +11,11 @@ import tsEslint from 'typescript-eslint';
 
 export default defineConfig([
   jsEslint.configs.recommended,
-  tsEslint.configs.strictTypeChecked,
+  tsEslint.configs.recommendedTypeChecked,
+  // eslint-disable-next-line @typescript-eslint/no-unsafe-member-access
+  eslintCommentsConfigs.recommended,
   nodePlugin.configs['flat/mixed-esm-and-cjs'],
-  /* eslint-disable-next-line @typescript-eslint/no-unsafe-member-access */
-  eslintCommentsPluginConfigs.recommended,
   perfectionistPlugin.configs['recommended-natural'],
-  prettierConfig,
   globalIgnores(
     [
       '**/.next/**',
@@ -38,13 +37,20 @@ export default defineConfig([
       globals: {
         ...globals['shared-node-browser'],
       },
-      parser: tsEslint.parser,
       parserOptions: {
         ecmaFeatures: {
           jsx: true,
         },
-        projectService: true,
+        projectService: {
+          enabled: true,
+          loadTypeScriptPlugins: true,
+        },
       },
+    },
+    linterOptions: {
+      noInlineConfig: false,
+      reportUnusedDisableDirectives: 'error',
+      reportUnusedInlineConfigs: 'error',
     },
     name: 'project/base',
     plugins: {
@@ -104,6 +110,12 @@ export default defineConfig([
       },
     },
   },
-  // TODO: JSON plugin configuration disabled due to compatibility issues
-  // Will re-enable once compatibility with ESLint 9.x is resolved
+  {
+    extends: ['json/recommended'],
+    files: ['**/*.json'],
+    ignores: ['package-lock.json'],
+    language: 'json/json',
+    plugins: { json: jsonPlugin },
+  },
+  prettierConfig,
 ]);
