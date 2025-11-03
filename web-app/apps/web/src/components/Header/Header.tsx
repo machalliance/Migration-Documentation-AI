@@ -44,6 +44,7 @@ export function Header({ className }: HeaderProps) {
             />
 
             <Burger
+              aria-label="Toggle navigation"
               hiddenFrom="sm"
               onClick={toggleDrawer}
               opened={drawerOpened}
