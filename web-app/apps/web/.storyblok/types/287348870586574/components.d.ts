@@ -85,20 +85,10 @@ export interface StoryblokComponentOrganization {
 export interface StoryblokComponentPage {
   title: string;
   body: (
-    | StoryblokComponentCollaboration
-    | StoryblokComponentCollectionPage
     | StoryblokComponentFeature
     | StoryblokComponentFullHero
     | StoryblokComponentGrid
-    | StoryblokComponentLinkButton
-    | StoryblokComponentMarketingCategory
-    | StoryblokComponentOrganization
-    | StoryblokComponentPage
-    | StoryblokComponentPerson
-    | StoryblokComponentProductDetailPage
-    | StoryblokComponentSizeGuide
     | StoryblokComponentSplitHero
-    | StoryblokComponentTeaser
   )[];
   component: "page";
   _uid: string;

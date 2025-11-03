@@ -421,7 +421,7 @@
     "display_name": null,
     "description": null,
     "created_at": "2025-09-23T13:34:58.091Z",
-    "updated_at": "2025-10-31T20:22:45.605Z",
+    "updated_at": "2025-11-03T02:15:11.324Z",
     "id": 93982302588150,
     "schema": {
       "title": {
@@ -438,7 +438,16 @@
         "pos": 1,
         "display_name": "Body",
         "required": true,
-        "minimum": 1
+        "minimum": 1,
+        "restrict_type": "",
+        "restrict_components": true,
+        "component_whitelist": [
+          "feature",
+          "fullHero",
+          "grid",
+          "splitHero"
+        ],
+        "component_group_whitelist": []
       }
     },
     "image": null,
