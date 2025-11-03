@@ -1,6 +1,6 @@
-import { Table } from '@mantine/core';
+import type { ComponentProps, ReactNode } from 'react';
 
-import type { StoryblokComponentSizeGuide } from '#types';
+import { Table } from '@mantine/core';
 
 const elements = [
   {
@@ -29,9 +29,18 @@ const elements = [
   },
 ];
 
-type SizeGuideProps = StoryblokComponentSizeGuide;
+interface SizeGuideProps extends ComponentProps<'div'> {
+  chart: ReactNode;
+  copy?: ReactNode;
+  footer?: ReactNode;
+}
 
-export function SizeGuide({ chart, copy, footer }: SizeGuideProps) {
+export function SizeGuide({
+  chart,
+  copy,
+  footer,
+  ...otherProps
+}: SizeGuideProps) {
   const rows = elements.map((element) => (
     <Table.Tr key={element.name}>
       <Table.Td>{element.name}</Table.Td>
@@ -44,7 +53,7 @@ export function SizeGuide({ chart, copy, footer }: SizeGuideProps) {
   ));
 
   return (
-    <>
+    <div {...otherProps}>
       {copy}
       <Table verticalSpacing="md">
         <Table.Thead>
@@ -61,6 +70,6 @@ export function SizeGuide({ chart, copy, footer }: SizeGuideProps) {
       </Table>
       {chart}
       {footer}
-    </>
+    </div>
   );
 }

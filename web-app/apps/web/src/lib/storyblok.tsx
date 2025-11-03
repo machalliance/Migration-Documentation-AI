@@ -1,11 +1,19 @@
+import type { ReactElement, ReactNode } from 'react';
+
+import { StoryblokClient } from '@storyblok/js';
 import {
+  type ISbConfig,
   type ISbResult,
   type ISbStoriesParams,
   type SbBlokData,
+
+  // StoryblokClient,
+  storyblokEditable,
   storyblokInit,
+  type StoryblokRichTextNode,
   StoryblokServerRichText,
 } from '@storyblok/react/rsc';
-import { type ISbConfig, Storyblok } from 'storyblok-js-client';
+import { reduce } from 'lodash-es';
 
 import {
   CollectionPage,
@@ -18,6 +26,7 @@ import {
   SplitHero,
 } from '#components';
 import type {
+  StoryblokComponentGrid,
   StoryblokComponentSizeGuide,
   StoryblokComponentSplitHero,
 } from '#types';
@@ -35,7 +44,7 @@ interface LinkButtonBlok extends SbBlokData {
  *
  * TODO: Fix
  * */
-class StoryblokExtended extends Storyblok {
+class StoryblokClientExtended extends StoryblokClient {
   constructor(config: ISbConfig, pEndpoint?: string) {
     super(config, pEndpoint);
   }
@@ -78,7 +87,9 @@ export const getStoryblokApi = storyblokInit({
     'collection-page': CollectionPage,
     feature: Feature,
     fullhero: FullHero,
-    grid: Grid,
+    grid: ({ blok }: { blok: StoryblokComponentGrid }) => {
+      return <Grid {...storyblokEditable(blok)} items={blok.items} />;
+    },
     linkButton: ({
       blok: { href, label, ...otherProps },
     }: {
@@ -90,38 +101,36 @@ export const getStoryblokApi = storyblokInit({
     ),
     page: Page,
     'product-detail-page': () => null,
-    size_guide: ({
-      chart: chartRichText,
-      copy: copyRichText,
-      footer: footerRichText,
-      ...otherProps
-    }: StoryblokComponentSizeGuide) => {
-      const chart = <StoryblokServerRichText doc={chartRichText} />;
-      const copy = <StoryblokServerRichText doc={copyRichText} />;
-      const footer = <StoryblokServerRichText doc={footerRichText} />;
+    size_guide: ({ blok }: { blok: StoryblokComponentSizeGuide }) => {
+      const { chart, copy, footer } =
+        renderStoryblokRichTextFields<StoryblokComponentSizeGuide>({
+          blok,
+          fieldNames: ['chart', 'copy', 'footer'],
+        });
 
       return (
-        <SizeGuide {...otherProps} chart={chart} copy={copy} footer={footer} />
+        <SizeGuide
+          {...storyblokEditable(blok)}
+          chart={chart}
+          copy={copy}
+          footer={footer}
+        />
       );
     },
-    splitHero: ({
-      copy: copyRichText,
-      heading: headingRichText,
-      media: mediaAsset,
-      ...otherProps
-    }: StoryblokComponentSplitHero) => {
-      const copy = copyRichText ? (
-        <StoryblokServerRichText doc={copyRichText} />
-      ) : undefined;
-      const heading = <StoryblokServerRichText doc={headingRichText} />;
+    splitHero: ({ blok }: { blok: StoryblokComponentSplitHero }) => {
+      const { copy, heading } =
+        renderStoryblokRichTextFields<StoryblokComponentSplitHero>({
+          blok,
+          fieldNames: ['copy', 'heading'],
+        });
       const media = {
-        alt: mediaAsset?.alt ?? '',
-        src: mediaAsset?.filename,
+        alt: blok.media?.alt ?? '',
+        src: blok.media?.filename,
       };
 
       return (
         <SplitHero
-          {...otherProps}
+          {...storyblokEditable(blok)}
           copy={copy}
           heading={heading}
           media={media}
@@ -138,9 +147,49 @@ export const getStoryblokApi = storyblokInit({
   enableFallbackComponent: true,
   use: [
     ({ apiOptions }: { apiOptions: ISbConfig }) => {
-      const storyblokApi = new StoryblokExtended(apiOptions);
+      const storyblokApi = new StoryblokClientExtended(apiOptions);
 
       return { storyblokApi };
     },
   ],
 });
+
+interface RenderStoryblokRichTextFieldsOptions<
+  T = StoryblokComponentSplitHero,
+> {
+  blok: T;
+  fieldNames: (keyof T)[];
+}
+
+/** Type predicate that determines whether a field in a Storyblok blok is a "richtext node". */
+export function isRichTextField(
+  value: unknown,
+): value is StoryblokRichTextNode<ReactElement> {
+  return (
+    typeof value === 'object' &&
+    value !== null &&
+    !Array.isArray(value) &&
+    'type' in value &&
+    typeof value.type === 'string' &&
+    value.type === 'doc'
+  );
+}
+
+function renderStoryblokRichTextFields<T = StoryblokComponentSplitHero>({
+  blok,
+  fieldNames,
+}: RenderStoryblokRichTextFieldsOptions<T>) {
+  return reduce(
+    fieldNames,
+    (result, fieldName) => {
+      const fieldValue = blok[fieldName];
+
+      if (isRichTextField(fieldValue)) {
+        result[fieldName] = <StoryblokServerRichText doc={fieldValue} />;
+      }
+
+      return result;
+    },
+    {} as Record<keyof T, ReactNode>,
+  );
+}
