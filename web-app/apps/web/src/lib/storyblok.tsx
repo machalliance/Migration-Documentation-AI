@@ -86,7 +86,7 @@ export const getStoryblokApi = storyblokInit({
   components: {
     'collection-page': CollectionPage,
     feature: Feature,
-    fullhero: FullHero,
+    fullHero: FullHero,
     grid: ({ blok }: { blok: StoryblokComponentGrid }) => {
       return <Grid {...storyblokEditable(blok)} items={blok.items} />;
     },
