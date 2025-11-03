@@ -128,7 +128,6 @@ export const getStoryblokApi = storyblokInit({
         />
       );
     },
-    teaser: () => null,
   },
   customFallbackComponent: (props) => {
     // eslint-disable-next-line no-console
