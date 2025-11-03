@@ -19,12 +19,15 @@ const config: NextConfig = {
     webVitalsAttribution: ['CLS', 'LCP'],
   },
   images: {
+    loader: 'custom',
+    loaderFile: './src/lib/images.ts',
     localPatterns: [
       {
         pathname: '/assets/images/**',
         search: '',
       },
     ],
+    qualities: [80],
     remotePatterns: [
       {
         hostname: '**.storyblok.com',
