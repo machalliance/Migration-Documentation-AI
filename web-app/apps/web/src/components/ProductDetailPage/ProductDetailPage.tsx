@@ -95,14 +95,17 @@ export const ProductDetailPage = ({ product }: ProductDetailPageProps) => {
 
   // Convert product images for carousel slides
   const SLIDES =
-    productData?.media?.map((media) => {
+    productData?.media?.map((media, index) => {
       const localPath = media.url as keyof typeof PRODUCT_IMAGES_MAP;
+
       const cdnPath = PRODUCT_IMAGES_MAP[localPath];
       const cdnUrl = `${CDN_BASE_URL}${cdnPath}`;
+      const fetchPriority = index === 0 ? 'high' : 'auto';
 
       return (
         <Image
           alt={media.alt || productData.name}
+          fetchPriority={fetchPriority}
           fit="contain"
           key={media.url}
           src={cdnUrl}
