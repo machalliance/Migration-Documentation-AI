@@ -74,6 +74,52 @@
         "baseQueryParams": [],
         "baseUrl": "https://engine-staging.conscia.ai/api"
       }
+    },
+    "dx-graph": {
+      "name": "DX Graph Connection",
+      "connectorCode": "dxGraph",
+      "config": {
+        "endpoint": "io-staging.conscia.ai",
+        "apiKey": "`secret('dx-graph-token')`",
+        "customerCode": "mach-ai-pocs"
+      }
+    },
+    "dx-graph-universal": {
+      "name": "DX Graph Universal API",
+      "connectorCode": "genericWebservice",
+      "config": {
+        "baseHeaders": [
+          {
+            "header": "Authorization",
+            "value": "``Bearer ${secret('graph-auth')}``"
+          },
+          {
+            "header": "x-customer-code",
+            "value": "mach-ai-pocs"
+          },
+          {
+            "header": "content-type",
+            "value": "application/json"
+          }
+        ],
+        "baseQueryParams": [],
+        "baseUrl": "https://io-staging.conscia.ai/vue/_api/v1/collections"
+      }
+    },
+    "storyblok-connection": {
+      "name": "Storyblok Connection (Mach)",
+      "connectorCode": "genericWebservice",
+      "config": {
+        "baseHeaders": [],
+        "baseQueryParams": [
+          {
+            "parameter": "token",
+            "value": "`secret('storyblok-preview')`"
+          }
+        ],
+        "baseUrl": "https://api.storyblok.com/v2/cdn/stories",
+        "method": "GET"
+      }
     }
   },
   "contextField": {
@@ -129,12 +175,18 @@
       "dataType": "string",
       "enriched": false,
       "fixedValueList": []
+    },
+    "magentoData": {
+      "name": "Magento Data",
+      "dataType": "string",
+      "enriched": false,
+      "fixedValueList": []
     }
   },
   "component": {
     "config-generator": {
       "componentType": "genericWebserviceCall",
-      "name": "Config Generator",
+      "name": "LLM Powered Config Generator",
       "description": "Takes input and output schemas and generates a conscia Config",
       "isAsync": false,
       "noRules": true,
@@ -171,7 +223,7 @@
       "metadata": [],
       "tags": [],
       "attributeConfig": [],
-      "@updatedTS": "2025-10-01T10:40:07.246+00:00",
+      "@updatedTS": "2025-10-19T04:45:04.979+00:00",
       "componentTypeName": "Conscia - Universal API Connector",
       "hasConstituents": false
     },
@@ -218,7 +270,7 @@
       "metadata": [],
       "tags": [],
       "attributeConfig": [],
-      "@updatedTS": "2025-10-01T10:40:07.246+00:00",
+      "@updatedTS": "2025-10-17T11:08:27.440+00:00",
       "componentTypeName": "Conscia - Universal API Connector",
       "hasConstituents": false
     },
@@ -261,7 +313,7 @@
       "metadata": [],
       "tags": [],
       "attributeConfig": [],
-      "@updatedTS": "2025-10-01T10:40:07.246+00:00",
+      "@updatedTS": "2025-10-17T11:08:27.440+00:00",
       "componentTypeName": "Conscia - Universal API Connector",
       "hasConstituents": false
     },
@@ -292,7 +344,7 @@
       "tags": [],
       "attributeConfig": [],
       "responseTransform": "`({\n            \"id\": 1,\n            \"sku\": \"24-MB01\",\n            \"name\": \"Joust Duffle Bag\",\n            \"attribute_set_id\": 15,\n            \"price\": 34,\n            \"status\": 1,\n            \"visibility\": 4,\n            \"type_id\": \"simple\",\n            \"created_at\": \"2025-08-28 16:37:27\",\n            \"updated_at\": \"2025-08-28 16:37:27\",\n            \"extension_attributes\": {\n                \"website_ids\": [\n                    1\n                ],\n                \"category_links\": [\n                    {\n                        \"position\": 0,\n                        \"category_id\": \"3\"\n                    },\n                    {\n                        \"position\": 0,\n                        \"category_id\": \"4\"\n                    }\n                ]\n            },\n            \"product_links\": [\n                {\n                    \"sku\": \"24-MB01\",\n                    \"link_type\": \"crosssell\",\n                    \"linked_product_sku\": \"24-UG01\",\n                    \"linked_product_type\": \"simple\",\n                    \"position\": 3\n                },\n                {\n                    \"sku\": \"24-MB01\",\n                    \"link_type\": \"crosssell\",\n                    \"linked_product_sku\": \"24-WG083-blue\",\n                    \"linked_product_type\": \"simple\",\n                    \"position\": 2\n                },\n                {\n                    \"sku\": \"24-MB01\",\n                    \"link_type\": \"crosssell\",\n                    \"linked_product_sku\": \"24-WG086\",\n                    \"linked_product_type\": \"simple\",\n                    \"position\": 1\n                },\n                {\n                    \"sku\": \"24-MB01\",\n                    \"link_type\": \"crosssell\",\n                    \"linked_product_sku\": \"24-WG085_Group\",\n                    \"linked_product_type\": \"grouped\",\n                    \"position\": 4\n                },\n                {\n                    \"sku\": \"24-MB01\",\n                    \"link_type\": \"upsell\",\n                    \"linked_product_sku\": \"24-MB03\",\n                    \"linked_product_type\": \"simple\",\n                    \"position\": 2\n                },\n                {\n                    \"sku\": \"24-MB01\",\n                    \"link_type\": \"upsell\",\n                    \"linked_product_sku\": \"24-MB05\",\n                    \"linked_product_type\": \"simple\",\n                    \"position\": 3\n                },\n                {\n                    \"sku\": \"24-MB01\",\n                    \"link_type\": \"upsell\",\n                    \"linked_product_sku\": \"24-MB06\",\n                    \"linked_product_type\": \"simple\",\n                    \"position\": 4\n                },\n                {\n                    \"sku\": \"24-MB01\",\n                    \"link_type\": \"upsell\",\n                    \"linked_product_sku\": \"24-MB02\",\n                    \"linked_product_type\": \"simple\",\n                    \"position\": 1\n                },\n                {\n                    \"sku\": \"24-MB01\",\n                    \"link_type\": \"upsell\",\n                    \"linked_product_sku\": \"24-UB02\",\n                    \"linked_product_type\": \"simple\",\n                    \"position\": 5\n                },\n                {\n                    \"sku\": \"24-MB01\",\n                    \"link_type\": \"upsell\",\n                    \"linked_product_sku\": \"24-WB03\",\n                    \"linked_product_type\": \"simple\",\n                    \"position\": 6\n                },\n                {\n                    \"sku\": \"24-MB01\",\n                    \"link_type\": \"upsell\",\n                    \"linked_product_sku\": \"24-WB07\",\n                    \"linked_product_type\": \"simple\",\n                    \"position\": 8\n                },\n                {\n                    \"sku\": \"24-MB01\",\n                    \"link_type\": \"upsell\",\n                    \"linked_product_sku\": \"24-WB04\",\n                    \"linked_product_type\": \"simple\",\n                    \"position\": 7\n                }\n            ],\n            \"options\": [],\n            \"media_gallery_entries\": [\n                {\n                    \"id\": 1,\n                    \"media_type\": \"image\",\n                    \"label\": \"Image\",\n                    \"position\": 1,\n                    \"disabled\": false,\n                    \"types\": [\n                        \"image\",\n                        \"small_image\",\n                        \"thumbnail\"\n                    ],\n                    \"file\": \"/m/b/mb01-blue-0.jpg\"\n                }\n            ],\n            \"tier_prices\": [],\n            \"custom_attributes\": [\n                {\n                    \"attribute_code\": \"image\",\n                    \"value\": \"/m/b/mb01-blue-0.jpg\"\n                },\n                {\n                    \"attribute_code\": \"small_image\",\n                    \"value\": \"/m/b/mb01-blue-0.jpg\"\n                },\n                {\n                    \"attribute_code\": \"thumbnail\",\n                    \"value\": \"/m/b/mb01-blue-0.jpg\"\n                },\n                {\n                    \"attribute_code\": \"url_key\",\n                    \"value\": \"joust-duffle-bag\"\n                },\n                {\n                    \"attribute_code\": \"required_options\",\n                    \"value\": \"0\"\n                },\n                {\n                    \"attribute_code\": \"has_options\",\n                    \"value\": \"0\"\n                },\n                {\n                    \"attribute_code\": \"category_ids\",\n                    \"value\": [\n                        \"3\",\n                        \"4\"\n                    ]\n                },\n                {\n                    \"attribute_code\": \"description\",\n                    \"value\": \"<p>The sporty Joust Duffle Bag can't be beat - not in the gym, not on the luggage carousel, not anywhere. Big enough to haul a basketball or soccer ball and some sneakers with plenty of room to spare, it's ideal for athletes with places to go.<p>\\n<ul>\\n<li>Dual top handles.</li>\\n<li>Adjustable shoulder strap.</li>\\n<li>Full-length zipper.</li>\\n<li>L 29\\\" x W 13\\\" x H 11\\\".</li>\\n</ul>\"\n                }\n            ]\n        })`",
-      "@updatedTS": "2025-10-01T10:40:07.246+00:00",
+      "@updatedTS": "2025-10-17T11:08:27.440+00:00",
       "componentTypeName": "Conscia - Metadata",
       "hasConstituents": false
     },
@@ -323,7 +375,7 @@
       "tags": [],
       "attributeConfig": [],
       "responseTransform": "`({\n  'spec': `Object: Product\nThe Product entity represents the master product information shared across all variants.\n\nField\tDescription\tPractice\nid\tUnique identifier for the product\tMUST\ntype\tReference to Product Type for classification\tSHOULD\nstatus\tProduct lifecycle status (active, inactive, archived, draft)\tSHOULD\nexternal_references\tDictionary of cross-system IDs (e.g., ERP, PIM)\tSHOULD\ncreated_at\tISO 8601 creation timestamp\tSHOULD\nupdated_at\tISO 8601 update timestamp\tSHOULD\nname\tProduct name (string or localized object)\tMUST\ndescription\tProduct description (string or localized object)\tSHOULD\nslug\tURL-friendly string for routing and SEO\tRECOMMENDED\nbrand\tBrand name or identifier\tCOULD\ncategories\tArray of category references\tRECOMMENDED\ntags\tArray of tags for filtering and search\tCOULD\noptions\tArray of option definitions for variants\tSHOULD\ndefault_variant_id\tID of the primary/master variant\tSHOULD\nvariants\tArray of product variants (Option 1)\tSHOULD\nfulfillment_type\tHow the product is delivered (physical, digital, service)\tSHOULD\ntax_category\tDefault tax classification for the product\tSHOULD\nprimary_image\tPrimary product image\tSHOULD\nmedia\tAdditional images, videos, documents\tCOULD\nseo\tMetadata for search engine optimization\tSHOULD\nrating\tAggregated customer review information\tCOULD\nrelated_products\tArray of related product IDs\tCOULD\nextensions\tNamespaced dictionary for extension data\tRECOMMENDED\n\nObject: ProductVariant\nThe ProductVariant entity represents individual sellable items with specific attribute combinations.\n\nField\tDescription\tPractice\nid\tUnique identifier for the variant\tMUST\nproduct_id\tReference to parent product (Option 2 only)\tMUST\nsku\tStock Keeping Unit - unique identifier\tMUST\nstatus\tVariant status (active, inactive, discontinued)\tSHOULD\nposition\tSort order for display purposes\tSHOULD\noption_values\tArray of option/value pairs for this variant\tMUST\nprice\tVariant pricing using money utility object\tMUST\ncompare_at_price\tOriginal/MSRP price for showing discounts using money utility object\tCOULD\ncost\tCost of goods for margin calculations using money utility object\tCOULD\nweight\tPhysical weight for shipping calculations\tSHOULD\ndimensions\tPhysical dimensions (length, width, height)\tCOULD\nbarcodes\tArray of barcode objects (type, value; e.g., UPC, GTIN)\tCOULD\ninventory\tInventory levels and tracking\tSHOULD\ntax_category\tTax classification override (if different from product)\tCOULD\nshipping_required\tWhether physical shipping is needed\tSHOULD\nmedia\tVariant-specific images\tCOULD\nattributes\tAdditional variant-specific attributes\tCOULD\ncreated_at\tISO 8601 creation timestamp\tSHOULD\nupdated_at\tISO 8601 update timestamp\tSHOULD`})`",
-      "@updatedTS": "2025-10-01T10:40:07.246+00:00",
+      "@updatedTS": "2025-10-17T11:08:27.440+00:00",
       "componentTypeName": "Conscia - Metadata",
       "hasConstituents": false
     },
@@ -362,7 +414,7 @@
       "metadata": [],
       "tags": [],
       "attributeConfig": [],
-      "@updatedTS": "2025-10-01T10:40:07.246+00:00",
+      "@updatedTS": "2025-10-17T11:08:27.440+00:00",
       "componentTypeName": "Conscia - Object Mapper",
       "hasConstituents": false
     },
@@ -415,13 +467,74 @@
       "metadata": [],
       "tags": [],
       "attributeConfig": [],
-      "@updatedTS": "2025-10-01T10:40:07.246+00:00",
+      "@updatedTS": "2025-10-17T11:08:27.440+00:00",
       "componentTypeName": "Conscia - Universal API Connector",
       "hasConstituents": false
     },
     "magento-odm-mapper": {
       "componentType": "objectMapper",
       "name": "magento-odm-mapper",
+      "isAsync": false,
+      "noRules": true,
+      "mergeConfig": true,
+      "config": {
+        "defaultExpressionType": "javascript",
+        "objectMaps": [
+          {
+            "source": "`contextField('magentoData')`",
+            "expressionType": "javascript",
+            "object": {
+              "id": "_.toString(data.id)",
+              "type": "data.type_id",
+              "status": "data.status === 1 ? 'active' : 'inactive'",
+              "external_references": "({ magento_id: _.toString(data.id) })",
+              "created_at": "data.created_at",
+              "updated_at": "data.updated_at",
+              "name": "data.name",
+              "description": "_.get(_.find(data.custom_attributes, attr => attr.attribute_code === 'description'), 'value', '')",
+              "slug": "_.get(_.find(data.custom_attributes, attr => attr.attribute_code === 'url_key'), 'value', _.kebabCase(data.name))",
+              "brand": "_.get(_.find(data.custom_attributes, attr => attr.attribute_code === 'brand'), 'value', null)",
+              "categories": "_.map(_.get(data, 'extension_attributes.category_links', []), link => ({ id: link.category_id, position: link.position }))",
+              "tags": "[]",
+              "options": "data.options || []",
+              "default_variant_id": null,
+              "variants": "([{ id: _.toString(data.id), product_id: _.toString(data.id), sku: data.sku, status: data.status === 1 ? 'active' : 'inactive', position: 0, option_values: [], price: ({ amount: data.price, currency: 'USD' }), compare_at_price: null, cost: null, weight: _.toNumber(_.get(_.find(data.custom_attributes, attr => attr.attribute_code === 'weight'), 'value', 0)), dimensions: null, barcodes: [], inventory: ({ tracked: true, available: null }), tax_category: null, shipping_required: true, media: _.map(data.media_gallery_entries, entry => ({ id: _.toString(entry.id), type: entry.media_type, url: entry.file, position: entry.position, alt: entry.label })), attributes: ({}), created_at: data.created_at, updated_at: data.updated_at }])",
+              "fulfillment_type": "data.type_id === 'virtual' ? 'digital' : 'physical'",
+              "tax_category": "_.get(_.find(data.custom_attributes, attr => attr.attribute_code === 'tax_class_id'), 'value', null)",
+              "primary_image": "_.get(_.find(data.media_gallery_entries, entry => _.includes(entry.types, 'image')), 'file', null)",
+              "media": "_.map(data.media_gallery_entries, entry => ({ id: _.toString(entry.id), type: entry.media_type, url: entry.file, position: entry.position, alt: entry.label }))",
+              "seo": "({ meta_title: data.name, meta_description: _.get(_.find(data.custom_attributes, attr => attr.attribute_code === 'meta_description'), 'value', ''), meta_keywords: _.get(_.find(data.custom_attributes, attr => attr.attribute_code === 'meta_keyword'), 'value', '') })",
+              "rating": null,
+              "related_products": "_.map(_.filter(data.product_links, link => link.link_type === 'related'), link => link.linked_product_sku)",
+              "extensions": "({ magento: ({ attribute_set_id: data.attribute_set_id, visibility: data.visibility, custom_attributes: data.custom_attributes, tier_prices: data.tier_prices }) })"
+            }
+          }
+        ]
+      },
+      "componentRules": [],
+      "contextFieldEnrichment": {},
+      "subComponents": {},
+      "trigger": "`true`",
+      "validity": "`true`",
+      "cacheConfig": {
+        "cached": false,
+        "cacheTags": []
+      },
+      "skipConfig": {
+        "skipOnFailedDependency": false,
+        "skipOnSkippedDependency": false,
+        "skipOnInvalidDependency": false
+      },
+      "metadata": [],
+      "tags": [],
+      "attributeConfig": [],
+      "@updatedTS": "2025-10-17T11:08:27.440+00:00",
+      "componentTypeName": "Conscia - Object Mapper",
+      "hasConstituents": false
+    },
+    "magento-odm-mapper-backup": {
+      "componentType": "objectMapper",
+      "name": "magento-odm-mapper (Backup)",
       "isAsync": false,
       "noRules": true,
       "mergeConfig": true,
@@ -478,7 +591,245 @@
       "attributeConfig": [],
       "componentTypeName": "Conscia - Object Mapper",
       "hasConstituents": false,
-      "@updatedTS": "2025-10-01T10:41:09.840+00:00"
+      "@updatedTS": "2025-10-17T11:08:27.440+00:00"
+    },
+    "add-record-to-dx-graph": {
+      "componentType": "genericWebserviceCall",
+      "name": "Add Record to DX Graph",
+      "isAsync": false,
+      "noRules": true,
+      "mergeConfig": true,
+      "config": {
+        "headers": [],
+        "queryParams": [],
+        "queryParamsOptions": {
+          "encode": true,
+          "arrayFormat": "none",
+          "arrayFormatSeparator": ",",
+          "skipNull": true,
+          "skipEmptyString": false
+        },
+        "returnFullResponse": false,
+        "connectionCode": "dx-graph-universal",
+        "method": "PATCH",
+        "body": "`_.identity({\n  \"dataRecords\": componentResponse('magento-odm-mapper')\n})`",
+        "path": "/product/records"
+      },
+      "componentRules": [],
+      "contextFieldEnrichment": {},
+      "subComponents": {},
+      "trigger": "`true`",
+      "validity": "`true`",
+      "cacheConfig": {
+        "cached": false,
+        "cacheTags": []
+      },
+      "skipConfig": {
+        "skipOnFailedDependency": false,
+        "skipOnSkippedDependency": false,
+        "skipOnInvalidDependency": false
+      },
+      "metadata": [],
+      "tags": [],
+      "attributeConfig": [],
+      "@updatedTS": "2025-10-17T11:08:27.440+00:00",
+      "componentTypeName": "Conscia - Universal API Connector",
+      "hasConstituents": false
+    },
+    "add-record-to-dx-graph-dup": {
+      "componentType": "genericWebserviceCall",
+      "name": "Add Record to DX Graph Dupe",
+      "isAsync": false,
+      "noRules": true,
+      "mergeConfig": true,
+      "config": {
+        "headers": [],
+        "queryParams": [],
+        "queryParamsOptions": {
+          "encode": true,
+          "arrayFormat": "none",
+          "arrayFormatSeparator": ",",
+          "skipNull": true,
+          "skipEmptyString": false
+        },
+        "returnFullResponse": false,
+        "connectionCode": "dx-graph-universal",
+        "method": "PATCH",
+        "body": "`({\n  \"dataRecords\": componentResponse('magento-odm-mapper')\n})`",
+        "path": "/product-type/records"
+      },
+      "componentRules": [],
+      "contextFieldEnrichment": {},
+      "subComponents": {},
+      "trigger": "`true`",
+      "validity": "`true`",
+      "cacheConfig": {
+        "cached": false,
+        "cacheTags": []
+      },
+      "skipConfig": {
+        "skipOnFailedDependency": false,
+        "skipOnSkippedDependency": false,
+        "skipOnInvalidDependency": false
+      },
+      "metadata": [],
+      "tags": [],
+      "attributeConfig": [],
+      "@updatedTS": "2025-10-17T11:08:27.440+00:00",
+      "componentTypeName": "Conscia - Universal API Connector",
+      "hasConstituents": false
+    },
+    "get-record-by-slug": {
+      "componentType": "genericWebserviceCall",
+      "name": "Get Record By Slug from DX Graph",
+      "isAsync": false,
+      "noRules": true,
+      "mergeConfig": true,
+      "config": {
+        "headers": [],
+        "queryParams": [],
+        "queryParamsOptions": {
+          "encode": true,
+          "arrayFormat": "none",
+          "arrayFormatSeparator": ",",
+          "skipNull": true,
+          "skipEmptyString": false
+        },
+        "returnFullResponse": false,
+        "connectionCode": "dx-graph-universal",
+        "path": "/product/records/_query",
+        "method": "POST",
+        "body": "`({\n  \"filter\": {\n    \"$eq\": {\n      \"field\": \"slug\",\n      \"value\": \"\\\"\" + contextField('slug') + \"\\\"\"\n    }\n  },\n})`"
+      },
+      "componentRules": [],
+      "contextFieldEnrichment": {},
+      "subComponents": {},
+      "trigger": "`true`",
+      "validity": "`true`",
+      "cacheConfig": {
+        "cached": false,
+        "cacheTags": []
+      },
+      "skipConfig": {
+        "skipOnFailedDependency": false,
+        "skipOnSkippedDependency": false,
+        "skipOnInvalidDependency": false
+      },
+      "metadata": [],
+      "tags": [],
+      "attributeConfig": [],
+      "responseTransform": "`response.data[0]`",
+      "@updatedTS": "2025-10-17T11:08:27.440+00:00",
+      "componentTypeName": "Conscia - Universal API Connector",
+      "hasConstituents": false
+    },
+    "storyblok-pdp": {
+      "componentType": "genericWebserviceCall",
+      "name": "Get product details - Storyblok",
+      "isAsync": false,
+      "noRules": true,
+      "mergeConfig": true,
+      "config": {
+        "headers": [
+          {
+            "header": "Accept",
+            "value": "application/json"
+          },
+          {
+            "header": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "queryParams": [
+          {
+            "parameter": "resolve_relations",
+            "value": "collaboration.organizations,product-detail-page.collaborations,product-detail-page.marketing_categories,product-detail-page.size_guide"
+          },
+          {
+            "parameter": "version",
+            "value": "draft"
+          },
+          {
+            "parameter": "resolve_level",
+            "value": "2"
+          }
+        ],
+        "queryParamsOptions": {
+          "encode": true,
+          "arrayFormat": "none",
+          "arrayFormatSeparator": ",",
+          "skipNull": true,
+          "skipEmptyString": false
+        },
+        "returnFullResponse": true,
+        "connectionCode": "storyblok-connection",
+        "method": "GET",
+        "path": "`'/product/' + contextField('slug')`"
+      },
+      "componentRules": [],
+      "contextFieldEnrichment": {},
+      "subComponents": {},
+      "trigger": "`true`",
+      "validity": "`true`",
+      "cacheConfig": {
+        "cached": false,
+        "cacheTags": []
+      },
+      "skipConfig": {
+        "skipOnFailedDependency": false,
+        "skipOnSkippedDependency": false,
+        "skipOnInvalidDependency": false
+      },
+      "metadata": [],
+      "tags": [],
+      "attributeConfig": [],
+      "@updatedTS": "2025-11-01T16:18:33.882+00:00"
+    },
+    "pdp-mapper": {
+      "componentType": "objectMapper",
+      "name": "PDP Mapper",
+      "isAsync": false,
+      "noRules": true,
+      "mergeConfig": true,
+      "config": {
+        "defaultExpressionType": "jmespath",
+        "objectMaps": [
+          {
+            "source": "`componentResponse('storyblok-pdp')`",
+            "expressionType": "javascript",
+            "object": {
+              "content": "data && data.status == 404 ? ({}) : data"
+            }
+          },
+          {
+            "source": "`componentResponse('get-record-by-slug')`",
+            "expressionType": "javascript",
+            "object": {
+              "product": "(data)"
+            }
+          }
+        ]
+      },
+      "componentRules": [],
+      "contextFieldEnrichment": {},
+      "subComponents": {},
+      "trigger": "`true`",
+      "validity": "`true`",
+      "cacheConfig": {
+        "cached": false,
+        "cacheTags": []
+      },
+      "skipConfig": {
+        "skipOnFailedDependency": false,
+        "skipOnSkippedDependency": false,
+        "skipOnInvalidDependency": false
+      },
+      "metadata": [],
+      "tags": [],
+      "attributeConfig": [],
+      "@updatedTS": "2025-10-17T11:33:58.443+00:00",
+      "componentTypeName": "Conscia - Object Mapper",
+      "hasConstituents": false
     }
   },
   "componentTemplate": {
@@ -490,6 +841,26 @@
       "elementType": "Template",
       "elementOperation": "Create",
       "name": "AI Adapter - Generate config"
+    },
+    "odm-mapper": {
+      "componentCodes": [
+        "add-record-to-dx-graph"
+      ],
+      "selectedChannelCodes": [],
+      "elementType": "Template",
+      "elementOperation": "Edit",
+      "name": "ODM Mapper",
+      "elementCode": "odm-mapper"
+    },
+    "odm-mapper-dupe": {
+      "componentCodes": [
+        "add-record-to-dx-graph-dup"
+      ],
+      "selectedChannelCodes": [],
+      "elementType": "Template",
+      "elementOperation": "Edit",
+      "name": "ODM Mapper Dupe",
+      "elementCode": "odm-mapper-dupe"
     }
   },
   "channel": {
@@ -514,6 +885,23 @@
     "conscia-token": {
       "name": "Conscia Token",
       "value": "b5d2814271859406bda8ce2473a5dda464ea57beb12e79886c644ec4b70415c9fabde60b8d3f32278b168e93d9dd005c89b4aa39cab6bd92c15d5ebc450f7ecce145b723775efbc7bcfb85416fe3854702f4efe3da3f1d056d84315697a4bc8776a41e46bbe452e123d858c05f007a0c624d6c976a4fadde58c1fda2a5ae42004648158b8b64539629975132594b031a58507362a82d6bef9f9154d13b91e2eae57221deaa3998c4ff9f1a5f5f1ef7fc87e552db31dea73f50df62b2ee58e8de975de3e32dba4bad7fda6cbd4e29591378825c59bf0ef26dd34dc0d6e7b104f29328bad39c0012c389265c5ffb6516d5efd11eefd1918c2189f3a07bbae9fe3117fb87b6159aa50ea87cd3b144e1dcc76fc36c1ba76535a1affec14785fe311b1fe7e40f9d2b0959c761659c890e45fb5bfd7ec9baf440"
+    },
+    "dx-graph-token": {
+      "name": "DX Graph Token",
+      "value": "34f0a9b4ec6fafb061af872b62b4a10b2d84badbb9ba6ce091a339bb807d68d7b7b40006e1cbcfc7139378ad608994a6cd024702470bad4d2ab6b93e82162be358365c29a10260ebf18efc46ab37027321164139e7a776727c5626ab01750e2c9e73d998f09d960f207873e7e5b4d54a7e808a4c12648eec3204cdb43fc5c7f2d934053a83d4c3720d9b8616d1ce2869d045dd30bedb30c7fdaadac81fbc488d9e5691cbc7bece562a536eba2a2c99a43d8f0dce0f56d6c4cb0b89699cf8ddcd5e528e8bd91d7fba2ed787a98402e7477e1ba3b22ece33dc11d02ceaf9a661a6742c13419408b309f1e872964f19eae2e828917825d531445ee837ce63deb86aa429cde7f848ebd941c956271289a3c9ffb0877d976a2d6d2e1a014206fb2848b1d79c8c82b55e6261c1c57a74b095b57c855454b208a088f804768371439c"
+    },
+    "graph-auth": {
+      "secretCode": "graph-auth",
+      "name": "Graph Auth",
+      "value": "e2d3c97d36efb68ff81ccae01f556a679e70535f7d645f1384376e376a353dbd5272b5569920e962e44b8efc93d7ee32ce46e6846402bab69e5e3325205f37c9ea727556ef7979cff812066c594fbb6754d11903ee18480c51d867fff47cc72116a647b2be8ed4fb2b1d25d16c83417624c0c0478df5a4b2acb957db7566d7e494bf93b5"
+    },
+    "storyblok-public": {
+      "name": "Storyblok Public Token",
+      "value": "b71ef78e31dd3ee3d5c366312c2118ab82c27f21e3c5c79150f7fcd6f565eeac5f0c88b1386768c9b6760ea8554a4a0aa4e7a99580877fb8c852ada2e5ffba9b26c20379657ec14c90e7a0ac099395cbbd1fa26e19b30008d70d5d0f11f1a15e08b512be410bab0c719d6ee7e7f715ae1f9518063dd20a7d"
+    },
+    "storyblok-preview": {
+      "name": "Storyblok Preview Token",
+      "value": "9b8a3a675f6d757ff5261bd40566d5000ac6ca0ac7d0ed6122f256ddeb7a643bec9a4a1b07dd5b4ab592378c5c3d78ca03b103278069cf93f15c5cca506e3ca9616ff0519288f6f058c748f3c08c7d6a1235abb3485067a95c5e28c1aaa6f50ddbcf0417406f82b03b8c9e35f7dcb58995273daf35777a49"
     }
   },
   "webhook": {
