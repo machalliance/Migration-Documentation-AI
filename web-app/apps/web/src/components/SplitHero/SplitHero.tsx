@@ -1,12 +1,12 @@
 import classes from './SplitHero.module.css';
 
-import type { ReactNode } from 'react';
+import type { ComponentProps, ReactNode } from 'react';
 
 import { Grid, Stack, Text, Title, Typography } from '@mantine/core';
 
 import { Image } from '../Image';
 
-interface SplitHeroProps {
+interface SplitHeroProps extends ComponentProps<typeof Grid> {
   copy: ReactNode;
   heading: ReactNode;
   media: {
@@ -15,9 +15,14 @@ interface SplitHeroProps {
   };
 }
 
-export function SplitHero({ copy, heading, media }: SplitHeroProps) {
+export function SplitHero({
+  copy,
+  heading,
+  media,
+  ...otherProps
+}: SplitHeroProps) {
   return (
-    <Grid className={classes.hero} gutter="md">
+    <Grid {...otherProps} className={classes.hero} gutter="md">
       <Grid.Col
         className={classes.content}
         order={{ base: 2, sm: 1 }}
