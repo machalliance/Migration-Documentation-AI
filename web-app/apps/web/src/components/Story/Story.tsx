@@ -1,7 +1,6 @@
 import {
   type ISbStoriesParams,
-  type StoryblokClient,
-  StoryblokStory,
+  StoryblokServerStory,
 } from '@storyblok/react/rsc';
 
 import { getStoryblokApi } from '#lib';
@@ -12,15 +11,13 @@ interface StoryProps {
 }
 
 export async function Story({ customProps = {}, slug }: StoryProps) {
-  console.log('StorySlug', slug, customProps);
-
   try {
     const { data } = await fetchData(slug);
 
     return (
       <>
         {data.story && (
-          <StoryblokStory customProps={customProps} story={data.story} />
+          <StoryblokServerStory customProps={customProps} story={data.story} />
         )}
       </>
     );
@@ -31,7 +28,7 @@ export async function Story({ customProps = {}, slug }: StoryProps) {
 
 async function fetchData(slug: string) {
   const sbParams: ISbStoriesParams = { version: 'draft' };
-  const storyblokApi: StoryblokClient = getStoryblokApi();
+  const storyblokApi = getStoryblokApi();
 
   return storyblokApi.get(`cdn/stories/${slug}`, sbParams);
 }
