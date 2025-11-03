@@ -23,4 +23,3 @@ export { SplitHero } from './SplitHero';
 export { Story } from './Story';
 export { StoryblokProvider } from './StoryblokProvider';
 export { StoryblokRichTextWrapper } from './StoryblokRichTextWrapper';
-export { Teaser } from './Teaser';

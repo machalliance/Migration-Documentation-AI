@@ -21,11 +21,5 @@ export type StoryblokComponentProductDetailPageRel = ISbStoryData<
   | StoryblokComponentSizeGuide
 >;
 
-export type StoryblokComponentProductDetailPageRelComponentId =
-  | StoryblokComponentCollaboration['component']
-  | StoryblokComponentMarketingCategory['component']
-  | StoryblokComponentOrganization['component']
-  | StoryblokComponentSizeGuide['component'];
-
 type StoryblokComponentProductDetailPageStory =
   ISbStory<StoryblokComponentProductDetailPage>;
