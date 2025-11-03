@@ -27,12 +27,6 @@
   overflow: hidden;
 }
 
-.mobileDropdown {
-  border: none;
-  box-shadow: none;
-  position: static;
-}
-
 .subLink {
   display: block;
   width: 100%;
