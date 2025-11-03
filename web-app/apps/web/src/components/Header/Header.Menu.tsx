@@ -1,9 +1,11 @@
-import type { ReactNode } from 'react';
-
 import {
   Menu as MantineMenu,
+  MenuDropdown as MantineMenuDropdown,
+  MenuItem as MantineMenuItem,
   type MenuProps as MantineMenuProps,
+  MenuTarget as MantineMenuTarget,
 } from '@mantine/core';
+import { forwardRef, type ReactNode } from 'react';
 
 import type { NavItem } from './Header.interfaces';
 
@@ -12,6 +14,15 @@ interface HeaderMenuProps extends MantineMenuProps {
   label: ReactNode;
 }
 
+const HeaderMenuTargetLabel = forwardRef<
+  HTMLDivElement,
+  React.ComponentPropsWithoutRef<'div'> & { label: ReactNode }
+>(({ label, ...otherProps }, ref) => (
+  <div {...otherProps} ref={ref}>
+    {label}
+  </div>
+));
+
 export function HeaderMenu({
   items,
   label,
@@ -19,9 +30,8 @@ export function HeaderMenu({
   ...otherProps
 }: HeaderMenuProps) {
   const MenuItems = items.map((item) => (
-    <MantineMenu.Item key={item.label}>{item.label}</MantineMenu.Item>
+    <MantineMenuItem key={item.label}>{item.label}</MantineMenuItem>
   ));
-  const MenuTargetLabel = <div>{label}</div>;
 
   return (
     <MantineMenu
@@ -36,8 +46,10 @@ export function HeaderMenu({
       trigger={trigger}
       withinPortal={false}
     >
-      <MantineMenu.Target>{MenuTargetLabel}</MantineMenu.Target>
-      <MantineMenu.Dropdown>{MenuItems}</MantineMenu.Dropdown>
+      <MantineMenuTarget>
+        <HeaderMenuTargetLabel label={label} />
+      </MantineMenuTarget>
+      <MantineMenuDropdown>{MenuItems}</MantineMenuDropdown>
     </MantineMenu>
   );
 }

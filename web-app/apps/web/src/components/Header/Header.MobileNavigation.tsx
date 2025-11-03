@@ -2,25 +2,19 @@ import classes from './Header.module.css';
 
 import {
   ActionIcon,
-  Box,
-  Center,
   Divider,
   Drawer,
   Group,
+  NavLink,
   ScrollArea,
-  useMantineTheme,
 } from '@mantine/core';
 import {
-  IconChevronDown,
+  IconChevronRight,
   IconShoppingBag,
   IconUser,
 } from '@tabler/icons-react';
 
-import { Link } from '#components';
-
 import type { NavItem } from './Header.interfaces';
-
-import { HeaderMenu } from './Header.Menu';
 
 interface HeaderMobileNavigationProps {
   links: {
@@ -32,14 +26,22 @@ interface HeaderMobileNavigationProps {
   open: boolean;
 }
 
-// TODO: Improve expanding/collapsing logic
-// TODO: Verify it works on mobile devices
 export function HeaderMobileNavigation({
   links,
   onClose,
   open,
 }: HeaderMobileNavigationProps) {
-  const theme = useMantineTheme();
+  const CollectionNavLinks = links.collections.map((item) => (
+    <NavLink key={item.label} label={item.label} />
+  ));
+
+  const CompanyNavLinks = links.company.map((item) => (
+    <NavLink key={item.label} label={item.label} />
+  ));
+
+  const HelpNavLinks = links.help.map((item) => (
+    <NavLink key={item.label} label={item.label} />
+  ));
 
   return (
     <Drawer
@@ -54,87 +56,37 @@ export function HeaderMobileNavigation({
       <ScrollArea h="calc(100vh - 80px" mx="-md">
         <Divider my="sm" />
 
-        <Link className={classes.link} href="/" underline="never">
-          Home
-        </Link>
-        <HeaderMenu
-          classNames={{ dropdown: classes.mobileDropdown }}
-          closeOnClickOutside
-          hideDetached={false}
-          items={links.collections}
-          keepMounted
-          label={
-            <Link className={classes.link} href="#" underline="never">
-              <Center inline>
-                <Box component="span" mr={5}>
-                  Collections
-                </Box>
-                <IconChevronDown color={theme.colors.accent[6]} size={16} />
-              </Center>
-            </Link>
+        <NavLink className={classes.link} href="/" label="Home" />
+        <NavLink
+          className={classes.link}
+          href="/collection"
+          label="Collections"
+          rightSection={
+            <IconChevronRight color="var(--mantine-color-accent-6)" size={16} />
           }
-          offset={0}
-          shadow="none"
-          transitionProps={{
-            duration: 0,
-            timingFunction: 'linear',
-            transition: 'scale-y',
-          }}
-          trigger="click"
-          width="target"
-        />
-        <HeaderMenu
-          classNames={{ dropdown: classes.mobileDropdown }}
-          closeOnClickOutside
-          hideDetached={false}
-          items={links.company}
-          keepMounted
-          label={
-            <Link className={classes.link} href="#" underline="never">
-              <Center inline>
-                <Box component="span" mr={5}>
-                  Company
-                </Box>
-                <IconChevronDown color={theme.colors.accent[6]} size={16} />
-              </Center>
-            </Link>
+        >
+          {CollectionNavLinks}
+        </NavLink>
+        <NavLink
+          className={classes.link}
+          href="/company"
+          label="Company"
+          rightSection={
+            <IconChevronRight color="var(--mantine-color-accent-6)" size={16} />
           }
-          offset={0}
-          shadow="none"
-          transitionProps={{
-            duration: 0,
-            timingFunction: 'linear',
-            transition: 'scale-y',
-          }}
-          trigger="click"
-          width="target"
-        />
-        <HeaderMenu
-          classNames={{ dropdown: classes.mobileDropdown }}
-          closeOnClickOutside
-          hideDetached={false}
-          items={links.help}
-          keepMounted
-          label={
-            <Link className={classes.link} href="#" underline="never">
-              <Center inline>
-                <Box component="span" mr={5}>
-                  Help
-                </Box>
-                <IconChevronDown color={theme.colors.accent[6]} size={16} />
-              </Center>
-            </Link>
+        >
+          {CompanyNavLinks}
+        </NavLink>
+        <NavLink
+          className={classes.link}
+          href="/help"
+          label="Help"
+          rightSection={
+            <IconChevronRight color="var(--mantine-color-accent-6)" size={16} />
           }
-          offset={0}
-          shadow="none"
-          transitionProps={{
-            duration: 0,
-            timingFunction: 'linear',
-            transition: 'scale-y',
-          }}
-          trigger="click"
-          width="target"
-        />
+        >
+          {HelpNavLinks}
+        </NavLink>
 
         <Divider my="sm" />
 
