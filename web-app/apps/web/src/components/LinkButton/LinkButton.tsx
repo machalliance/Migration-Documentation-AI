@@ -1,17 +1,24 @@
-import { Button, type ButtonProps, type ElementProps } from '@mantine/core';
+'use client';
+
+import { Button, type ButtonProps } from '@mantine/core';
 import NextLink, { type LinkProps as NextLinkProps } from 'next/link';
+import { forwardRef } from 'react';
 
 interface LinkButtonProps
-  extends ElementProps<'a', keyof ButtonProps>,
-    Omit<ButtonProps, 'color'>,
-    Omit<NextLinkProps<any>, 'href' | 'style'> {
-  href: string;
-}
+  extends ButtonProps,
+    Omit<React.ComponentPropsWithoutRef<'a'>, keyof ButtonProps>,
+    Omit<NextLinkProps<unknown>, 'color' | 'href' | 'style'> {}
 
-export function LinkButton({ children, href, ...otherProps }: LinkButtonProps) {
-  return (
-    <Button {...otherProps} component={NextLink} href={href}>
-      {children}
-    </Button>
-  );
-}
+export const LinkButton = forwardRef<HTMLAnchorElement, LinkButtonProps>(
+  ({ children, href, ...otherProps }, ref) => {
+    return (
+      <Button
+        {...otherProps}
+        renderRoot={(props) => <NextLink {...props} href={href} ref={ref} />}
+        type={undefined}
+      >
+        {children}
+      </Button>
+    );
+  },
+);
