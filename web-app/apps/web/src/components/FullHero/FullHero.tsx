@@ -33,7 +33,7 @@ export function FullHero({ blok }: FullHeroProps) {
         <Title className={classes.heading}>
           <StoryblokRichTextWrapper doc={heading} />
         </Title>
-        <Text className={classes.copy} component="div" mt="xl" size="xl">
+        <Text className={classes.copy} component="div" size="xl">
           <StoryblokRichTextWrapper doc={copy} />
         </Text>
 
