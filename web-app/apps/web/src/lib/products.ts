@@ -2,48 +2,67 @@ import type {
   ConsciaResponseComponentData,
   ConsciaResponseErrors,
   Product,
-  ProductWithDefaultVariant,
+  ProductVariant,
 } from '#types';
-
-import { EMPTY_CONTENT } from './content';
 
 type TransformProductOptions = {
   data: ConsciaResponseComponentData | null;
   errors: ConsciaResponseErrors;
 };
 
-const EMPTY_PRODUCT = {
+// TODO: Remove?
+// @ts-expect-error: Type '{ default_variant_id: string; extensions: {}; variants: never[]; }' is missing the following properties from type 'Product': ...
+const EMPTY_PRODUCT: Product = {
   default_variant_id: '',
   extensions: {},
   variants: [],
-} as unknown as Product;
-const EMPTY_PRODUCT_VARIANT = {} as ProductWithDefaultVariant['defaultVariant'];
+};
 
-export function transformResponse({ data, errors }: TransformProductOptions) {
-  const { content: rContent, product: rProduct } = data?.response ?? {};
-  const rContentBody = rContent?.body;
+// TODO: Remove?
+const EMPTY_PRODUCT_VARIANT: ProductVariant = {
+  id: '',
+  option_values: [],
+  price: {
+    amount: 0,
+    currency: 'USD',
+    precision: 2,
+    symbol: '$',
+  },
+  sku: '',
+};
 
-  const hasErrors = !!errors.length;
-  const isEmptyContent =
-    Object.keys(rContentBody ?? {}).length === 0 || !rContentBody;
-  const isEmptyProduct = Object.keys(rProduct ?? {}).length === 0 || !rProduct;
-
-  const transformedData = {
-    content: isEmptyContent ? EMPTY_CONTENT : rContentBody,
-    product: isEmptyProduct ? EMPTY_PRODUCT : rProduct,
-  };
-
-  const { content: contentStoryData, product } = transformedData;
-
-  const productDefaultVariant =
-    product.variants.find(
-      (variant) => variant.id === product.default_variant_id,
-    ) ?? EMPTY_PRODUCT_VARIANT;
+export function transformResponse({
+  data: rawData,
+  errors,
+}: TransformProductOptions) {
+  if (!rawData?.response) {
+    throw new Error('No response data found.');
+  }
 
   // TODO: Handle errors
+  const hasErrors = !!errors.length;
+
+  const {
+    content: { body: responseContentBody },
+    product: responseProduct,
+  } = rawData.response;
+
+  const isEmptyContent = Object.keys(responseContentBody ?? {}).length === 0;
+  const isEmptyProduct = Object.keys(responseProduct ?? {}).length === 0;
+
+  const { content, product } = {
+    content: isEmptyContent ? null : responseContentBody,
+    product: isEmptyProduct ? null : responseProduct,
+  };
+
+  const productDefaultVariant =
+    product?.variants.find(
+      (variant) => variant.id === product.default_variant_id,
+    ) ?? null;
+
   return {
-    content: !isEmptyContent ? contentStoryData : null,
-    product: !isEmptyProduct ? product : EMPTY_PRODUCT,
-    productDefaultVariant: productDefaultVariant,
+    content,
+    product,
+    productDefaultVariant,
   };
 }

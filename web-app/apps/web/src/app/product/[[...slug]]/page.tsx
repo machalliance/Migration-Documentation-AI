@@ -3,10 +3,15 @@ import { Suspense } from 'react';
 import { ErrorBoundary } from 'react-error-boundary';
 
 import { ErrorMessage, ProductDetailPage } from '#components';
-import { getStoryblokApi, transformResponse } from '#lib';
+import {
+  getStoryblokApi,
+  PRODUCT_DETAIL_PAGE_CONTENT_RELATIONS,
+  transformResponse,
+} from '#lib';
 import type {
   ConsciaResponseComponentData,
   ConsciaResponseErrors,
+  StoryblokComponentProductDetailPageStoryResponse,
 } from '#types';
 
 export default async function ProductPage({
@@ -43,13 +48,16 @@ async function fetchProduct(productId: string) {
     process.env.NEXT_PUBLIC_URL ??
       `https://${process.env.NEXT_PUBLIC_VERCEL_URL ?? ''}`,
   );
+
   try {
+    let contentWithResolvedReferences: null | StoryblokComponentProductDetailPageStoryResponse =
+      null;
     const res = await fetch(url, {
       method: 'GET',
     });
 
     if (!res.ok) {
-      throw new Error('Unable to retrieve product.');
+      throw new Error('Unable to retrieve product: response failed.');
     } else {
       // TODO: Replace usage of `as`
       const responseBody = (await res.json()) as {
@@ -62,34 +70,55 @@ async function fetchProduct(productId: string) {
         console.log('Product Details:', responseBody);
       }
 
+      if (responseBody.errors.length) {
+        throw new Error(
+          'Unable to retrieve product: response included errors.',
+        );
+      }
+
       if (responseBody.data) {
-        const { content, product, productDefaultVariant } = transformResponse({
+        const {
+          content: contentWithoutResolvedReferences,
+          product,
+          productDefaultVariant,
+        } = transformResponse({
           data: responseBody.data,
           errors: responseBody.errors,
         });
 
-        // Resolve content references in-place
-        // @ts-expect-error: Property 'resolveStoryRelationsFromApiResponse' does not exist on type 'Storyblok'
-        // eslint-disable-next-line @typescript-eslint/no-unsafe-call
-        await storyblokApi.resolveStoryRelationsFromApiResponse({
-          data: content,
-        });
+        // Resolve content references in-place by faking a call to the Storyblok API.
+        // A custom `fetch` wrapper is used to intercept the request and return the content
+        // directly from the Conscia API response.
+        // TODO: Removed hardcoded `version`
+        if (contentWithoutResolvedReferences !== null) {
+          contentWithResolvedReferences = await storyblokApi.get(
+            `cdn/stories/product/${productId}`,
+            {
+              resolve_links: 'story',
+              resolve_relations:
+                PRODUCT_DETAIL_PAGE_CONTENT_RELATIONS.join(','),
+              version: 'draft',
+            },
+            { body: JSON.stringify(contentWithoutResolvedReferences) },
+          );
+        }
 
-        // TODO: Fix too many "empty" checks here and in `transformResponse`; handle in 1 place
         if (product) {
           return {
-            productContent: content ?? null,
+            productContent: contentWithResolvedReferences?.data.story ?? null,
             productData: product,
             productVariantData: productDefaultVariant,
           };
         } else {
-          throw new Error('Unable to retrieve product.');
+          throw new Error(
+            'Unable to retrieve product: response included no product data.',
+          );
         }
       } else {
-        throw new Error('Unable to retrieve product.');
+        throw new Error('Unable to retrieve product: response body was empty.');
       }
     }
   } catch (error) {
-    throw new Error(error instanceof Error ? error.message : 'Unknown error');
+    throw new Error(error instanceof Error ? error.message : 'Unknown error.');
   }
 }

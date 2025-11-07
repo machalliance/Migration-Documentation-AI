@@ -13,11 +13,9 @@ import {
 } from '@mantine/core';
 import { useDisclosure } from '@mantine/hooks';
 import {
-  type ISbStory,
   storyblokEditable,
   StoryblokServerComponent,
 } from '@storyblok/react/rsc';
-import { filter, map } from 'lodash-es';
 import { use } from 'react';
 
 import {
@@ -35,7 +33,7 @@ import { CDN_BASE_URL } from '#constants';
 import type {
   Product,
   ProductVariant,
-  StoryblokComponentProductDetailPage,
+  StoryblokComponentProductDetailPageStoryData,
 } from '#types';
 
 import { ProductDetails } from '../ProductDetails';
@@ -43,58 +41,41 @@ import {
   BREADCRUMBS_ANCESTORS,
   PRODUCT_IMAGES_MAP,
 } from './ProductDetailPage.constants';
-import { resolveMerchandisingTags } from './ProductDetailPage.helpers';
+import {
+  destructureProductContent,
+  resolveMerchandisingTags,
+} from './ProductDetailPage.helpers';
 import { ProductSizeAnnotationOverlay } from './ProductSizeAnnotationOverlay';
 
 interface ProductDetailPageProps {
   product: Promise<{
     productContent:
-      | ISbStory<StoryblokComponentProductDetailPage>['data']
-      | null;
+      | null
+      | StoryblokComponentProductDetailPageStoryData['story'];
     productData: null | Product;
     productVariantData: null | ProductVariant;
   }>;
 }
 
-export const ProductDetailPage = ({ product }: ProductDetailPageProps) => {
+export function ProductDetailPage({ product }: ProductDetailPageProps) {
   const { productContent, productData, productVariantData } = use(product);
   const [
     isSizeGuideModalOpen,
     { close: closeSizeGuideModal, open: openSizeGuideModal },
   ] = useDisclosure(false);
 
-  const simplifiedProductContent = {
-    collaborations: map(
-      filter(
-        productContent?.story.content.collaborations,
-        (collaboration) => typeof collaboration !== 'string',
-      ),
-      (collaboration) => collaboration.content,
-    ),
-    collection_hero: map(
-      filter(
-        productContent?.story.content.collection_hero,
-        (hero) => typeof hero !== 'string',
-      ),
-      (hero) => hero,
-    ),
-    marketing_categories: map(
-      filter(
-        productContent?.story.content.marketing_categories ?? [],
-        (category) => typeof category !== 'string',
-      ),
-      (category) => category.content,
-    ),
-    merchandising_tags: productContent?.story.content.merchandising_tags,
-    size_annotation: productContent?.story.content.size_annotation,
-    size_guide:
-      typeof productContent?.story.content.size_guide !== 'string'
-        ? productContent?.story.content.size_guide.content
-        : undefined,
-  };
+  // TODO: Handle localized product name
+  const resolvedProductName =
+    productContent?.content?.name ?? productData?.name ?? 'Unknown Product';
+  const simplifiedProductContent = productContent
+    ? destructureProductContent(productContent)
+    : null;
+  const storyblokEditableAttributes = productContent?.content
+    ? storyblokEditable(productContent?.content)
+    : {};
 
   // Convert product images for carousel slides
-  const SLIDES =
+  const ProductImageSlides =
     productData?.media?.map((media, index) => {
       const localPath = media.url as keyof typeof PRODUCT_IMAGES_MAP;
 
@@ -104,7 +85,7 @@ export const ProductDetailPage = ({ product }: ProductDetailPageProps) => {
 
       return (
         <Image
-          alt={media.alt || productData.name}
+          alt={media.alt || resolvedProductName}
           fetchPriority={fetchPriority}
           fit="contain"
           key={media.url}
@@ -115,18 +96,51 @@ export const ProductDetailPage = ({ product }: ProductDetailPageProps) => {
     }) ?? [];
 
   const BREADCRUMBS_ITEM = {
-    title: productData?.name || 'No product name',
+    title: resolvedProductName,
   };
 
   const MERCHANDISING_TAGS = resolveMerchandisingTags(
-    simplifiedProductContent.merchandising_tags,
+    // @ts-expect-error: Type 'string' is not assignable to type '"new"'
+    simplifiedProductContent?.merchandising_tags ?? [],
   ).join(', ');
 
-  const SizeAnnotationOverlay = (
+  const SizeAnnotation = simplifiedProductContent ? (
+    <ProductSize
+      annotation={simplifiedProductContent.size_annotation}
+      onSizeGuideClick={openSizeGuideModal}
+    />
+  ) : null;
+
+  const SizeAnnotationOverlay = simplifiedProductContent ? (
     <ProductSizeAnnotationOverlay
       sizeAnnotation={simplifiedProductContent.size_annotation}
     />
-  );
+  ) : null;
+
+  const MarketingCategoryContent = simplifiedProductContent
+    ? simplifiedProductContent.marketing_categories.map(
+        ({ product_page_hero }) =>
+          product_page_hero.map((hero) => (
+            <StoryblokServerComponent blok={hero} key={hero._uid} />
+          )),
+      )
+    : null;
+
+  const SizeGuideModal = simplifiedProductContent?.size_guide ? (
+    <Modal
+      centered
+      onClose={closeSizeGuideModal}
+      opened={isSizeGuideModalOpen}
+      size="lg"
+      title={
+        <Text fw={700} size="lg">
+          {simplifiedProductContent.size_guide.title}
+        </Text>
+      }
+    >
+      <StoryblokServerComponent blok={simplifiedProductContent.size_guide} />
+    </Modal>
+  ) : null;
 
   return (
     <>
@@ -137,7 +151,7 @@ export const ProductDetailPage = ({ product }: ProductDetailPageProps) => {
       />
 
       <Grid
-        {...storyblokEditable(productContent?.story.content)}
+        {...storyblokEditableAttributes}
         gutter="md"
         mb="lg"
         overflow="hidden"
@@ -149,7 +163,7 @@ export const ProductDetailPage = ({ product }: ProductDetailPageProps) => {
         >
           <ProductCarousel
             sizeAnnotation={SizeAnnotationOverlay}
-            slides={SLIDES}
+            slides={ProductImageSlides}
           />
         </Grid.Col>
         <Grid.Col id="product-details-container" span={{ base: 12, md: 5 }}>
@@ -163,27 +177,15 @@ export const ProductDetailPage = ({ product }: ProductDetailPageProps) => {
                 radius="sm"
                 size="md"
               >
-                <Title>{productData?.name || 'No product name'}</Title>
+                <Title>{resolvedProductName}</Title>
               </Indicator>
               <ProductRating value={3.5} />
               <Text component="div" fw={500} size="lg">
-                <ProductPrice
-                  price={
-                    productVariantData?.price ?? {
-                      amount: 0,
-                      currency: 'USD',
-                      precision: 2,
-                      symbol: '$',
-                    }
-                  }
-                />
+                <ProductPrice price={productVariantData?.price} />
               </Text>
             </Stack>
             <ProductColor />
-            <ProductSize
-              annotation={simplifiedProductContent.size_annotation}
-              onSizeGuideClick={openSizeGuideModal}
-            />
+            {SizeAnnotation}
             <ProductActions />
             <Text c="dimmed" component={Center<'div'>} size="xs" tt="uppercase">
               Free Shipping for $50+ Orders and Free Returns
@@ -199,30 +201,9 @@ export const ProductDetailPage = ({ product }: ProductDetailPageProps) => {
         </Grid.Col>
       </Grid>
 
-      {simplifiedProductContent.marketing_categories.map(
-        ({ product_page_hero }) =>
-          product_page_hero.map((hero) => (
-            <StoryblokServerComponent blok={hero} key={hero._uid} />
-          )),
-      )}
+      {MarketingCategoryContent}
 
-      {simplifiedProductContent.size_guide ? (
-        <Modal
-          centered
-          onClose={closeSizeGuideModal}
-          opened={isSizeGuideModalOpen}
-          size="lg"
-          title={
-            <Text fw={700} size="lg">
-              {simplifiedProductContent.size_guide.title}
-            </Text>
-          }
-        >
-          <StoryblokServerComponent
-            blok={simplifiedProductContent.size_guide}
-          />
-        </Modal>
-      ) : null}
+      {SizeGuideModal}
     </>
   );
-};
+}
