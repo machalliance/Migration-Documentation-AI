@@ -11,13 +11,13 @@
     "#types": "./types/index.d.ts"
   },
   "scripts": {
-    "build": "next build",
+    "build": "next build --webpack",
     "cms:generate": "npx storyblok types generate --filename components --space 287348870586574 --strict --type-prefix StoryblokComponent",
     "cms:pull": "npx storyblok components pull  --space 287348870586574",
-    "dev": "NODE_OPTIONS='--inspect' next dev --experimental-https",
+    "dev": "NODE_OPTIONS='--inspect' next dev --experimental-https --webpack",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
-    "start": "next start",
+    "start": "next start --webpack",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
