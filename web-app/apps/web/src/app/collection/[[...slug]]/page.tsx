@@ -9,9 +9,7 @@ export default async function CollectionPage({
 }: PageProps<'/collection/[[...slug]]'>) {
   const { slug: slugParts = [] } = await params;
 
-  const slug = `/collection/${slugParts.join('/')}`;
-
-  console.log('CollectionPage', slug);
+  const slug = `collection/${slugParts.join('/')}`;
 
   return (
     <ErrorBoundary FallbackComponent={ErrorMessage}>
