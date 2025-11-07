@@ -10,16 +10,15 @@ import type { ISbStory, ISbStoryData } from '@storyblok/react';
 export type * from '.storyblok/types/287348870586574/components';
 export type * from '.storyblok/types/storyblok';
 
-export type StoryblokComponentProductDetailPageData =
-  StoryblokComponentProductDetailPageStory['data'] & {
-    rels: StoryblokComponentProductDetailPageRel[];
+export type StoryblokComponentProductDetailPageStoryData =
+  StoryblokComponentProductDetailPageStoryResponse['data'] & {
+    rels: ISbStoryData<
+      | StoryblokComponentCollaboration
+      | StoryblokComponentMarketingCategory
+      | StoryblokComponentOrganization
+      | StoryblokComponentSizeGuide
+    >[];
   };
-export type StoryblokComponentProductDetailPageRel = ISbStoryData<
-  | StoryblokComponentCollaboration
-  | StoryblokComponentMarketingCategory
-  | StoryblokComponentOrganization
-  | StoryblokComponentSizeGuide
->;
 
-type StoryblokComponentProductDetailPageStory =
+export type StoryblokComponentProductDetailPageStoryResponse =
   ISbStory<StoryblokComponentProductDetailPage>;

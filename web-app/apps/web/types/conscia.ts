@@ -1,5 +1,5 @@
 import type { Product } from './openDataModel';
-import type { StoryblokComponentProductDetailPageData } from './storyblok';
+import type { StoryblokComponentProductDetailPageStoryData } from './storyblok';
 
 // TODO: Complete
 export interface ConsciaResponseBody {
@@ -14,7 +14,7 @@ export interface ConsciaResponseComponentData {
   '@extras': Record<string, unknown>;
   response: {
     content: {
-      body: StoryblokComponentProductDetailPageData;
+      body: StoryblokComponentProductDetailPageStoryData;
       cookies: Record<string, string>;
       headers: Record<string, string>;
     };
