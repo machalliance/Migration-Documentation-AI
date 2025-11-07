@@ -1,11 +1,12 @@
-import type { ConsciaResponseComponentData } from '#types';
+import type { StoryblokComponentProductDetailPageStoryData } from '#types';
 
-export const EMPTY_CONTENT = {
+// TODO: Remove?
+export const EMPTY_CONTENT: StoryblokComponentProductDetailPageStoryData = {
   cv: 0,
   links: [],
   rels: [],
-  story:
-    {} as ConsciaResponseComponentData['response']['content']['body']['story'],
+  // @ts-expect-error: Type '{}' is missing the following properties from type 'ISbStoryData<StoryblokComponentProductDetailPage>': ...
+  story: {},
 };
 
 export const PRODUCT_DETAIL_PAGE_CONTENT_RELATIONS = [

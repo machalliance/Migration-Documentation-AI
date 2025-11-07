@@ -1,13 +1,8 @@
 import type { ReactElement, ReactNode } from 'react';
 
-import { StoryblokClient } from '@storyblok/js';
+import { apiPlugin } from '@storyblok/js';
 import {
-  type ISbConfig,
-  type ISbResult,
-  type ISbStoriesParams,
   type SbBlokData,
-
-  // StoryblokClient,
   storyblokEditable,
   storyblokInit,
   type StoryblokRichTextNode,
@@ -31,47 +26,41 @@ import type {
   StoryblokComponentSplitHero,
 } from '#types';
 
-import { PRODUCT_DETAIL_PAGE_CONTENT_RELATIONS } from './content';
-
 interface LinkButtonBlok extends SbBlokData {
   href: string;
   label: string;
 }
 
 /**
- * Extend `Storyblok` with `resolveStoryRelationsFromApiResponse` to resolve relations in provided API response data. Currently,
- * `Storyblok` only supports resolving relations after _it_ retrieves the data from the Storyblok API.
+ * Custom fetch wrapper that intercepts GET requests containing "story/" in the URL
+ * and returns a mock response with "x" as the body. All other requests pass through normally.
  *
- * TODO: Fix
- * */
-class StoryblokClientExtended extends StoryblokClient {
-  constructor(config: ISbConfig, pEndpoint?: string) {
-    super(config, pEndpoint);
+ * Works in both browser and Node.js environments.
+ */
+export async function customFetch(
+  input: RequestInfo | URL,
+  init?: RequestInit,
+) {
+  const { body, ...otherInitParams } = init ?? {};
+
+  const req = new Request(input, otherInitParams);
+
+  const method = req.method ?? 'GET';
+
+  const url = req.url;
+
+  if (method.toUpperCase() === 'GET' && url.includes('cdn/stories/product/')) {
+    return new Response(body, {
+      headers: {
+        'Content-Type': 'text/json',
+      },
+      status: 200,
+      statusText: 'OK',
+    });
   }
 
-  /** Given an API response, resolve the relations in the response data. */
-  async resolveStoryRelationsFromApiResponse(result: ISbResult): Promise<void> {
-    // Generate a `resolveId` as is done in super's `cacheResponse`
-
-    // @ts-expect-error: Class field 'resolveCounter' defined by the parent class is not accessible in the child class via super
-    // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment
-    const currentCounter = super.resolveCounter || 0;
-    const newCounter = (currentCounter + 1) % 1000;
-
-    // @ts-expect-error: Class field 'resolveCounter' defined by the parent class is not accessible in the child class via super
-    super.resolveCounter = newCounter;
-
-    const params: ISbStoriesParams = {
-      resolve_links: 'story',
-      resolve_relations: PRODUCT_DETAIL_PAGE_CONTENT_RELATIONS.join(','),
-    };
-    const resolveId = `${newCounter}`;
-
-    // Call super's `resolveStories`
-    // @ts-expect-error: Class field 'resolveStories' defined by the parent class is not accessible in the child class via super
-    // eslint-disable-next-line @typescript-eslint/no-unsafe-call
-    await super.resolveStories(result.data, params, resolveId);
-  }
+  // For all other requests, use the native fetch
+  return fetch(input, init);
 }
 
 // TODO: Lazy-load components per https://github.com/storyblok/monoblok/blob/main/packages/react/README.md#efficiently-loading-storyblok-components-in-react
@@ -81,6 +70,7 @@ export const getStoryblokApi = storyblokInit({
     endpoint: process.env.NEXT_PUBLIC_STORYBLOK_API_BASE_URL
       ? `${new URL(process.env.NEXT_PUBLIC_STORYBLOK_API_BASE_URL).origin}/v2`
       : undefined,
+    fetch: customFetch,
     region: 'eu',
     resolveNestedRelations: true,
   },
@@ -146,13 +136,7 @@ export const getStoryblokApi = storyblokInit({
     return null;
   },
   enableFallbackComponent: true,
-  use: [
-    ({ apiOptions }: { apiOptions: ISbConfig }) => {
-      const storyblokApi = new StoryblokClientExtended(apiOptions);
-
-      return { storyblokApi };
-    },
-  ],
+  use: [apiPlugin],
 });
 
 interface RenderStoryblokRichTextFieldsOptions<
@@ -163,7 +147,7 @@ interface RenderStoryblokRichTextFieldsOptions<
 }
 
 /** Type predicate that determines whether a field in a Storyblok blok is a "richtext node". */
-export function isRichTextField(
+function isRichTextField(
   value: unknown,
 ): value is StoryblokRichTextNode<ReactElement> {
   return (

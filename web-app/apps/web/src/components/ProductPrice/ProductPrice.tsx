@@ -3,7 +3,7 @@ import { NumberFormatter, type NumberFormatterProps } from '@mantine/core';
 import type { Money } from '#types';
 
 interface ProductPriceProps extends Omit<NumberFormatterProps, 'value'> {
-  price: Money;
+  price?: Money;
 }
 
 // TODO: Support other currencies
@@ -15,10 +15,10 @@ export const ProductPrice = ({
   thousandSeparator = true,
   ...otherProps
 }: ProductPriceProps) => {
-  const resolvedDecimalScale = decimalScale ?? price.precision ?? 2;
-  const resolvedPrefix = prefix ?? price.symbol ?? '$';
+  const resolvedDecimalScale = decimalScale ?? price?.precision ?? 2;
+  const resolvedPrefix = prefix ?? price?.symbol ?? '$';
 
-  return (
+  return price ? (
     <NumberFormatter
       {...otherProps}
       decimalScale={resolvedDecimalScale}
@@ -27,5 +27,7 @@ export const ProductPrice = ({
       thousandSeparator={thousandSeparator}
       value={price.amount}
     />
+  ) : (
+    'Price not available'
   );
 };
