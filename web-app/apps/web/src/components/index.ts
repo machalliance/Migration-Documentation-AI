@@ -1,4 +1,5 @@
 export { CollectionPage } from './CollectionPage';
+export { ErrorMessage } from './ErrorMessage';
 export { Feature } from './Feature';
 export { Footer } from './Footer';
 export { FullHero } from './FullHero';

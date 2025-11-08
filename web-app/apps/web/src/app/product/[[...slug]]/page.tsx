@@ -1,7 +1,8 @@
 import { LoadingOverlay } from '@mantine/core';
 import { Suspense } from 'react';
+import { ErrorBoundary } from 'react-error-boundary';
 
-import { ProductDetailPage } from '#components';
+import { ErrorMessage, ProductDetailPage } from '#components';
 import { getStoryblokApi, transformResponse } from '#lib';
 import type {
   ConsciaResponseComponentData,
@@ -10,11 +11,12 @@ import type {
 
 export default async function ProductPage({
   params,
-}: PageProps<'/product/[...slug]'>) {
+}: PageProps<'/product/[[...slug]]'>) {
   const { slug: slugParts = [] } = await params;
 
   const productId = slugParts.join('/');
 
+  // TODO: Handle landing page
   if (!productId) {
     throw new Error('Product ID is required.');
   }
@@ -22,9 +24,13 @@ export default async function ProductPage({
   const productPromise = fetchProduct(productId);
 
   return (
-    <Suspense fallback={<Loading />}>
-      <ProductDetailPage product={productPromise} />
-    </Suspense>
+    <ErrorBoundary FallbackComponent={ErrorMessage}>
+      <Suspense
+        fallback={<LoadingOverlay loaderProps={{ type: 'bars' }} visible />}
+      >
+        <ProductDetailPage product={productPromise} />
+      </Suspense>
+    </ErrorBoundary>
   );
 }
 
@@ -86,8 +92,4 @@ async function fetchProduct(productId: string) {
   } catch (error) {
     throw new Error(error instanceof Error ? error.message : 'Unknown error');
   }
-}
-
-function Loading() {
-  return <LoadingOverlay loaderProps={{ type: 'bars' }} visible />;
 }
