@@ -3,12 +3,15 @@
 import { Alert } from '@mantine/core';
 import { IconAlertCircle } from '@tabler/icons-react';
 
-interface ErrorPageProps {
-  error: Error & { digest?: string };
-  reset: () => void;
+interface ErrorMessageProps {
+  error: Error & {
+    digest?: string;
+    environmentName?: string;
+    message?: string;
+  };
 }
 
-export default function ErrorPage({ error }: ErrorPageProps) {
+export function ErrorMessage({ error }: ErrorMessageProps) {
   return (
     <Alert
       color="accent"

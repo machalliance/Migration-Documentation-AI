@@ -1,7 +1,8 @@
-import { Loader } from '@mantine/core';
+import { LoadingOverlay } from '@mantine/core';
 import { Suspense } from 'react';
+import { ErrorBoundary } from 'react-error-boundary';
 
-import { Story } from '#components';
+import { ErrorMessage, Story } from '#components';
 
 export default async function CollectionPage({
   params,
@@ -10,9 +11,15 @@ export default async function CollectionPage({
 
   const slug = `/collection/${slugParts.join('/')}`;
 
+  console.log('CollectionPage', slug);
+
   return (
-    <Suspense fallback={<Loader type="dots" />}>
-      <Story customProps={{}} slug={slug} />
-    </Suspense>
+    <ErrorBoundary FallbackComponent={ErrorMessage}>
+      <Suspense
+        fallback={<LoadingOverlay loaderProps={{ type: 'bars' }} visible />}
+      >
+        <Story customProps={{}} slug={slug} />
+      </Suspense>
+    </ErrorBoundary>
   );
 }

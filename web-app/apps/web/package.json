@@ -36,7 +36,8 @@
     "lodash-es": "^4.17.21",
     "next": "^16.0.0",
     "react": "^19.2.0",
-    "react-dom": "^19.2.0"
+    "react-dom": "^19.2.0",
+    "react-error-boundary": "^6.0.0"
   },
   "devDependencies": {
     "@netlify/plugin-nextjs": "^5.10.6",
