@@ -28,7 +28,7 @@ export function FullHero({ blok }: FullHeroProps) {
 
   return (
     <div className={classes.hero}>
-      <Overlay className={classes.overlay} />
+      <Overlay className={classes.overlay} zIndex={0} />
       <Container className={classes.container} size="md">
         <Title className={classes.heading}>
           <StoryblokRichTextWrapper doc={heading} />
