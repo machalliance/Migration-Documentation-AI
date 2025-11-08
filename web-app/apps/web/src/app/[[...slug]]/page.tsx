@@ -8,6 +8,10 @@ export default async function Page({ params }: PageProps<'/[[...slug]]'>) {
 
   const slug = slugParts.join('/') || 'home';
 
+  if (slug.includes('module.css')) {
+    return null;
+  }
+
   return (
     <Suspense fallback={<Loader type="dots" />}>
       <Story slug={slug} />
