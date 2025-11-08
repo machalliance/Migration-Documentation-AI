@@ -8,7 +8,7 @@ interface StoryblokRichTextWrapperProps {
 }
 
 /** Temporary wrapper to improve styling of Storyblok rich text. */
-// TODO: Use resolvers instead
+// TODO: Use resolvers and/or https://github.com/claus/storyblok-rich-text-react-renderer instead
 export function StoryblokRichTextWrapper({
   doc,
 }: StoryblokRichTextWrapperProps) {

@@ -1,7 +1,9 @@
+import { LoadingOverlay } from '@mantine/core';
 import {
   type ISbStoriesParams,
   StoryblokServerStory,
 } from '@storyblok/react/rsc';
+import { Suspense } from 'react';
 
 import { getStoryblokApi } from '#lib';
 
@@ -11,22 +13,19 @@ interface StoryProps {
 }
 
 export async function Story({ customProps = {}, slug }: StoryProps) {
-  try {
-    const { data } = await fetchData(slug);
+  const { data } = await fetchStory(slug);
 
-    return (
-      <>
-        {data.story && (
-          <StoryblokServerStory customProps={customProps} story={data.story} />
-        )}
-      </>
-    );
-  } catch (error) {
-    return <div>Error fetching story</div>;
-  }
+  return (
+    <Suspense
+      fallback={<LoadingOverlay loaderProps={{ type: 'bars' }} visible />}
+    >
+      {/* TODO: Switch to `StoryblokStory` for live editing? */}
+      <StoryblokServerStory customProps={customProps} story={data.story} />
+    </Suspense>
+  );
 }
 
-async function fetchData(slug: string) {
+async function fetchStory(slug: string) {
   const sbParams: ISbStoriesParams = { version: 'draft' };
   const storyblokApi = getStoryblokApi();
 

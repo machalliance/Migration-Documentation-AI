@@ -11,7 +11,6 @@ import {
   storyblokEditable,
   storyblokInit,
   type StoryblokRichTextNode,
-  StoryblokServerRichText,
 } from '@storyblok/react/rsc';
 import { reduce } from 'lodash-es';
 
@@ -24,6 +23,7 @@ import {
   Page,
   SizeGuide,
   SplitHero,
+  StoryblokRichTextWrapper,
 } from '#components';
 import type {
   StoryblokComponentGrid,
@@ -74,6 +74,7 @@ class StoryblokClientExtended extends StoryblokClient {
   }
 }
 
+// TODO: Lazy-load components per https://github.com/storyblok/monoblok/blob/main/packages/react/README.md#efficiently-loading-storyblok-components-in-react
 export const getStoryblokApi = storyblokInit({
   accessToken: process.env.NEXT_PUBLIC_STORYBLOK_DELIVERY_API_TOKEN,
   apiOptions: {
@@ -185,7 +186,7 @@ function renderStoryblokRichTextFields<T = StoryblokComponentSplitHero>({
       const fieldValue = blok[fieldName];
 
       if (isRichTextField(fieldValue)) {
-        result[fieldName] = <StoryblokServerRichText doc={fieldValue} />;
+        result[fieldName] = <StoryblokRichTextWrapper doc={fieldValue} />;
       }
 
       return result;
