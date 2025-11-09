@@ -31,9 +31,9 @@
 		"eslint-plugin-vuejs-accessibility": "^2.2.1",
 		"h3": "^1.8.2",
 		"just-debounce-it": "3.2.0",
-		"nuxt": "3.11.1",
+		"nuxt": "3.19.0",
 		"nuxt-lucide-icons": "1.0.5",
-		"vue": "^3.4.14",
+		"vue": "^3.5.22",
 		"vue-router": "^4.2.5"
 	}
 }
