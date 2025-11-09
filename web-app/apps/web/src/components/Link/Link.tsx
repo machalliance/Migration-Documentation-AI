@@ -1,9 +1,12 @@
 'use client';
 
 import { Anchor, type AnchorProps, type ElementProps } from '@mantine/core';
-import NextLink from 'next/link';
+import NextLink, { type LinkProps as NextLinkProps } from 'next/link';
 
-interface LinkProps extends AnchorProps, ElementProps<'a', keyof AnchorProps> {}
+interface LinkProps
+  extends AnchorProps,
+    ElementProps<'a', 'href' | keyof AnchorProps>,
+    NextLinkProps {}
 
 export function Link({ children, href, ...otherProps }: LinkProps) {
   return (

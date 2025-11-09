@@ -23,6 +23,7 @@ export function Footer({ className }: FooterProps) {
         <Link
           className={classes.link}
           href={link.href}
+          prefetch={false}
           size="sm"
           underline="hover"
         >

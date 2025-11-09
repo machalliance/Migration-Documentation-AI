@@ -12,6 +12,14 @@ export function proxy(req: NextRequest) {
     return NextResponse.next();
   } else if (pathname.startsWith('/collection')) {
     return NextResponse.next();
+  } else if (pathname.startsWith('/company')) {
+    return new NextResponse(null, {
+      status: 501,
+    });
+  } else if (pathname.startsWith('/help')) {
+    return new NextResponse(null, {
+      status: 501,
+    });
   } else if (pathname.startsWith('/product')) {
     return NextResponse.next();
   } else if (pathname.startsWith('/_next')) {
