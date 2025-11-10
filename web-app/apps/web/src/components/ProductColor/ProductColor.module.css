@@ -1,0 +1,4 @@
+.colorSwatch {
+  color: var(--mantine-color-white);
+  cursor: pointer;
+}
