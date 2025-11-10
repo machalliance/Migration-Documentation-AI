@@ -17,16 +17,16 @@ interface ProductSizeProps {
   onSizeGuideClick?: () => void;
 }
 
+const Heading = (
+  <Text fw={700} size="sm" span tt="uppercase">
+    Size
+  </Text>
+);
+
 export function ProductSize({
   annotation,
   onSizeGuideClick,
 }: ProductSizeProps) {
-  const Heading = (
-    <Text fw={700} size="sm" span tt="uppercase">
-      Size
-    </Text>
-  );
-
   const HeadingWithAnnotation = annotation ? (
     <>
       {Heading}{' '}
