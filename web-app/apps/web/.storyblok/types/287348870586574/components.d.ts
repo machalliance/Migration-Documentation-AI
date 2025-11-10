@@ -14,8 +14,8 @@ export interface StoryblokComponentCollaboration {
 export interface StoryblokComponentCollectionPage {
   name: string;
   title: string;
-  intro: (StoryblokComponentComponent | StoryblokComponentFullHero)[];
-  size_guide?: ISbStoryData<StoryblokComponentSizeGuide> | ISbStoryData<StoryblokComponentPerson> | string;
+  intro: (StoryblokComponentFullHero | StoryblokComponentSplitHero)[];
+  size_guide?: ISbStoryData<StoryblokComponentSizeGuide> | string;
   component: "collection-page";
   _uid: string;
 }
@@ -111,7 +111,6 @@ export interface StoryblokComponentProductDetailPage {
   marketing_categories?: (ISbStoryData<StoryblokComponentMarketingCategory> | string)[];
   merchandising_tags?: (number | string)[];
   collaborations?: (ISbStoryData<StoryblokComponentCollaboration> | string)[];
-  collection_hero: StoryblokComponentSplitHero[];
   component: "product-detail-page";
   _uid: string;
 }

@@ -61,7 +61,7 @@
     "display_name": "Collection",
     "description": "",
     "created_at": "2025-10-06T16:23:13.099Z",
-    "updated_at": "2025-10-23T17:22:14.616Z",
+    "updated_at": "2025-11-11T13:58:42.439Z",
     "id": 98624278939193,
     "schema": {
       "name": {
@@ -87,12 +87,13 @@
         "restrict_type": "",
         "restrict_components": true,
         "component_whitelist": [
-          "component",
-          "fullHero"
+          "fullHero",
+          "splitHero"
         ],
         "required": true,
         "minimum": 1,
-        "maximum": 1
+        "maximum": 1,
+        "component_group_whitelist": []
       },
       "size_guide": {
         "type": "option",
@@ -100,8 +101,7 @@
         "use_uuid": true,
         "source": "internal_stories",
         "filter_content_type": [
-          "size_guide",
-          "person"
+          "size_guide"
         ],
         "required": false,
         "id": "ZjGi3ZtoSDSXnU47-QIs_w",
@@ -518,7 +518,7 @@
     "display_name": "Product Detail Page",
     "description": "Product Page which displays product information",
     "created_at": "2025-09-30T08:05:02.403Z",
-    "updated_at": "2025-10-23T17:29:24.705Z",
+    "updated_at": "2025-11-10T13:48:39.676Z",
     "id": 96378480251541,
     "schema": {
       "product": {
@@ -590,20 +590,6 @@
           "collaboration"
         ],
         "id": "FVi-Jfj3TX2uOXnLb02Bbg"
-      },
-      "collection_hero": {
-        "type": "bloks",
-        "pos": 8,
-        "display_name": "Collection Hero",
-        "required": true,
-        "minimum": 0,
-        "maximum": 1,
-        "restrict_type": "",
-        "restrict_components": true,
-        "component_whitelist": [
-          "splitHero"
-        ],
-        "id": "Tsng6XyPQCKiO0OeFLl_TQ"
       }
     },
     "image": null,
