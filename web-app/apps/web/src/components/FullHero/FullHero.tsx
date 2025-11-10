@@ -2,7 +2,14 @@ import classes from './FullHero.module.css';
 
 import type { ReactElement } from 'react';
 
-import { Box, Container, Overlay, Text, Title } from '@mantine/core';
+import {
+  BackgroundImage,
+  Box,
+  Container,
+  Overlay,
+  Text,
+  Title,
+} from '@mantine/core';
 import {
   type StoryblokRichTextNode,
   StoryblokServerComponent,
@@ -24,10 +31,13 @@ interface ModifiedStoryblokComponentFullHero
 }
 
 export function FullHero({ blok }: FullHeroProps) {
-  const { callToAction, copy, heading } = blok;
+  const { background, callToAction, copy, heading } = blok;
 
   return (
-    <div className={classes.hero}>
+    <div
+      className={classes.hero}
+      style={{ backgroundImage: `url(${background.filename})` }}
+    >
       <Overlay className={classes.overlay} zIndex={0} />
       <Container className={classes.container} size="md">
         <Title className={classes.heading}>
