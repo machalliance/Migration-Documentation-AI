@@ -87,8 +87,11 @@ async function fetchProduct(productId: string) {
         });
 
         // Resolve content references in-place by faking a call to the Storyblok API.
-        // A custom `fetch` wrapper is used to intercept the request and return the content
-        // directly from the Conscia API response.
+        // A custom `fetch` wrapper is used to intercept the request and return the
+        // content directly from the Conscia API response. The `get` method then
+        // continues to resolve the references using internal Storyblok methods.
+        //
+        // See `fetchWithStoryInterceptor` for implementation details.
         // TODO: Removed hardcoded `version`
         if (contentWithoutResolvedReferences !== null) {
           contentWithResolvedReferences = await storyblokApi.get(

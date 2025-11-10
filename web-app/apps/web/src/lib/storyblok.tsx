@@ -32,21 +32,20 @@ interface LinkButtonBlok extends SbBlokData {
 }
 
 /**
- * Custom fetch wrapper that intercepts GET requests containing "story/" in the URL
- * and returns a mock response with "x" as the body. All other requests pass through normally.
- *
- * Works in both browser and Node.js environments.
+ * Custom `fetch` wrapper that intercepts "GET" requests containing "cdn/stories/product/" in the URL
+ * and returns the provided `body`, containing a Storyblok story to be resolved, as the response.
+ * All other requests pass through normally.
  */
-export async function customFetch(
+export async function fetchWithStoryInterceptor(
   input: RequestInfo | URL,
   init?: RequestInit,
 ) {
+  // NOTE: `body` is not a valid field in `RequestInit` for "GET" requests
   const { body, ...otherInitParams } = init ?? {};
 
   const req = new Request(input, otherInitParams);
 
   const method = req.method ?? 'GET';
-
   const url = req.url;
 
   if (method.toUpperCase() === 'GET' && url.includes('cdn/stories/product/')) {
@@ -59,7 +58,6 @@ export async function customFetch(
     });
   }
 
-  // For all other requests, use the native fetch
   return fetch(input, init);
 }
 
@@ -70,7 +68,7 @@ export const getStoryblokApi = storyblokInit({
     endpoint: process.env.NEXT_PUBLIC_STORYBLOK_API_BASE_URL
       ? `${new URL(process.env.NEXT_PUBLIC_STORYBLOK_API_BASE_URL).origin}/v2`
       : undefined,
-    fetch: customFetch,
+    fetch: fetchWithStoryInterceptor,
     region: 'eu',
     resolveNestedRelations: true,
   },
