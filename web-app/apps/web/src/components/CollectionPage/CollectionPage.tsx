@@ -6,6 +6,7 @@ import {
 import { Suspense } from 'react';
 
 import type { StoryblokComponentCollectionPage } from '#types';
+import { Loading } from '#components';
 
 interface CollectionPageProps {
   blok: StoryblokComponentCollectionPage;
@@ -21,7 +22,7 @@ export function CollectionPage({ blok }: CollectionPageProps) {
     <Stack {...storyblokEditable(blok)} gap="md">
       <Title>{title}</Title>
       <div className="dynamic-content">
-        <Suspense fallback={'testing'}>
+        <Suspense fallback={<Loading />}>
           {intro.map((nestedBlok) => (
             <StoryblokServerComponent blok={nestedBlok} key={nestedBlok._uid} />
           ))}
@@ -30,7 +31,7 @@ export function CollectionPage({ blok }: CollectionPageProps) {
 
       {/* NOTE: `Suspense` is used here, despite content not being async, to emulate best practice where products would be loaded. */}
       <div className="products-grid">
-        <Suspense fallback={'testing'}>
+        <Suspense fallback={<Loading />}>
           <Grid>
             <GridCol span={{ base: 12, xs: 4 }}>{child}</GridCol>
             <GridCol span={{ base: 12, xs: 8 }}>{child}</GridCol>

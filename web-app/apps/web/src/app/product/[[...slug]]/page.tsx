@@ -1,8 +1,7 @@
-import { LoadingOverlay } from '@mantine/core';
 import { Suspense } from 'react';
 import { ErrorBoundary } from 'react-error-boundary';
 
-import { ErrorMessage, ProductDetailPage } from '#components';
+import { ErrorMessage, Loading, ProductDetailPage } from '#components';
 import {
   getStoryblokApi,
   PRODUCT_DETAIL_PAGE_CONTENT_RELATIONS,
@@ -30,9 +29,7 @@ export default async function ProductPage({
 
   return (
     <ErrorBoundary FallbackComponent={ErrorMessage}>
-      <Suspense
-        fallback={<LoadingOverlay loaderProps={{ type: 'bars' }} visible />}
-      >
+      <Suspense fallback={<Loading />}>
         <ProductDetailPage product={productPromise} />
       </Suspense>
     </ErrorBoundary>

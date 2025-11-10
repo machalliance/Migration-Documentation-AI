@@ -1,8 +1,7 @@
-import { LoadingOverlay } from '@mantine/core';
 import { Suspense } from 'react';
 import { ErrorBoundary } from 'react-error-boundary';
 
-import { ErrorMessage, Story } from '#components';
+import { ErrorMessage, Loading, Story } from '#components';
 
 export default async function CollectionPage({
   params,
@@ -13,10 +12,8 @@ export default async function CollectionPage({
 
   return (
     <ErrorBoundary FallbackComponent={ErrorMessage}>
-      <Suspense
-        fallback={<LoadingOverlay loaderProps={{ type: 'bars' }} visible />}
-      >
-        <Story customProps={{}} slug={slug} />
+      <Suspense fallback={<Loading />}>
+        <Story slug={slug} />
       </Suspense>
     </ErrorBoundary>
   );

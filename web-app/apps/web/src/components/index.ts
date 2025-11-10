@@ -8,6 +8,7 @@ export { Header } from './Header';
 export { Image } from './Image';
 export { Link } from './Link';
 export { LinkButton } from './LinkButton';
+export { Loading } from './Loading';
 export { Logo } from './Logo';
 export { Modal } from './Modal';
 export { Page } from './Page';
