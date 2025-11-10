@@ -8,17 +8,16 @@ import { Loading } from '#components';
 import { getStoryblokApi } from '#lib';
 
 interface StoryProps {
-  customProps?: Record<string, unknown>;
   slug: string;
 }
 
-export async function Story({ customProps = {}, slug }: StoryProps) {
+export async function Story({ slug }: StoryProps) {
   const { data } = await fetchStory(slug);
 
   return (
     <Suspense fallback={<Loading />}>
       {/* TODO: Switch to `StoryblokStory` for live editing? */}
-      <StoryblokServerStory customProps={customProps} story={data.story} />
+      <StoryblokServerStory story={data.story} />
     </Suspense>
   );
 }

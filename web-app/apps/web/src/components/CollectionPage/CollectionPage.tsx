@@ -1,32 +1,26 @@
 import { Grid, GridCol, Skeleton, Stack, Title } from '@mantine/core';
-import {
-  storyblokEditable,
-  StoryblokServerComponent,
-} from '@storyblok/react/rsc';
-import { Suspense } from 'react';
+import { type ComponentProps, type ReactNode, Suspense } from 'react';
 
-import type { StoryblokComponentCollectionPage } from '#types';
 import { Loading } from '#components';
 
-interface CollectionPageProps {
-  blok: StoryblokComponentCollectionPage;
+interface CollectionPageProps
+  extends Omit<ComponentProps<typeof Stack>, 'title'> {
+  intro: ReactNode;
+  title: ReactNode;
 }
 
 const child = <Skeleton animate height={140} radius="sm" />;
 
-export function CollectionPage({ blok }: CollectionPageProps) {
-  const { intro, title } = blok;
-
+export function CollectionPage({
+  intro,
+  title,
+  ...otherProps
+}: CollectionPageProps) {
   return (
-    // @ts-expect-error: Argument of type 'StoryblokComponentPage' is not assignable to parameter of type 'SbBlokData'
-    <Stack {...storyblokEditable(blok)} gap="md">
+    <Stack {...otherProps} gap="md">
       <Title>{title}</Title>
       <div className="dynamic-content">
-        <Suspense fallback={<Loading />}>
-          {intro.map((nestedBlok) => (
-            <StoryblokServerComponent blok={nestedBlok} key={nestedBlok._uid} />
-          ))}
-        </Suspense>
+        <Suspense fallback={<Loading />}>{intro}</Suspense>
       </div>
 
       {/* NOTE: `Suspense` is used here, despite content not being async, to emulate best practice where products would be loaded. */}

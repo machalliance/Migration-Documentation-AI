@@ -1,56 +1,41 @@
 import classes from './FullHero.module.css';
 
-import type { ReactElement } from 'react';
+import type { ReactNode } from 'react';
 
-import {
-  BackgroundImage,
-  Box,
-  Container,
-  Overlay,
-  Text,
-  Title,
-} from '@mantine/core';
-import {
-  type StoryblokRichTextNode,
-  StoryblokServerComponent,
-} from '@storyblok/react/rsc';
-
-import type { StoryblokComponentFullHero } from '#types';
-
-import { StoryblokRichTextWrapper } from '../StoryblokRichTextWrapper';
+import { Box, Container, Overlay, Text, Title } from '@mantine/core';
 
 interface FullHeroProps {
-  blok: ModifiedStoryblokComponentFullHero;
+  background: {
+    alt: string;
+    src: string;
+  };
+  callToAction: ReactNode;
+  copy: ReactNode;
+  heading: ReactNode;
 }
 
-// TODO: Fix
-interface ModifiedStoryblokComponentFullHero
-  extends StoryblokComponentFullHero {
-  copy?: StoryblokRichTextNode<ReactElement>;
-  heading: StoryblokRichTextNode<ReactElement>;
-}
-
-export function FullHero({ blok }: FullHeroProps) {
-  const { background, callToAction, copy, heading } = blok;
-
+export function FullHero({
+  background,
+  callToAction,
+  copy,
+  heading,
+  ...otherProps
+}: FullHeroProps) {
   return (
     <div
+      {...otherProps}
       className={classes.hero}
-      style={{ backgroundImage: `url(${background.filename})` }}
+      style={{ backgroundImage: `url(${background.src})` }}
     >
       <Overlay className={classes.overlay} zIndex={0} />
       <Container className={classes.container} size="md">
-        <Title className={classes.heading}>
-          <StoryblokRichTextWrapper doc={heading} />
-        </Title>
+        <Title className={classes.heading}>{heading}</Title>
         <Text className={classes.copy} component="div" size="xl">
-          <StoryblokRichTextWrapper doc={copy} />
+          {copy}
         </Text>
 
         <Box className={classes.callToAction} variant="gradient">
-          {callToAction?.map((nestedBlok) => (
-            <StoryblokServerComponent blok={nestedBlok} key={nestedBlok._uid} />
-          ))}
+          {callToAction}
         </Box>
       </Container>
     </div>

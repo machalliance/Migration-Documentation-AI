@@ -1,24 +1,24 @@
+import type { CardProps } from '@mantine/core';
+
 import { Card, CardSection, Image, Text } from '@mantine/core';
-import { storyblokEditable } from '@storyblok/react/rsc';
 
-import type { StoryblokComponentFeature } from '#types';
-
-interface FeatureProps {
-  blok: StoryblokComponentFeature;
+interface FeatureProps extends CardProps {
+  media: {
+    alt: string;
+    src: string;
+  };
+  name: string;
 }
 
-export function Feature({ blok }: FeatureProps) {
-  const { media, name = '' } = blok;
-
+export function Feature({ media, name, ...otherProps }: FeatureProps) {
   return (
-    // @ts-expect-error: Argument of type 'StoryblokComponentPage' is not assignable to parameter of type 'SbBlokData'
-    <Card className="feature" {...storyblokEditable(blok)} withBorder>
-      {/* TODO: Replace with `Link` component. */}
-      {media?.filename ? (
+    <Card {...otherProps} className="feature" withBorder>
+      {/* TODO: Replace with `Link` component */}
+      {media?.src ? (
         <CardSection className="background" component="a" href="#">
           <Image
             alt={media.alt || `Alternate text for "${name}"`}
-            src={media.filename}
+            src={media.src}
           />
         </CardSection>
       ) : null}

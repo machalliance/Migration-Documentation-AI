@@ -1,25 +1,17 @@
-import { Title } from '@mantine/core';
-import {
-  storyblokEditable,
-  StoryblokServerComponent,
-} from '@storyblok/react/rsc';
+import type { ReactNode } from 'react';
 
-import type { StoryblokComponentPage } from '#types';
+import { Title } from '@mantine/core';
 
 interface PageProps {
-  blok: StoryblokComponentPage;
+  body: ReactNode;
+  title: ReactNode;
 }
 
-export function Page({ blok }: PageProps) {
-  const { body = [], title = '' } = blok;
-
+export function Page({ body, title, ...otherProps }: PageProps) {
   return (
-    // @ts-expect-error: Argument of type 'StoryblokComponentPage' is not assignable to parameter of type 'SbBlokData'
-    <div {...storyblokEditable(blok)}>
+    <div {...otherProps}>
       <Title>{title}</Title>
-      {body.map((nestedBlok) => (
-        <StoryblokServerComponent blok={nestedBlok} key={nestedBlok._uid} />
-      ))}
+      {body}
     </div>
   );
 }

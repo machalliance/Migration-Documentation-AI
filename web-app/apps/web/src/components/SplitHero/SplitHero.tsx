@@ -6,7 +6,8 @@ import { Grid, Stack, Text, Title, Typography } from '@mantine/core';
 
 import { Image } from '../Image';
 
-interface SplitHeroProps extends ComponentProps<typeof Grid> {
+interface SplitHeroProps
+  extends Omit<ComponentProps<typeof Grid>, 'component'> {
   copy: ReactNode;
   heading: ReactNode;
   media: {
