@@ -20,13 +20,6 @@ export function destructureProductContent(
       ),
       (collaboration) => collaboration.content,
     ),
-    collection_hero: map(
-      filter(
-        productContent?.content.collection_hero,
-        (hero) => typeof hero !== 'string',
-      ),
-      (hero) => hero,
-    ),
     marketing_categories: map(
       filter(
         productContent?.content.marketing_categories ?? [],
