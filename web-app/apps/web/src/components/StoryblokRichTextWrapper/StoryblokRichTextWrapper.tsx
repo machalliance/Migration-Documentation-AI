@@ -3,7 +3,8 @@ import type { ComponentProps } from 'react';
 import { Typography } from '@mantine/core';
 import { StoryblokServerRichText } from '@storyblok/react/rsc';
 
-interface StoryblokRichTextWrapperProps {
+interface StoryblokRichTextWrapperProps
+  extends ComponentProps<typeof Typography> {
   doc?: ComponentProps<typeof StoryblokServerRichText>['doc'];
 }
 
@@ -11,9 +12,10 @@ interface StoryblokRichTextWrapperProps {
 // TODO: Use resolvers and/or https://github.com/claus/storyblok-rich-text-react-renderer instead
 export function StoryblokRichTextWrapper({
   doc,
+  ...otherProps
 }: StoryblokRichTextWrapperProps) {
   return doc ? (
-    <Typography>
+    <Typography {...otherProps}>
       <StoryblokServerRichText doc={doc} />
     </Typography>
   ) : null;

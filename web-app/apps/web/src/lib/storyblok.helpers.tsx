@@ -1,4 +1,5 @@
-import type { ReactElement, ReactNode } from 'react';
+import type { Typography } from '@mantine/core';
+import type { ComponentProps, ReactElement, ReactNode } from 'react';
 
 import {
   type StoryblokRichTextNode,
@@ -16,6 +17,7 @@ interface RenderStoryblokBloksOptions<T> {
 interface RenderStoryblokRichTextFieldsOptions<T> {
   blok: ToSbBlokData<T>;
   fieldNames: (keyof T)[];
+  typographyProps?: ComponentProps<typeof Typography>;
 }
 
 /**
@@ -80,6 +82,7 @@ export function renderStoryblokBloks<T = unknown>({
 export function renderStoryblokRichTextFields<T = unknown>({
   blok,
   fieldNames,
+  typographyProps = {},
 }: RenderStoryblokRichTextFieldsOptions<T>) {
   return reduce(
     fieldNames,
@@ -87,7 +90,9 @@ export function renderStoryblokRichTextFields<T = unknown>({
       const fieldValue = blok[fieldName];
 
       if (isStoryblokRichTextField(fieldValue)) {
-        result[fieldName] = <StoryblokRichTextWrapper doc={fieldValue} />;
+        result[fieldName] = (
+          <StoryblokRichTextWrapper {...typographyProps} doc={fieldValue} />
+        );
       }
 
       return result;

@@ -80,6 +80,9 @@ export const STORYBLOK_COMPONENTS_MAP: SbReactComponentsMap = {
       renderStoryblokRichTextFields<StoryblokComponentFullHero>({
         blok,
         fieldNames: ['copy', 'heading'],
+        typographyProps: {
+          color: 'var(--mantine-color-white)',
+        },
       });
 
     return (
