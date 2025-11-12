@@ -2,35 +2,12 @@ import { getStoryblokApi, PRODUCT_DETAIL_PAGE_CONTENT_RELATIONS } from '#lib';
 import type {
   ConsciaResponseComponentData,
   ConsciaResponseErrors,
-  Product,
-  ProductVariant,
   StoryblokComponentProductDetailPageStoryResponse,
 } from '#types';
 
 type TransformProductOptions = {
   data: ConsciaResponseComponentData | null;
   errors: ConsciaResponseErrors;
-};
-
-// TODO: Remove?
-// @ts-expect-error: Type '{ default_variant_id: string; extensions: {}; variants: never[]; }' is missing the following properties from type 'Product': ...
-const EMPTY_PRODUCT: Product = {
-  default_variant_id: '',
-  extensions: {},
-  variants: [],
-};
-
-// TODO: Remove?
-const EMPTY_PRODUCT_VARIANT: ProductVariant = {
-  id: '',
-  option_values: [],
-  price: {
-    amount: 0,
-    currency: 'USD',
-    precision: 2,
-    symbol: '$',
-  },
-  sku: '',
 };
 
 export async function fetchProduct(productId: string) {
@@ -123,16 +100,12 @@ export async function fetchProduct(productId: string) {
   }
 }
 
-export function transformResponse({
-  data: rawData,
-  errors,
-}: TransformProductOptions) {
+export function transformResponse({ data: rawData }: TransformProductOptions) {
   if (!rawData?.response) {
     throw new Error('No response data found.');
   }
 
   // TODO: Handle errors
-  const hasErrors = !!errors.length;
 
   const {
     content: { body: responseContentBody },

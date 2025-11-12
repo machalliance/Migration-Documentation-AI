@@ -1,5 +1,6 @@
 import {
   type ISbStoriesParams,
+  type ISbStoryData,
   StoryblokServerStory,
 } from '@storyblok/react/rsc';
 import { Suspense } from 'react';
@@ -11,8 +12,18 @@ interface StoryProps {
   slug: string;
 }
 
+async function fetchStory(slug: string) {
+  const sbParams: ISbStoriesParams = { version: 'draft' };
+  const storyblokApi = getStoryblokApi();
+
+  return storyblokApi.get(`cdn/stories/${slug}`, sbParams);
+}
+
 export async function Story({ slug }: StoryProps) {
-  const { data } = await fetchStory(slug);
+  // TODO: Remove usage of `as`
+  const { data } = (await fetchStory(slug)) as {
+    data: { story: ISbStoryData };
+  };
 
   return (
     <Suspense fallback={<Loading />}>
@@ -20,11 +31,4 @@ export async function Story({ slug }: StoryProps) {
       <StoryblokServerStory story={data.story} />
     </Suspense>
   );
-}
-
-async function fetchStory(slug: string) {
-  const sbParams: ISbStoriesParams = { version: 'draft' };
-  const storyblokApi = getStoryblokApi();
-
-  return storyblokApi.get(`cdn/stories/${slug}`, sbParams);
 }

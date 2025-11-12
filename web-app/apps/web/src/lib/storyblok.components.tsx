@@ -1,5 +1,4 @@
 import {
-  type SbBlokData,
   type SbReactComponentsMap,
   storyblokEditable,
 } from '@storyblok/react/rsc';
@@ -30,11 +29,6 @@ import {
   renderStoryblokBloks,
   renderStoryblokRichTextFields,
 } from './storyblok.helpers';
-
-interface LinkButtonBlok extends SbBlokData {
-  href: string;
-  label: string;
-}
 
 export const STORYBLOK_COMPONENTS_MAP: SbReactComponentsMap = {
   'collection-page': ({
@@ -73,6 +67,7 @@ export const STORYBLOK_COMPONENTS_MAP: SbReactComponentsMap = {
     };
     const callToAction = blok.callToAction
       ? renderStoryblokBloks<StoryblokComponentLinkButton>({
+          // @ts-expect-error: Type 'StoryblokComponentLinkButton' is not assignable to type 'SbBlokData'
           bloks: blok.callToAction,
         })
       : null;
@@ -101,7 +96,7 @@ export const STORYBLOK_COMPONENTS_MAP: SbReactComponentsMap = {
   linkButton: ({
     blok: { href, label, ...otherProps },
   }: {
-    blok: LinkButtonBlok;
+    blok: ToSbBlokData<StoryblokComponentLinkButton>;
   }) => (
     <LinkButton {...otherProps} href={href}>
       {label}

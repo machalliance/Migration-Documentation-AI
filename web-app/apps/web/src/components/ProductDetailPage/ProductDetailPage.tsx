@@ -71,7 +71,8 @@ export function ProductDetailPage({ product }: ProductDetailPageProps) {
     ? destructureProductContent(productContent)
     : null;
   const storyblokEditableAttributes = productContent?.content
-    ? storyblokEditable(productContent?.content)
+    ? // @ts-expect-error: Index signature for type 'string' is missing in type 'StoryblokComponentProductDetailPage'
+      storyblokEditable(productContent?.content)
     : {};
 
   // Convert product images for carousel slides
@@ -85,6 +86,7 @@ export function ProductDetailPage({ product }: ProductDetailPageProps) {
 
       return (
         <Image
+          // @ts-expect-error: Type 'LocalizedString' is not assignable to type 'string'
           alt={media.alt || resolvedProductName}
           fetchPriority={fetchPriority}
           fit="contain"
@@ -146,6 +148,7 @@ export function ProductDetailPage({ product }: ProductDetailPageProps) {
     <>
       <ProductBreadcrumbs
         ancestors={BREADCRUMBS_ANCESTORS}
+        // @ts-expect-error: Type '{ title: LocalizedString; }' is not assignable to type '{ href?: string | undefined; title: string; }'
         item={BREADCRUMBS_ITEM}
         mb="lg"
       />
@@ -177,6 +180,7 @@ export function ProductDetailPage({ product }: ProductDetailPageProps) {
                 radius="sm"
                 size="md"
               >
+                {/* @ts-expect-error: Type 'LocalizedString' is not assignable to type 'ReactNode' */}
                 <Title>{resolvedProductName}</Title>
               </Indicator>
               <ProductRating value={3.5} />

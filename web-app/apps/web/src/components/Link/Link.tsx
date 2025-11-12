@@ -5,8 +5,8 @@ import NextLink, { type LinkProps as NextLinkProps } from 'next/link';
 
 interface LinkProps
   extends AnchorProps,
-    ElementProps<'a', 'href' | keyof AnchorProps>,
-    NextLinkProps {}
+    ElementProps<'a', keyof AnchorProps>,
+    Omit<NextLinkProps<unknown>, 'color' | 'href' | 'style'> {}
 
 export function Link({ children, href, ...otherProps }: LinkProps) {
   return (
