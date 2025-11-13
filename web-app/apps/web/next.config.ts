@@ -9,7 +9,6 @@ const config: NextConfig = {
     optimizePackageImports: [
       '@mantine/core',
       '@mantine/hooks',
-      '@mantine/carousel',
       '@repo/config',
       '@repo/ui',
     ],
@@ -40,13 +39,7 @@ const config: NextConfig = {
   poweredByHeader: false,
   reactCompiler: true,
   reactStrictMode: true,
-  transpilePackages: [
-    '@mantine/carousel',
-    '@mantine/core',
-    '@mantine/hooks',
-    '@repo/config',
-    '@repo/ui',
-  ],
+  transpilePackages: ['@repo/config', '@repo/ui'],
   typedRoutes: true,
   typescript: {
     ignoreBuildErrors: !!process.env.VERCEL_ENV,
