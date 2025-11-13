@@ -21,9 +21,9 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@mantine/carousel": "^8.3.2",
-    "@mantine/core": "^8.3.2",
-    "@mantine/hooks": "^8.3.2",
+    "@mantine/carousel": "^8.3.7",
+    "@mantine/core": "^8.3.7",
+    "@mantine/hooks": "^8.3.7",
     "@repo/config": "0.1.0",
     "@storyblok/react": "^5.4.17",
     "@storyblok/richtext": "^3.8.2",
