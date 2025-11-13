@@ -1,7 +1,3 @@
-import '@mantine/carousel/styles.css';
-import '@mantine/core/styles.css';
-import './globals.css';
-
 import { Title } from '@mantine/core';
 import Link from 'next/link';
 

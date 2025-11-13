@@ -1,6 +1,4 @@
 import '@mantine/core/styles.css';
-import '@mantine/carousel/styles.css';
-import './globals.css';
 
 import classes from './layout.module.css';
 

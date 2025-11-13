@@ -1,5 +1,7 @@
 'use client';
 
+import '@mantine/carousel/styles.css';
+
 import classes from './ProductCarousel.module.css';
 
 import { Carousel, type CarouselProps } from '@mantine/carousel';
