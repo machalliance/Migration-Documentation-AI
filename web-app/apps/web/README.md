@@ -1,8 +1,29 @@
 # Example E-Commerce Web Application
 
-This is a Next.js-based e-commerce web application demonstrating MACH architecture principles by integrating [Storyblok CMS](https://www.storyblok.com) with [Conscia DX Engine](https://www.conscia.ai/dx-engine) for unified product data and content management.
+This is a Next.js-based e-commerce web application demonstrating a MACH architecture "recipe" by integrating [Storyblok CMS](https://www.storyblok.com) with [Conscia DX Engine](https://www.conscia.ai/dx-engine) for unified product data and content management.
 
 ## Table of Contents
+
+- [Overview](#overview)
+  - [Screenshots](#screenshots)
+- [Tech Stack](#tech-stack)
+- [Getting Started](#getting-started)
+  - [Prerequisites](#prerequisites)
+  - [Installation & Setup](#installation--setup)
+  - [Building for Production](#building-for-production)
+  - [Available Scripts](#available-scripts)
+- [Project Structure](#project-structure)
+- [How It Works](#how-it-works)
+  - [Page Routing](#page-routing)
+  - [Product Data Flow](#product-data-flow)
+  - [Content Management](#content-management)
+- [Features](#features)
+- [Configuration](#configuration)
+  - [Storyblok Components](#storyblok-components)
+  - [Custom Image Loader](#custom-image-loader)
+- [Deployment](#deployment)
+- [Resources](#resources)
+- [Support](#support)
 
 ## Overview
 
@@ -13,7 +34,13 @@ This application is part of a proof-of-concept project for the [MACH X 2025 conf
 - **Single API Pattern**: A unified API endpoint (`/api/product/[slug]`) that aggregates product data from Conscia and content from Storyblok in a single request
 - **Dynamic Routing**: Support for pages, product detail pages, and collection pages with dynamic slug-based routing
 
-[Screenshots]
+### Screenshots
+
+![Screenshot of Product Detail Page](/docs/assets/webapp-product-detail.png)
+_Screenshot of a Product Detail Page_
+
+![Screenshot of Collection Page](/docs/assets/webapp-collection.png)
+_Screenshot of a Collection Page_
 
 ## Tech Stack
 
@@ -21,7 +48,7 @@ This application is part of a proof-of-concept project for the [MACH X 2025 conf
 - **React**: 19.2.0
 - **TypeScript**: 5.9.2
 - **UI Library**: Mantine 8.3.7
-- **CMS**: Storyblok
+- **CMS**: Storyblok, including [custom plugin](/storyblok-plugin/apps/field-plugins/picker-starter)
 - **Analytics**: Vercel Analytics & Speed Insights
 - **Styling**: CSS Modules with PostCSS
 
@@ -84,7 +111,7 @@ This application is part of a proof-of-concept project for the [MACH X 2025 conf
     > [!IMPORTANT]
     > HTTPS is required to connect the Storyblok Visual Editor for live preview. The development server runs with `--experimental-https` flag enabled.
 
-### Building for Production & Running Production Build
+### Building for Production
 
 ```sh
 npm run build
