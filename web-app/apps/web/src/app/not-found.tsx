@@ -1,5 +1,6 @@
 import { Title } from '@mantine/core';
-import Link from 'next/link';
+
+import { Link } from '#components';
 
 export default function NotFoundPage() {
   return (
