@@ -40,7 +40,6 @@
     "react-error-boundary": "^6.0.0"
   },
   "devDependencies": {
-    "@netlify/plugin-nextjs": "^5.10.6",
     "@next/bundle-analyzer": "^16.0.3",
     "@types/lodash-es": "^4.17.12",
     "@types/node": "24.3.0",
