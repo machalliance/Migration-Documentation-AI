@@ -1,10 +1,17 @@
-# ODM Content Extensions
+# ODM Content-Specific Extensions
 
-This directory contains proposed content-specific extensions to the [MACH Alliance's Open Data Model](https://machalliance.org/open-data-model-initiative) (ODM) that support marketing, branding, and content initiatives that live outside the product software ecosystem (e.g., PIMs and DAMs) and instead reside in a Content Management System (CMS).
+## Table of Contents
+
+- [Overview](#overview)
+- [Architecture](#architecture)
+  - [Schemas](#schemas)
+- [Benefits](#benefits)
+- [Implementation](#implementation)
+- [Notes](#notes)
 
 ## Overview
 
-The ODM provides a standardized schema for product data, but traditional product systems (PIMs, DAMs) often don't support the rapid iteration and flexibility needed for marketing content. These proposed extensions enable:
+The [MACH Alliance's Open Data Model](https://machalliance.org/open-data-model-initiative) (ODM) provides a standardized schema for product data, but traditional product systems (e.g. PIMs or DAMs) often don't support the rapid iteration and flexibility needed for marketing content. This portion of the project contains proposed content-specific extensions to the ODM that enable:
 
 - **Independent Content Management**: Marketing teams can create and manage product-related content (campaigns, descriptions, imagery) in a CMS without waiting for PIM updates
 - **Content Augmentation**: Enrich product data with marketing campaigns, seasonal promotions, and brand-specific content
@@ -15,39 +22,31 @@ The ODM provides a standardized schema for product data, but traditional product
 
 The extensions propose a pattern where:
 
-1. **Product Data** remains in the ODM-compliant system (e.g., DX Graph), containing core product information (SKU, pricing, inventory, specifications)
-2. **Marketing Content** lives in a CMS (e.g., Storyblok), containing:
-   - Enhanced product descriptions
-   - Marketing campaigns and promotions
-   - Brand-specific imagery and media
-   - Size guides and product guides
-   - Collection pages and category content
-   - Hero sections and feature highlights
-3. **Unified API** aggregates both data sources, providing a single endpoint that combines product data with associated content
+- **Product Data** remains in the ODM-compliant system (e.g. Conscia's DX Graph in this project), containing core product information (e.g. SKU, pricing, inventory, and specifications).
+- **Marketing Content** lives in a CMS (e.g. Storyblok in this project), containing:
+  - "Enhanced" product content (e.g. more detailed descriptions, custom imagery, or customer-friendly names)
+  - Marketing campaigns and promotions that could be associated with specific products or product categories as needed
+  - Non-traditional "marketing categories" (e.g. a sub-brand or proprietary technology) that don't make sense in a PIM
+  - Auxiliary content where presentation is important:
+    - Size guides and product guides (which could be associated with a product category and then automatically linked in the product detail page)
+    - Collaboration pages intertwining products, people, and unique content
+  - Collection or category content to display alongside products
+  - Reusable "creative" pieces / design patterns (e.g. hero sections or featured product carousels)
+  - Configurations for "dynamic" content (e.g. which products and which product attributes to display in a product comparison)
+  - One-off imagery and media (e.g. for a flash sale or social media campaign)
 
-## Files
+Further, a **Unified API** (e.g. Conscia's DX Engine in this project) _could_ aggregate both data sources, providing a single endpoint that combines product data with associated content.
 
-This directory contains visual documentation of the proposed extensions:
+### Schemas
 
-- **`content-specific-extensions-to-odm.drawio`**: Source diagram file (draw.io format) showing the extension architecture
-- **`content-specific-extensions-to-odm.pdf`**: PDF version of the diagram for easy viewing and sharing
-- **`content-specific-extensions-to-odm.svg`**: SVG version for web embedding and high-quality rendering
+![Diagram of Content-Specific Extensions to ODM](/docs/assets/content-specific-extensions-to-odm-diagram.png)
+_Diagram of Content-Specific Extensions to ODM_
 
-These diagrams illustrate:
+Additional versions:
 
-- How content extensions relate to the core ODM schema
-- The relationship between product data and marketing content
-- Integration patterns for combining CMS content with product data
-- The proposed data flow from source systems to unified API
-
-## Implementation in This Project
-
-This proof-of-concept demonstrates the content extension pattern through:
-
-1. **DX Engine Configuration** (`../dx-engine-config/`): Migrates product data from Magento to ODM format in DX Graph
-2. **Storyblok CMS Integration**: Stores marketing content (product detail pages, collections, campaigns) in Storyblok
-3. **Unified API Endpoint** (`../web-app/apps/web/src/app/api/product/[slug]/route.ts`): Aggregates product data from DX Graph and content from Storyblok in a single request
-4. **Web Application** (`../web-app/`): Consumes the unified API to display products with their associated marketing content
+- **[`content-specific-extensions-to-odm.drawio`](./content-specific-extensions-to-odm.drawio)**: Diagram source in [Draw.io](https://www.drawio.com/) format
+- **[`content-specific-extensions-to-odm.pdf`](./content-specific-extensions-to-odm.pdf)**: Diagram as PDF for easy viewing and sharing
+- **[`content-specific-extensions-to-odm.svg`](./content-specific-extensions-to-odm.svg)**: Diagram as SVG for web embedding and high-quality rendering
 
 ## Benefits
 
@@ -57,14 +56,17 @@ This proof-of-concept demonstrates the content extension pattern through:
 - **Campaign Management**: Seasonal campaigns, promotions, and marketing initiatives can be managed independently
 - **Multi-Channel Support**: Same content can be reused across web, mobile, and other channels
 
-## Related Project Components
+## Implementation
 
-- **DX Engine Config** (`../dx-engine-config/`): Configuration for migrating product data to ODM format
-- **Web App** (`../web-app/`): Example implementation consuming the unified product + content API
-- **Storyblok Plugin** (`../storyblok-plugin/`): CMS plugin for managing product-related content in Storyblok
+This proof-of-concept project demonstrates the content extension pattern through:
+
+1. **[DX Engine Configuration](/dx-engine-config/)**: Migrates product data from Magento to ODM format in DX Graph.
+2. **[Storyblok CMS Integration](/web-app/apps/web/.storyblok)**: Stores marketing content (e.g. product detail pages, collections, and "creative" components) in Storyblok.
+3. **[Unified API Endpoint](/web-app/apps/web/src/app/api/product/[slug]/route.ts)**: Utilizes DX Engine to aggregate product data from DX Graph and content from Storyblok in a single request.
+4. **[Web Application](/web-app/apps/web/)** Consumes the unified API to display products with their associated marketing content
 
 ## Notes
 
-- These are **proposed extensions** to the ODM, not official ODM specifications
-- The pattern leverages ODM's `extensions` field for custom data, but primarily relies on CMS integration for content
-- The implementation demonstrates a practical approach to separating product data from marketing content while maintaining a unified API surface
+- These are **proposed extensions** to the ODM, not official ODM specifications.
+- The pattern leverages ODM's `extensions` field for custom data, but primarily relies on CMS integration for content.
+- The implementation demonstrates a practical approach to separating product data from marketing content while trying to adhere to the ODM principles _and_ easing integration via a unified API endpoint.
