@@ -18,6 +18,7 @@ export async function GET(
 
   const { slug: productSlug } = await context.params;
 
+  // NOTE: This is _not_ thorough given the PoC
   if (!validateOrigin(req.nextUrl.origin)) {
     return NextResponse.json<ResponseError>(
       { error: 'Origin not allowed.' },

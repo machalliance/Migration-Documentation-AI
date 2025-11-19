@@ -9,6 +9,7 @@ const MERCHANDISING_TAGS_MAP = {
   new: 'New',
 } as const;
 
+/** Given a product's content, simplify it's structure and "assert" the content's types.*/
 export function destructureProductContent(
   productContent: StoryblokComponentProductDetailPageStoryData['story'],
 ) {
@@ -36,6 +37,7 @@ export function destructureProductContent(
   };
 }
 
+/** Given a list of merchandising tags, return a list of their human-readable names. */
 export function resolveMerchandisingTags(
   merchandisingTags: MerchandisingTag[] = [],
 ) {

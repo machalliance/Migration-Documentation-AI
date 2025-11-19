@@ -100,6 +100,11 @@ export async function fetchProduct(productId: string) {
   }
 }
 
+/**
+ * Given a response from the Conscia DX Engine API, determine whether it includes
+ * product data and/or content. If either is "empty", return `null` for the respective
+ * value. If product data is present, also return the product's default variant.
+ */
 export function transformResponse({ data: rawData }: TransformProductOptions) {
   if (!rawData?.response) {
     throw new Error('No response data found.');

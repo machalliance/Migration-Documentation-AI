@@ -21,7 +21,7 @@ interface RenderStoryblokRichTextFieldsOptions<T> {
 }
 
 /**
- * Custom `fetch` wrapper that intercepts "GET" requests containing "cdn/stories/product/" in the URL
+ * Custom `fetch` wrapper that intercepts `GET` requests containing "cdn/stories/product/" in the URL
  * and returns the provided `body`, containing a Storyblok story to be resolved, as the response.
  * All other requests pass through normally.
  *
