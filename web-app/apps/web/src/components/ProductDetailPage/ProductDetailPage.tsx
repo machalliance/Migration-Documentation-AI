@@ -57,23 +57,44 @@ interface ProductDetailPageProps {
   }>;
 }
 
+// TODO: Handle localized content
 export function ProductDetailPage({ product }: ProductDetailPageProps) {
-  const { productContent, productData, productVariantData } = use(product);
+  const {
+    productContent: originalProductContent,
+    productData,
+    productVariantData,
+  } = use(product);
   const [
     isSizeGuideModalOpen,
     { close: closeSizeGuideModal, open: openSizeGuideModal },
   ] = useDisclosure(false);
 
-  // TODO: Handle localized product name
-  const resolvedProductName =
-    productContent?.content?.name ?? productData?.name ?? 'Unknown Product';
-  const simplifiedProductContent = productContent
-    ? destructureProductContent(productContent)
+  const productContent = originalProductContent
+    ? destructureProductContent(originalProductContent)
     : null;
-  const storyblokEditableAttributes = productContent?.content
+  const productName =
+    productContent?.name ?? productData?.name ?? 'Unknown Product';
+  const storyblokEditableAttributes = originalProductContent?.content
     ? // @ts-expect-error: Index signature for type 'string' is missing in type 'StoryblokComponentProductDetailPage'
-      storyblokEditable(productContent?.content)
+      storyblokEditable(originalProductContent?.content)
     : {};
+
+  const BREADCRUMBS_ITEM = {
+    title: productName,
+  };
+
+  const MERCHANDISING_TAGS = resolveMerchandisingTags(
+    // @ts-expect-error: Type 'string' is not assignable to type '"new"'
+    productContent?.merchandising_tags ?? [],
+  ).join(', ');
+
+  const MarketingCategoryContent = productContent
+    ? productContent.marketing_categories.map(({ product_page_hero }) =>
+        product_page_hero.map((hero) => (
+          <StoryblokServerComponent blok={hero} key={hero._uid} />
+        )),
+      )
+    : null;
 
   // Convert product images for carousel slides
   const ProductImageSlides =
@@ -87,7 +108,7 @@ export function ProductDetailPage({ product }: ProductDetailPageProps) {
       return (
         <Image
           // @ts-expect-error: Type 'LocalizedString' is not assignable to type 'string'
-          alt={media.alt || resolvedProductName}
+          alt={media.alt || productName}
           fetchPriority={fetchPriority}
           fit="contain"
           key={media.url}
@@ -97,38 +118,20 @@ export function ProductDetailPage({ product }: ProductDetailPageProps) {
       );
     }) ?? [];
 
-  const BREADCRUMBS_ITEM = {
-    title: resolvedProductName,
-  };
-
-  const MERCHANDISING_TAGS = resolveMerchandisingTags(
-    // @ts-expect-error: Type 'string' is not assignable to type '"new"'
-    simplifiedProductContent?.merchandising_tags ?? [],
-  ).join(', ');
-
-  const SizeAnnotation = simplifiedProductContent ? (
+  const SizeAnnotation = productContent ? (
     <ProductSize
-      annotation={simplifiedProductContent.size_annotation}
+      annotation={productContent.size_annotation}
       onSizeGuideClick={openSizeGuideModal}
     />
   ) : null;
 
-  const SizeAnnotationOverlay = simplifiedProductContent ? (
+  const SizeAnnotationOverlay = productContent ? (
     <ProductSizeAnnotationOverlay
-      sizeAnnotation={simplifiedProductContent.size_annotation}
+      sizeAnnotation={productContent.size_annotation}
     />
   ) : null;
 
-  const MarketingCategoryContent = simplifiedProductContent
-    ? simplifiedProductContent.marketing_categories.map(
-        ({ product_page_hero }) =>
-          product_page_hero.map((hero) => (
-            <StoryblokServerComponent blok={hero} key={hero._uid} />
-          )),
-      )
-    : null;
-
-  const SizeGuideModal = simplifiedProductContent?.size_guide ? (
+  const SizeGuideModal = productContent?.size_guide ? (
     <Modal
       centered
       onClose={closeSizeGuideModal}
@@ -136,11 +139,11 @@ export function ProductDetailPage({ product }: ProductDetailPageProps) {
       size="lg"
       title={
         <Text fw={700} size="lg">
-          {simplifiedProductContent.size_guide.title}
+          {productContent.size_guide.title}
         </Text>
       }
     >
-      <StoryblokServerComponent blok={simplifiedProductContent.size_guide} />
+      <StoryblokServerComponent blok={productContent.size_guide} />
     </Modal>
   ) : null;
 
@@ -181,7 +184,7 @@ export function ProductDetailPage({ product }: ProductDetailPageProps) {
                 size="md"
               >
                 {/* @ts-expect-error: Type 'LocalizedString' is not assignable to type 'ReactNode' */}
-                <Title>{resolvedProductName}</Title>
+                <Title>{productName}</Title>
               </Indicator>
               <ProductRating value={3.5} />
               <Text component="div" fw={500} size="lg">

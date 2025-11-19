@@ -29,6 +29,7 @@ export function destructureProductContent(
       (category) => category.content,
     ),
     merchandising_tags: productContent?.content.merchandising_tags,
+    name: productContent?.content.name,
     size_annotation: productContent?.content.size_annotation,
     size_guide:
       typeof productContent?.content.size_guide !== 'string'
