@@ -61,13 +61,28 @@ export function Footer({ className }: FooterProps) {
           justify="flex-end"
           wrap="nowrap"
         >
-          <ActionIcon color="gray" size="lg" variant="subtle">
+          <ActionIcon
+            color="gray"
+            size="lg"
+            title="Follow on X (Formerly Twitter)"
+            variant="subtle"
+          >
             <IconBrandTwitter size={18} stroke={1.5} />
           </ActionIcon>
-          <ActionIcon color="gray" size="lg" variant="subtle">
+          <ActionIcon
+            color="gray"
+            size="lg"
+            title="Follow on YouTube"
+            variant="subtle"
+          >
             <IconBrandYoutube size={18} stroke={1.5} />
           </ActionIcon>
-          <ActionIcon color="gray" size="lg" variant="subtle">
+          <ActionIcon
+            color="gray"
+            size="lg"
+            title="Follow on Instagram"
+            variant="subtle"
+          >
             <IconBrandInstagram size={18} stroke={1.5} />
           </ActionIcon>
         </Group>

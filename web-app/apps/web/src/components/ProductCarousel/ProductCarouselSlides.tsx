@@ -58,7 +58,13 @@ export function ProductCarouselSlides({
         controls: classes.controls,
         root: rootClassnames,
       }}
+      nextControlProps={{
+        'aria-label': 'Next Slide',
+      }}
       onSlideChange={handleSelect}
+      previousControlProps={{
+        'aria-label': 'Previous Slide',
+      }}
     >
       {SLIDES}
     </Carousel>

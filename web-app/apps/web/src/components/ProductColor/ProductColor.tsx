@@ -18,6 +18,7 @@ export function ProductColor() {
       </Text>
       <Group gap="xs">
         <ColorSwatch
+          aria-label="Select Blue"
           className={classes.colorSwatch}
           color="var(--mantine-color-blue-8)"
           component="button"
@@ -28,6 +29,7 @@ export function ProductColor() {
           )}
         </ColorSwatch>
         <ColorSwatch
+          aria-label="Select Violet"
           className={classes.colorSwatch}
           color="var(--mantine-color-violet-8)"
           component="button"
@@ -38,6 +40,7 @@ export function ProductColor() {
           )}
         </ColorSwatch>
         <ColorSwatch
+          aria-label="Select Green"
           className={classes.colorSwatch}
           color="var(--mantine-color-green-8)"
           component="button"
