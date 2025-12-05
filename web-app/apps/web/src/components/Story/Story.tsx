@@ -12,13 +12,6 @@ interface StoryProps {
   slug: string;
 }
 
-async function fetchStory(slug: string) {
-  const sbParams: ISbStoriesParams = { version: 'draft' };
-  const storyblokApi = getStoryblokApi();
-
-  return storyblokApi.get(`cdn/stories/${slug}`, sbParams);
-}
-
 export async function Story({ slug }: StoryProps) {
   // TODO: Remove usage of `as`
   const { data } = (await fetchStory(slug)) as {
@@ -31,4 +24,12 @@ export async function Story({ slug }: StoryProps) {
       <StoryblokServerStory story={data.story} />
     </Suspense>
   );
+}
+
+async function fetchStory(slug: string) {
+  // NOTE: This is retrieving the _draft_ version of the story
+  const sbParams: ISbStoriesParams = { version: 'draft' };
+  const storyblokApi = getStoryblokApi();
+
+  return storyblokApi.get(`cdn/stories/${slug}`, sbParams);
 }
