@@ -1,12 +1,12 @@
 import type { CardProps } from '@mantine/core';
+import type { ComponentProps } from 'react';
 
-import { Card, CardSection, Image, Text } from '@mantine/core';
+import { Card, CardSection, Text } from '@mantine/core';
+
+import { Image } from '#components';
 
 interface FeatureProps extends CardProps {
-  media: {
-    alt: string;
-    src: string;
-  };
+  media: ComponentProps<typeof Image>;
   name: string;
 }
 
@@ -19,6 +19,7 @@ export function Feature({ media, name, ...otherProps }: FeatureProps) {
           <Image
             alt={media.alt || `Alternate text for "${name}"`}
             src={media.src}
+            style={{ objectFit: 'contain' }}
           />
         </CardSection>
       ) : null}
