@@ -47,7 +47,7 @@ export function HeaderMenu({
       withinPortal={false}
     >
       <MantineMenuTarget>
-        <HeaderMenuTargetLabel label={label} />
+        <HeaderMenuTargetLabel label={label} role="button" />
       </MantineMenuTarget>
       <MantineMenuDropdown>{MenuItems}</MantineMenuDropdown>
     </MantineMenu>
