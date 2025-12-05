@@ -2,6 +2,8 @@ import type { NextConfig } from 'next';
 
 import bundleAnalyzer from '@next/bundle-analyzer';
 
+import { BREAKPOINTS } from './src/lib/images';
+
 const config: NextConfig = {
   experimental: {
     browserDebugInfoInTerminal: true,
@@ -18,8 +20,16 @@ const config: NextConfig = {
     webVitalsAttribution: ['CLS', 'LCP'],
   },
   images: {
+    deviceSizes: [
+      BREAKPOINTS.xs,
+      BREAKPOINTS.sm,
+      BREAKPOINTS.md,
+      BREAKPOINTS.lg,
+      BREAKPOINTS.xl,
+    ],
+    imageSizes: [32, 48, 64, 96, 128, 256, 384, 512],
     loader: 'custom',
-    loaderFile: './src/lib/images.ts',
+    loaderFile: './src/lib/images.loader.ts',
     localPatterns: [
       {
         pathname: '/assets/images/**',

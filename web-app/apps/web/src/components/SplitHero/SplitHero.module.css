@@ -23,5 +23,5 @@
 
 .asset {
   height: auto;
-  object-fit: cover;
+  object-fit: contain;
 }

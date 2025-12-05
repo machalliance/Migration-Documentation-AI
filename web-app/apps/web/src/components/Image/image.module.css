@@ -1,0 +1,8 @@
+.imageContainer {
+  position: relative;
+
+  img {
+    block-size: auto;
+    max-inline-size: 100%;
+  }
+}

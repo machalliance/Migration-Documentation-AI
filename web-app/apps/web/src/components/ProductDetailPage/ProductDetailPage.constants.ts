@@ -1,3 +1,5 @@
+import { BREAKPOINTS } from '#lib';
+
 // TODO: Generate from API response
 export const BREADCRUMBS_ANCESTORS = [
   { href: '/', title: 'Home' },
@@ -17,3 +19,6 @@ export const PRODUCT_IMAGES_MAP = {
   '/w/s/wsh12-green_back_1.jpg': '/1080x1340/cee726032f/wsh12-green_back_1.jpg',
   '/w/s/wsh12-green_main_1.jpg': '/1080x1340/1e95bb3407/wsh12-green_main_1.jpg',
 } as const;
+
+// TODO: Support different sizes for thumbnails
+export const PRODUCT_IMAGE_SIZES = `(max-width: ${BREAKPOINTS.md}px) 100vw, 25vw`;

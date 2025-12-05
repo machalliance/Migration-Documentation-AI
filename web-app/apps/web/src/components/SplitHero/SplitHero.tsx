@@ -4,6 +4,8 @@ import type { ComponentProps, ReactNode } from 'react';
 
 import { Grid, Stack, Text, Title, Typography } from '@mantine/core';
 
+import { BREAKPOINTS } from '#lib';
+
 import { Image } from '../Image';
 
 interface SplitHeroProps
@@ -12,9 +14,11 @@ interface SplitHeroProps
   heading: ReactNode;
   media: {
     alt: string;
+    loading?: HTMLImageElement['loading'];
     src: string;
   };
 }
+const IMAGE_SIZES = `(max-width: ${BREAKPOINTS.md}px) 100vw, 50vw`;
 
 export function SplitHero({
   copy,
@@ -46,7 +50,9 @@ export function SplitHero({
         <Image
           alt={media.alt}
           className={classes.asset}
-          fit="contain"
+          fetchPriority="high"
+          loading={media.loading ?? 'eager'}
+          sizes={IMAGE_SIZES}
           src={media.src}
         />
       </Grid.Col>

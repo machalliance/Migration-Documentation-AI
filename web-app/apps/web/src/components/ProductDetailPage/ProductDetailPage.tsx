@@ -39,6 +39,7 @@ import type {
 import { ProductDetails } from '../ProductDetails';
 import {
   BREADCRUMBS_ANCESTORS,
+  PRODUCT_IMAGE_SIZES,
   PRODUCT_IMAGES_MAP,
 } from './ProductDetailPage.constants';
 import {
@@ -104,16 +105,18 @@ export function ProductDetailPage({ product }: ProductDetailPageProps) {
       const cdnPath = PRODUCT_IMAGES_MAP[localPath];
       const cdnUrl = `${CDN_BASE_URL}${cdnPath}`;
       const fetchPriority = index === 0 ? 'high' : 'auto';
+      const loading = index === 0 ? 'eager' : 'lazy';
 
       return (
         <Image
           // @ts-expect-error: Type 'LocalizedString' is not assignable to type 'string'
           alt={media.alt || productName}
           fetchPriority={fetchPriority}
-          fit="contain"
           key={media.url}
+          loading={loading}
+          sizes={PRODUCT_IMAGE_SIZES}
           src={cdnUrl}
-          width="auto"
+          style={{ objectFit: 'contain' }}
         />
       );
     }) ?? [];

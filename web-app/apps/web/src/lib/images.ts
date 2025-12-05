@@ -1,58 +1,24 @@
-import { CDN_BASE_URL } from '#constants';
+// EXAMPLE: /f/287348870586574/1274x1580/
+const ASSSET_SIZE_REGEX = /\/f\/\d+\/(\d+)x(\d+)\//i;
 
-interface StoryblokImageLoaderOptions {
-  fit?: boolean;
-  height?: number;
-  quality?: number;
-  smartCrop?: boolean;
-  src: string;
-  width?: number;
-}
+export const BREAKPOINTS = {
+  lg: 1200,
+  md: 992,
+  sm: 768,
+  xl: 1400,
+  xs: 576,
+};
 
-export default function storyblokImageLoader({
-  fit,
-  height,
-  quality,
-  smartCrop,
-  src,
-  width,
-}: StoryblokImageLoaderOptions) {
-  const filters = [];
-  const segments = [];
+export function parseStoryblokAssetSizeFromPath(src: string) {
+  const match = src.match(ASSSET_SIZE_REGEX);
+  let result = null;
 
-  if (fit) {
-    segments.push('fit-in');
+  if (match && match[1] !== undefined && match[2] !== undefined) {
+    result = {
+      height: Number.parseInt(match[2]),
+      width: Number.parseInt(match[1]),
+    };
   }
 
-  if (height && width) {
-    segments.push(`${width.toString()}x${height.toString()}`);
-
-    filters.push(`no_upscale()`);
-  } else if (height) {
-    segments.push(`0x${height.toString()}`);
-
-    filters.push(`no_upscale()`);
-  } else if (width) {
-    segments.push(`${width.toString()}x0`);
-
-    filters.push(`no_upscale()`);
-  }
-
-  if ((height || width) && smartCrop) {
-    segments.push(`smart`);
-  }
-
-  if (quality) {
-    filters.push(`quality(${quality.toString()})`);
-  }
-
-  const combinedFilters = `filters:${filters.join(':')}`;
-  const combinedSegments = `m/${segments.join('/')}`;
-  const combinedTransformations = [combinedSegments, combinedFilters].join('/');
-
-  const assetPath = combinedTransformations
-    ? `${src}/${combinedTransformations}`
-    : src;
-
-  return new URL(`${CDN_BASE_URL}/${assetPath}`).href;
+  return result;
 }
