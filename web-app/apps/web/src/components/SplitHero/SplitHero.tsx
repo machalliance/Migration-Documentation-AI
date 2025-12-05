@@ -12,11 +12,7 @@ interface SplitHeroProps
   extends Omit<ComponentProps<typeof Grid>, 'component'> {
   copy: ReactNode;
   heading: ReactNode;
-  media: {
-    alt: string;
-    loading?: HTMLImageElement['loading'];
-    src: string;
-  };
+  media: ComponentProps<typeof Image>;
 }
 const IMAGE_SIZES = `(max-width: ${BREAKPOINTS.md}px) 100vw, 50vw`;
 
