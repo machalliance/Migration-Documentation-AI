@@ -40,8 +40,16 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
   return (
     <html {...mantineHtmlProps} lang="en">
       <head>
-        <link href="https://a.storyblok.com" rel="preconnect" />
-        <link href="https://a.storyblok.com" rel="dns-prefetch" />
+        <link
+          crossOrigin="anonymous"
+          href="https://a.storyblok.com"
+          rel="preconnect"
+        />
+        <link
+          crossOrigin="anonymous"
+          href="https://a.storyblok.com"
+          rel="dns-prefetch"
+        />
         <ColorSchemeScript />
       </head>
       <body>
