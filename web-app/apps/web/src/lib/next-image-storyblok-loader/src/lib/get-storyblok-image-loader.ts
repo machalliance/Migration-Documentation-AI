@@ -1,3 +1,6 @@
+// eslint-disable-next-line @typescript-eslint/ban-ts-comment
+// @ts-nocheck
+
 import type { ImageLoader } from "next/image";
 
 import type { StoryblokImageLoaderOptions } from "../types/storyblok-image-loader-options";

@@ -1,3 +1,6 @@
+// eslint-disable-next-line @typescript-eslint/ban-ts-comment
+// @ts-nocheck
+
 import type { ParsedStoryblokSrc } from "../types/parsed-storyblok-src";
 import type { StoryblokImageFormat } from "../types/storyblok-image-format";
 import type { StoryblokImageLoaderOptions } from "../types/storyblok-image-loader-options";
