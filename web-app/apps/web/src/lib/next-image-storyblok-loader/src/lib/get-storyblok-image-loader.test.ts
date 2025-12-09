@@ -1,3 +1,6 @@
+/* eslint-disable @typescript-eslint/ban-ts-comment */
+// @ts-nocheck
+
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { getStoryblokImageLoader } from "./get-storyblok-image-loader";

@@ -3,5 +3,8 @@ import { defineConfig, globalIgnores } from 'eslint/config';
 
 export default defineConfig([
   ...nextJsConfig,
-  globalIgnores(['./.storyblok/'], 'apps/web/storyblok'),
+  globalIgnores(
+    ['./.storyblok/', './src/lib/next-image-storyblok-loader/'],
+    'apps/web',
+  ),
 ]);

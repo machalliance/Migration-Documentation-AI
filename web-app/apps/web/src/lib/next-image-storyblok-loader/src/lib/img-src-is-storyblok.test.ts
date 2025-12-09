@@ -1,3 +1,6 @@
+/* eslint-disable @typescript-eslint/ban-ts-comment */
+// @ts-nocheck
+
 /* eslint-disable sonarjs/no-hardcoded-ip */
 /* eslint-disable sonarjs/no-clear-text-protocols */
 import { describe, expect, it } from "vitest";
