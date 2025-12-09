@@ -131,3 +131,13 @@ export interface StoryblokComponentSplitHero {
   component: "splitHero";
   _uid: string;
 }
+
+export type ContentType =
+  | StoryblokComponentCollaboration
+  | StoryblokComponentCollectionPage
+  | StoryblokComponentMarketingCategory
+  | StoryblokComponentOrganization
+  | StoryblokComponentPage
+  | StoryblokComponentPerson
+  | StoryblokComponentProductDetailPage
+  | StoryblokComponentSizeGuide;
