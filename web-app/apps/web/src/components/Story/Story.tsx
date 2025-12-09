@@ -2,6 +2,7 @@ import {
   type ISbStoriesParams,
   type ISbStoryData,
   StoryblokServerStory,
+  StoryblokStory,
 } from '@storyblok/react/rsc';
 import { Suspense } from 'react';
 
@@ -12,6 +13,11 @@ interface StoryProps {
   slug: string;
 }
 
+const StoryblokStoryComponent =
+  process.env.STORYBLOK_IS_PREVIEW === 'true'
+    ? StoryblokStory
+    : StoryblokServerStory;
+
 export async function Story({ slug }: StoryProps) {
   // TODO: Remove usage of `as`
   const { data } = (await fetchStory(slug)) as {
@@ -20,15 +26,13 @@ export async function Story({ slug }: StoryProps) {
 
   return (
     <Suspense fallback={<Loading />}>
-      {/* TODO: Switch to `StoryblokStory` for live editing? */}
-      <StoryblokServerStory story={data.story} />
+      <StoryblokStoryComponent story={data.story} />
     </Suspense>
   );
 }
 
 async function fetchStory(slug: string) {
-  // NOTE: This is retrieving the _draft_ version of the story
-  const sbParams: ISbStoriesParams = { version: 'draft' };
+  const sbParams: ISbStoriesParams = {};
   const storyblokApi = getStoryblokApi();
 
   return storyblokApi.get(`cdn/stories/${slug}`, sbParams);

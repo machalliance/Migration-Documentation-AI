@@ -154,4 +154,5 @@ export const STORYBLOK_COMPONENTS_MAP: SbReactComponentsMap = {
       />
     );
   },
+  teaser: () => null,
 };

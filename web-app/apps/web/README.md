@@ -72,6 +72,7 @@ This application is part of a proof-of-concept project for the [MACH X 2025 conf
     | `NEXT_PUBLIC_VERCEL_URL` | URL of the application when deployed on Vercel. | — |
     | `NEXT_PUBLIC_STORYBLOK_API_BASE_URL` | Storyblok API base URL, if custom. | <https://api.storyblok.com> |
     | `NEXT_PUBLIC_STORYBLOK_DELIVERY_API_TOKEN` | Storyblok API token.<br /><br />(Found in Storyblok **Settings > Access Tokens**.) | — |
+    | `STORYBLOK_IS_PREVIEW` | Whether to enable the [Visual Editor](https://www.storyblok.com/docs/concepts/visual-editor). | false |
     | `VERCEL_AUTOMATION_BYPASS_SECRET` | Secret for bypassing [Vercel Deployment Protection](https://vercel.com/docs/deployment-protection) when deployed on Vercel. | — |
 
 3. Configure live preview using the [Storyblok Visual Editor](https://www.storyblok.com/docs/concepts/visual-editor):
@@ -82,6 +83,7 @@ This application is part of a proof-of-concept project for the [MACH X 2025 conf
     4. Open any story (e.g. the "home" story).
     5. Click **Config**.
     6. Type `/` (or the appropriate path for the story) in the **Real Path**.
+    7. Set the local `STORYBLOK_IS_PREVIEW` environment variable to `true`.
 
 ### Usage
 
