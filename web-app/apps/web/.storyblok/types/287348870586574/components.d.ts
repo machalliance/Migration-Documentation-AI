@@ -52,7 +52,6 @@ export interface StoryblokComponentGrid {
     | StoryblokComponentProductDetailPage
     | StoryblokComponentSizeGuide
     | StoryblokComponentSplitHero
-    | StoryblokComponentTeaser
   )[];
   component: "grid";
   _uid: string;
@@ -130,11 +129,5 @@ export interface StoryblokComponentSplitHero {
   copy?: StoryblokRichtext;
   media: StoryblokAsset;
   component: "splitHero";
-  _uid: string;
-}
-
-export interface StoryblokComponentTeaser {
-  headline: string;
-  component: "teaser";
   _uid: string;
 }
