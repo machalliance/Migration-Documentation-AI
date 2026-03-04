@@ -54,7 +54,7 @@
     "node-mocks-http": "1.17.2",
     "prettier": "^3.5.3",
     "require": "^2.4.20",
-    "rollup": "^4.39.0",
+    "rollup": "^3.30.0",
     "rollup-plugin-filesize": "^10.0.0",
     "rollup-plugin-peer-deps-external": "2.2.4",
     "rollup-plugin-typescript2": "^0.36.0",
